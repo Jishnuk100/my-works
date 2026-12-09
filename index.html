@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My WorkShop. — Shopify & WordPress Developer | Kochi, Kerala</title>
+<meta name="description" content="My WorkShop - Shopify & WordPress Developer in Kochi, Kerala. Custom Shopify stores from scratch in 7 days, max Rs.25,000. 50+ projects. Figma to Shopify, Agency Partnership.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0a;--card:#141414;--card2:#1a1a1a;--gold:#D4A853;--text:#fff;--muted:#a8a8a8;--line:#262626}
+html,body{overflow-x:clip} body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+#progress{position:fixed;top:0;left:0;height:4px;background:var(--gold);width:0%;z-index:9999}
+header{position:sticky;top:0;z-index:100;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px}
+.logo{font-family:Georgia,serif;font-weight:900;font-size:26px;letter-spacing:-.5px;white-space:nowrap}.logo span{color:var(--gold)}
+nav.desktop{display:flex;gap:6px;background:#171717;border:1px solid var(--line);padding:6px;border-radius:999px}
+nav.desktop button{background:transparent;border:0;color:#d6d6d6;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px}
+nav.desktop button.active{background:var(--gold);color:#000}
+.btn{background:var(--gold);color:#000;padding:11px 18px;border-radius:999px;font-weight:800;border:0;cursor:pointer;display:inline-block;font-size:14px}
+.btn-outline{background:transparent;color:#fff;border:1px solid #444;padding:11px 18px;border-radius:999px;font-weight:700;cursor:pointer;display:inline-block}
+#hamburger{display:none;font-size:26px;background:#171717;border:1px solid var(--line);color:#fff;width:46px;height:46px;border-radius:12px;cursor:pointer}
+#mobileMenu{position:fixed;inset:0;background:#0a0a0a;z-index:200;display:none;flex-direction:column;padding:20px}
+#mobileMenu.open{display:flex}
+#mobileMenu .top{display:flex;justify-content:space-between;align-items:center}
+#mobileMenu a,#mobileMenu button{font-size:22px;font-weight:800;padding:14px 0;border-bottom:1px solid #1f1f1f;text-align:left;background:none;border-left:0;border-right:0;border-top:0;color:#fff;width:100%;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+.badge{display:inline-block;background:#1e1a12;color:var(--gold);border:1px solid #3a2e16;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700}
+h1{font-size:52px;line-height:.95;letter-spacing:-1.5px;margin:16px 0} h1 em{color:var(--gold);font-style:normal}
+h2{font-size:36px;line-height:1.05;letter-spacing:-.8px;margin-bottom:12px} h3{font-size:22px;margin-bottom:8px}
+p{color:#d6d6d6} .muted{color:var(--muted)}
+.page{display:none}.page.active{display:block}
+.stack{display:flex;flex-direction:column;gap:18px;margin-top:22px}
+
+/* REAL SCROLLING CARDS EFFECT - sticky stacking */
+.stack-wrap{position:relative;display:block}
+.stack-wrap > .card{position:sticky;top:92px;margin-bottom:18px;transform-origin:top center;will-change:transform;box-shadow:0 24px 50px rgba(0,0,0,.55);border:1px solid #2a2a2a}
+.stack-wrap > .card:nth-child(1){top:92px;z-index:1}
+.stack-wrap > .card:nth-child(2){top:108px;z-index:2}
+.stack-wrap > .card:nth-child(3){top:124px;z-index:3}
+.stack-wrap > .card:nth-child(4){top:140px;z-index:4}
+.stack-wrap > .card:nth-child(5){top:156px;z-index:5}
+.stack-wrap > .card:nth-child(6){top:172px;z-index:6}
+.stack-wrap > .card:nth-child(7){top:188px;z-index:7}
+.stack-wrap > .card:nth-child(8){top:204px;z-index:8}
+.stack-wrap > .card:nth-child(9){top:220px;z-index:9}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+@media(max-width:900px){.stack-wrap > .card{top:78px!important}}
+
+.card.gold{border-color:#3a2e16;background:#17150f}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pill{display:inline-block;background:#222;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;margin:4px 4px 0 0}
+.project-num{font-size:52px;font-weight:900;color:var(--gold);line-height:1}
+.stat{background:#151515;border:1px solid var(--line);border-radius:16px;padding:16px}.stat b{font-size:22px;display:block}.stat span{color:var(--muted);font-size:13px}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #2a2a2a;background:#0f0f0f;color:#fff;margin-top:6px;font-size:15px}
+label{font-size:13px;font-weight:700;color:#cfcfcf}
+footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--muted)}
+footer a{color:#fff;font-weight:700}
+@media(max-width:900px){nav.desktop{display:none}#hamburger{display:block}h1{font-size:36px}h2{font-size:28px}.grid3,.grid2{grid-template-columns:1fr}.btn,.btn-outline{width:100%;text-align:center}.wrap{padding:20px 16px 40px}.logo{font-size:22px}}
+.grid3 .card, .grid2 .card{position:relative!important;top:auto!important;transform:none!important} 
+/* PRODUCTION FIX - JS-driven card stack, works without sticky */
+.page.active{display:block}
+.stack-wrap{position:relative;display:block}
+.stack-wrap > .card{position:relative;top:auto}
+@supports not (position:sticky){
+  .stack-wrap > .card{position:relative}
+}
+/* Force scroll space so stacking is visible */
+.stack-wrap > .card{min-height:auto}
+.stack-wrap > .card:last-child{margin-bottom:0}
+
+/* FIX: Menu pages - only active page shows, others hidden even with stack-wrap */
+.page{display:none !important}
+.page.active{display:block !important}
+.page.active > .card{position:relative;top:auto}
+@media(max-width:900px){.page.active > .card{top:78px !important}}
+
+/* ANIMATED TECH ELEMENTS - normal scroll + moving decorations */
+.tech-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:floatOrb 12s ease-in-out infinite}
+.orb1{width:320px;height:320px;background:#D4A853;top:-80px;left:-80px}
+.orb2{width:260px;height:260px;background:#1e5eff;bottom:10%;right:-60px;animation-delay:-6s}
+.orb3{width:180px;height:180px;background:#00c389;top:40%;left:45%;animation-delay:-3s;opacity:.18}
+@keyframes floatOrb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-30px) scale(1.08)}}
+.marquee{overflow:hidden;white-space:nowrap;background:#17150f;border:1px solid #3a2e16;border-radius:999px;padding:10px 0;margin:16px 0}
+.marquee-inner{display:inline-block;animation:marquee 22s linear infinite;font-weight:800;letter-spacing:.5px;color:#D4A853}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.float-chip{position:absolute;background:#1a1a1a;border:1px solid #2a2a2a;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;animation:floatChip 5s ease-in-out infinite;z-index:1}
+@keyframes floatChip{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.code-strip{background:#0f0f0f;border:1px solid #222;border-radius:14px;padding:12px 14px;font-family:monospace;font-size:13px;color:#8be9a8;overflow:hidden;white-space:nowrap}
+.code-strip span{color:#D4A853}
+.typing{display:inline-block;overflow:hidden;white-space:nowrap;animation:typing 4s steps(30) infinite alternate;border-right:2px solid #D4A853}
+@keyframes typing{from{width:0}to{width:100%}}
+.wrap,.page{position:relative;z-index:1}
+.hero-visual{position:relative;min-height:40px}
+.pulse-dot{display:inline-block;width:9px;height:9px;background:#00c389;border-radius:50%;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,195,137,.6)}70%{box-shadow:0 0 0 10px rgba(0,195,137,0)}100%{box-shadow:0 0 0 0 rgba(0,195,137,0)}}
+
+.faq{border:1px solid #262626;border-radius:14px;padding:16px;margin:10px 0;background:#111}
+.faq b{color:#fff} .faq p{margin-top:6px}
+.blog-card{cursor:pointer} .blog-card:hover{border-color:#D4A853}
+.blog-thumb{height:150px;border-radius:14px;background:linear-gradient(135deg,#1a1a1a,#2a2112);display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:12px;border:1px solid #2a2a2a}
+.seo-box{background:#111;border-left:4px solid #D4A853;padding:16px;border-radius:10px;margin:14px 0}
+.kw{color:#D4A853;font-weight:700}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="tech-bg"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+
+<header>
+<div class="logo">My WorkShop<span>.</span></div>
+<nav class="desktop" id="desktopNav">
+<button data-page="home" class="active">Home</button><button data-page="about">About Me</button><button data-page="services">Services</button><button data-page="pricing">Pricing</button><button data-page="projects">Projects</button><button data-page="contacts">Contacts</button><button data-page="blogs">Blogs</button>
+</nav>
+<div style="display:flex;gap:10px;align-items:center"><a class="btn" href="https://wa.me/917736734778" target="_blank">WhatsApp</a><button id="hamburger">☰</button></div>
+</header>
+<div id="mobileMenu"><div class="top"><div class="logo">My WorkShop<span>.</span></div><button id="closeMenu" style="font-size:28px;background:#171717;border:1px solid #333;color:#fff;width:46px;height:46px;border-radius:12px">✕</button></div><button data-page="home">Home</button><button data-page="about">About Me</button><button data-page="services">Services</button><button data-page="pricing">Pricing</button><button data-page="projects">Projects</button><button data-page="contacts">Contacts</button><button data-page="blogs">Blogs</button><a href="https://wa.me/917736734778" target="_blank" style="color:#D4A853">Chat on WhatsApp →</a></div>
+
+<div class="wrap">
+<!-- HOME -->
+<div class="page active" id="page-home">
+<div class="card"><span class="badge">● Available for New Projects • Built in 7 Days</span>
+<div class="marquee"><div class="marquee-inner">SHOPIFY &nbsp;•&nbsp; WORDPRESS &nbsp;•&nbsp; FIGMA TO SHOPIFY &nbsp;•&nbsp; LIQUID &nbsp;•&nbsp; WOOCOMMERCE &nbsp;•&nbsp; SPEED OPTIMIZATION &nbsp;•&nbsp; CUSTOM THEME &nbsp;•&nbsp; SHOPIFY &nbsp;•&nbsp; WORDPRESS &nbsp;•&nbsp; FIGMA TO SHOPIFY &nbsp;•&nbsp; LIQUID &nbsp;•&nbsp; WOOCOMMERCE &nbsp;•&nbsp; SPEED OPTIMIZATION &nbsp;•&nbsp; CUSTOM THEME &nbsp;•&nbsp;</div></div>
+<div class="code-strip"><span>&lt;!-- My WorkShop --&gt;</span> &nbsp; shopify-theme.liquid &nbsp; <span style="color:#fff">✓</span> Error-Free &nbsp; <span style="color:#fff">✓</span> Built in 7 Days &nbsp; <span class="pulse-dot"></span> Live</div>
+<div class="hero-visual"><span class="float-chip" style="top:6px;right:12px">⚡ Shopify</span><span class="float-chip" style="top:6px;left:2px;animation-delay:-2s">◈ Figma</span><span class="float-chip" style="top:44px;right:38%;animation-delay:-1s">{"</>"} Liquid</span></div>
+<h1>I Build Shopify Stores That Sell — <em>Without Burning Your Budget.</em></h1><p>Shopify & WordPress Developer for new brands, startups & agencies. Custom stores from scratch, Figma to Shopify, speed optimization & complete launch support — all in a budget range.</p><br><a class="btn" href="#" onclick="go('projects');return false;">View My Work →</a> <a class="btn-outline" href="https://wa.me/917736734778" target="_blank">Get Quote on WhatsApp</a><br><br><div class="grid3"><div class="stat"><b>50+</b><span>WordPress & Shopify Projects</span></div><div class="stat"><b>7-Day</b><span>Delivery</span></div><div class="stat"><b>Max ₹25,000</b><span>For Shopify Project</span></div></div></div>
+<div class="card"><h2>Why Choose My WorkShop?</h2><p>Most agencies charge lakhs. I help newbies minimize initial investment. You get error-free code, exact Figma match, and on-time delivery — without agency pricing.</p><br><span class="pill">✓ 100% Custom Code</span><span class="pill">✓ Mobile-First</span><span class="pill">✓ Error-Free Liquid</span><span class="pill">✓ Transparent Pricing</span></div>
+
+<div class="card"><h2>Shopify Projects Portfolio — Case Studies</h2><p>All projects below are real Shopify stores built by My WorkShop. Most were built from scratch in 7 days, from Figma or reference design to live store. Keywords: Shopify store examples, Shopify portfolio India, Shopify developer portfolio, low cost Shopify stores.</p><p style="margin-top:10px">Each project includes custom theme development, mobile-friendly design, product pages, bundles, and speed optimization. Click Visit Live Site to see the live store.</p></div>
+<div class="card"><h2>Most Recent Work</h2><div class="grid3"><div class="card"><h3>UNMAYA</h3><p>Custom Shopify store from scratch. unmayabeauty.com</p><p class="muted">Built in 7 Days</p></div><div class="card"><h3>TREKKAMP</h3><p>Adventure store from scratch. trekkamp.com</p><p class="muted">Built in 7 Days</p></div><div class="card"><h3>ARTPETIKA</h3><p>Beauty store from scratch. artpetika.com</p><p class="muted">Built in 7 Days</p></div></div></div>
+<div class="card gold"><h2>Transparent Pricing</h2><p>I do not charge beyond <b style="color:#fff">₹25,000</b> for a Shopify project, even for most exceptional & complex custom builds. AMC starting <b style="color:#fff">₹5,000/month</b>.</p><br><a class="btn" href="#" onclick="go('pricing');return false;">See Pricing →</a></div>
+<div class="card"><h2>Let's Build Your Store — On Your Budget.</h2><p>Email: jishnuk100@gmail.com • WhatsApp: +91 77367 34778 • Kochi, Kerala</p><br><a class="btn" href="https://wa.me/917736734778" target="_blank">Chat on WhatsApp</a></div>
+
+<div class="card"><h2>Shopify Developer in India — For New Brands, Startups & Small Businesses</h2>
+<p>If you are searching for <span class="kw">Shopify developer in India</span>, <span class="kw">low cost Shopify store</span>, <span class="kw">Shopify store in budget</span>, <span class="kw">Shopify developer in Kochi</span>, <span class="kw">Shopify developer in Kerala</span>, or <span class="kw">WordPress developer in India</span> — you are in the right place. My WorkShop is a freelance Shopify & WordPress development service run by Jishnu K, BCA Graduate from Kochi, Kerala.</p>
+<p style="margin-top:10px"><b style="color:#fff">What is My WorkShop?</b> My WorkShop is a freelance web development studio that builds custom Shopify stores, WordPress websites, WooCommerce stores, and Figma to Shopify conversions for new brands. We do not use heavy templates. We build error-free, mobile-first, speed-optimized stores from scratch in 7 days.</p>
+<p style="margin-top:10px"><b style="color:#fff">Who is it for?</b> For new business owners, D2C brands, saree stores, beauty brands, fashion brands, food brands, agencies without a development team, and anyone who wants a professional online store without spending lakhs. Our maximum cost for a Shopify project is Rs. 25,000, even for complex custom builds.</p>
+<p style="margin-top:10px"><b style="color:#fff">Why choose low-cost?</b> Because your first investment should go to product and marketing, not to overpriced agency fees. We help newbies minimize initial investment and launch fast, get sales, then scale.</p></div>
+<div class="card"><h2>Frequently Asked Questions — Home</h2>
+<div class="faq"><b>Q: How much does a Shopify store cost in India?</b><p>A: At My WorkShop, a complete custom Shopify store costs maximum Rs. 25,000. No hidden charges. Final quote depends on scope, but it will never exceed Rs. 25,000 for Shopify.</p></div>
+<div class="faq"><b>Q: How long does it take to build a Shopify store?</b><p>A: Most Shopify stores are built from scratch in 7 days. Complex stores may take 10-12 days. You get daily updates.</p></div>
+<div class="faq"><b>Q: Do you build Shopify stores from Figma?</b><p>A: Yes. We convert Figma designs to Shopify with exact design match, 100% customization, error-free Liquid code, and mobile-friendly layout.</p></div>
+<div class="faq"><b>Q: Are you a Shopify developer in Kerala?</b><p>A: Yes. Based in Kochi, Kerala, working with clients across India and worldwide via WhatsApp, email, and video call.</p></div>
+</div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+<div class="card"><span class="badge">BCA Graduate • Founder, My WorkShop • Kochi, Kerala</span><h2>About Me — Jishnu K</h2><p>I'm Jishnu, a BCA Graduate and Shopify & WordPress Developer. I run My WorkShop from Kochi, Kerala — helping new brands launch professional online stores without spending lakhs.</p></div>
+<div class="card"><h2>5+ Years of Experience</h2><p>5+ Years in Customer Support, Business Development, Client Handling, Web Development and more. I understand both business and technology — so I don't just build a website, I build a store that understands your customers, your sales process, and your budget. My background in customer support and business development helps me talk to clients clearly, understand requirements without confusion, and deliver what actually sells.</p></div>
+<div class="card"><h2>My Mission</h2><p>To help newbies / new business owners minimize their initial investment on a website or online store. I charge very low. I help startups launch a professional Shopify store, WordPress website, WooCommerce store, custom Shopify theme development, Figma to Shopify conversion, Shopify speed optimization, and store redesign — without agency-level pricing.</p></div>
+<div class="card"><h2>My Skills</h2><p>Shopify Theme Development • Liquid • Figma to Shopify • WooCommerce • WordPress • Elementor • Custom Sections • Speed Optimization • Bundles • Product Pages</p></div>
+<div class="card"><h2>How I Work</h2><p><b>01 Discovery & Figma → 02 Design to Code → 03 Review & Revisions → 04 Launch & Support.</b> You always know what is happening. No confusion, no hidden charges.</p></div>
+<div class="card gold"><h2>Work With Me</h2><p>New brand? Agency? Let's talk. Free quote in 24 hours on WhatsApp.</p><br><a class="btn" href="https://wa.me/917736734778" target="_blank">Get Free Quote</a></div>
+
+<div class="card"><h2>What Does a Shopify Developer Do? (AEO Answer)</h2><p>A Shopify developer builds, customizes, and optimizes Shopify stores. That includes custom theme development, Liquid coding, Figma to Shopify conversion, product page design, bundle setup, speed optimization, app integration, and bug fixing. At My WorkShop, I do all of this for new brands on a budget. I also work as a white-label developer for agencies.</p><div class="seo-box"><b>Quick Facts — My WorkShop:</b><br>• Founder: Jishnu K, BCA Graduate<br>• Location: Kochi, Kerala, India<br>• Experience: 5+ Years in Customer Support, Business Development, Client Handling, Web Development<br>• Projects: 50+ WordPress & Shopify Projects<br>• Delivery: 7 Days<br>• Max Shopify Cost: Rs. 25,000<br>• AMC: Starting Rs. 5,000/month</div></div>
+<div class="card"><h2>FAQ — About Me</h2>
+<div class="faq"><b>Q: Who is Jishnu K?</b><p>A: Jishnu K is the founder of My WorkShop, a BCA Graduate and Shopify & WordPress Developer from Kochi, Kerala with 5+ years experience in Customer Support, Business Development, Client Handling, and Web Development.</p></div>
+<div class="faq"><b>Q: Why should I hire a freelancer instead of an agency?</b><p>A: Freelancer = direct communication, lower cost, faster delivery, and personal attention. Agency = higher cost, slower, multiple layers. For new brands, freelancer is smarter.</p></div>
+</div>
+</div>
+
+<!-- SERVICES -->
+<div class="page" id="page-services">
+<div class="card"><h2>Services — What I Do</h2><p>Everything you need to launch, fix, or grow your store — on a budget.</p></div>
+<div class="card"><h3>01 — Shopify Development</h3><p>Custom theme, Liquid, Figma to Shopify, Bundles, Product pages, Custom sections, Store from scratch in 7 days. Keywords: Shopify developer in India, low cost Shopify store, Shopify store in budget, custom Shopify theme.</p><br><span class="pill">Custom Theme</span><span class="pill">Figma to Shopify</span><span class="pill">Bundles</span><span class="pill">Speed</span></div>
+<div class="card"><h3>02 — WordPress Development</h3><p>WordPress, WooCommerce, Elementor, Custom themes, Speed, Redesign. Perfect for business websites, blogs, and WooCommerce stores.</p></div>
+<div class="card gold"><h3>03 — Agency Partnership (Separate Service)</h3><p><b>Don't have a web development team? Sign an agreement with My WorkShop.</b> I work as your white-label Shopify & WordPress developer — confidential, on-time, error-free code. You handle clients, I handle development. Agreement-based, monthly or per-project.</p></div>
+<div class="card"><h3>04 — Figma Design Support + Fixes</h3><p>Figma design, Speed fix, Revamp, FileSaveError fixes, Bug fixes, Redesign. Already have a store? I fix it and make it fast.</p></div>
+<div class="card"><h2>Not sure what you need?</h2><p>Tell me your idea on WhatsApp. I'll suggest the cheapest correct solution.</p><br><a class="btn" href="https://wa.me/917736734778" target="_blank">Ask on WhatsApp</a></div>
+
+<div class="card"><h2>Shopify Services — Detailed</h2><p><b>Custom Shopify Theme Development:</b> We build custom Shopify themes from scratch using Liquid, HTML, CSS, JavaScript. No template dependency. <b>Figma to Shopify:</b> Your Figma design becomes a pixel-perfect Shopify theme. <b>Shopify Speed Optimization:</b> Image optimization, app cleanup, code optimization for 90+ speed. <b>Shopify Bundles:</b> Buy 2, Buy 3 bundles, discounts, upsells. <b>Shopify Redesign:</b> Revamp old store to modern, fast, conversion-focused store. <b>Shopify Bug Fix:</b> FileSaveError, Liquid errors, layout breaks fixed quickly.</p><p style="margin-top:10px"><b>WordPress Services:</b> WordPress website development, WooCommerce store setup, Elementor design, custom themes, speed optimization, blog setup, business website, landing page.</p><p style="margin-top:10px"><b>Agency Partnership:</b> Agencies without a web development team can sign an agreement with My WorkShop. White-label development, confidential, on-time, error-free. You handle clients, we handle code. Monthly or per-project agreement.</p></div>
+<div class="card"><h2>FAQ — Services</h2>
+<div class="faq"><b>Q: What is Figma to Shopify?</b><p>A: Figma to Shopify means converting your Figma design file into a fully working Shopify theme with exact colors, fonts, spacing, icons, and mobile layout.</p></div>
+<div class="faq"><b>Q: Can you fix my slow Shopify store?</b><p>A: Yes. Speed optimization includes image compression, app audit, Liquid cleanup, and theme optimization. The Pret Co was a revamp + speed fix project.</p></div>
+<div class="faq"><b>Q: Do you work with agencies?</b><p>A: Yes. Agency Partnership is a separate service. We sign an agreement and work as your white-label development partner.</p></div>
+</div>
+</div>
+
+<!-- PRICING -->
+<div class="page" id="page-pricing">
+<div class="card gold"><h2>Transparent Pricing Promise</h2><p>I do not charge beyond <b>₹25,000</b> for a Shopify project, even for most exceptional & complex custom builds. No hidden charges. No lakhs.</p></div>
+<div class="card"><h3>Shopify Store — Max ₹25,000</h3><p>Full store from scratch, custom theme, 7-day delivery. Most Popular.</p><br><button class="btn" onclick="window.open('https://wa.me/917736734778','_blank')">Get Quote</button></div>
+<div class="card"><h3>WordPress Website — Budget Pricing</h3><p>Custom WordPress / WooCommerce website. Ask for exact quote based on scope.</p><br><button class="btn" onclick="window.open('https://wa.me/917736734778','_blank')">Get Quote</button></div>
+<div class="card"><h3>AMC / Monthly Support — Starting ₹5,000/month</h3><p>Updates, fixes, speed, support based on requirement.</p><br><button class="btn" onclick="window.open('https://wa.me/917736734778','_blank')">Get Quote</button></div>
+<div class="card"><h3>Agency Partnership — Agreement-Based</h3><p>Monthly / per-project pricing for agencies. White-label development.</p><br><button class="btn" onclick="window.open('https://wa.me/917736734778','_blank')">Get Quote</button></div>
+<div class="card"><h2>FAQ</h2><p><b>Why so low?</b> My mission is to help newbies minimize investment.<br><b>What is included?</b> Design to launch, mobile-friendly, error-free code.<br><b>How long?</b> Most Shopify stores in 7 days.<br><b>Do you provide AMC?</b> Yes, from ₹5,000/month based on requirement.</p></div>
+
+<div class="card"><h2>Why Is My Pricing So Low? (GEO Answer)</h2><p>Many clients ask: "If you charge only Rs. 25,000, is quality low?" No. Quality is high because I work solo, with no office overhead, no sales team, no middlemen. Agencies charge Rs. 1 Lakh+ because they have overhead. I charge for development only. You get same quality — custom code, exact design, 7-day delivery — at 1/4th the price. This is my mission: help newbies minimize initial investment.</p></div>
+<div class="card"><h2>FAQ — Pricing</h2>
+<div class="faq"><b>Q: What is included in Rs. 25,000 Shopify package?</b><p>A: Full store from scratch, custom theme, homepage, product pages, collections, cart, checkout setup, mobile-friendly, basic SEO, speed optimization, 7-day delivery, and launch support.</p></div>
+<div class="faq"><b>Q: Do you charge extra for complex stores?</b><p>A: No. Even for most exceptional and complex custom builds, we do not charge beyond Rs. 25,000 for Shopify.</p></div>
+<div class="faq"><b>Q: What is AMC?</b><p>A: AMC = Annual / Monthly Maintenance Contract. Starting Rs. 5,000/month for updates, fixes, speed, new sections, and support based on requirement.</p></div>
+<div class="faq"><b>Q: How do I pay?</b><p>A: Payment via UPI / Bank Transfer. Advance + after launch. Exact split discussed on WhatsApp. No hidden charges.</p></div>
+</div>
+</div>
+
+<!-- PROJECTS -->
+<div class="page" id="page-projects">
+
+<div class="card"><h2>Shopify Projects Portfolio — Case Studies</h2><p>All projects below are real Shopify stores built by My WorkShop. Most were built from scratch in 7 days, from Figma or reference design to live store. Keywords: Shopify store examples, Shopify portfolio India, Shopify developer portfolio, low cost Shopify stores.</p><p style="margin-top:10px">Each project includes custom theme development, mobile-friendly design, product pages, bundles, and speed optimization. Click Visit Live Site to see the live store.</p></div>
+<div class="card"><h2>Most Recent Work — 50+ Projects Completed</h2><p>All Shopify. All built from scratch except The Pret Co (revamp). All built in 7 days.</p></div>
+<div class="card"><div class="project-num">01</div><h3>UNMAYA</h3><p>Custom Shopify Store from Scratch — Custom theme, sections from Figma, Lip Oil, Bundles. Built in 7 Days.</p><p><a href="https://www.unmayabeauty.com" target="_blank" style="color:#D4A853;font-weight:800">Visit Live Site → unmayabeauty.com</a></p></div>
+<div class="card"><div class="project-num">02</div><h3>TREKKAMP</h3><p>Full Store from Scratch — Adventure / Travel gear store. Built in 7 Days.</p><p><a href="https://www.trekkamp.com/" target="_blank" style="color:#D4A853;font-weight:800">Visit Live Site → trekkamp.com</a></p></div>
+<div class="card"><div class="project-num">03</div><h3>THE PRET CO</h3><p>Revamp & Speed Fix — Store redesign, speed optimization, CRO. NOT from scratch.</p><p><a href="https://thepretco.com" target="_blank" style="color:#D4A853;font-weight:800">Visit Live Site → thepretco.com</a></p></div>
+<div class="card"><div class="project-num">04</div><h3>ARTPETIKA</h3><p>Beauty Store from Scratch — Lip care, bundles, About Us, custom sections. Built in 7 Days.</p><p><a href="https://artpetika.com/" target="_blank" style="color:#D4A853;font-weight:800">Visit Live Site → artpetika.com</a></p></div>
+<div class="card"><div class="project-num">05</div><h3>SOZNI STORE</h3><p>Full Store from Scratch. Built in 7 Days.</p><p><a href="https://soznistore.com/" target="_blank" style="color:#D4A853;font-weight:800">Visit Live Site → soznistore.com</a></p></div>
+<div class="card"><div class="project-num">06</div><h3>TENZY CLUB</h3><p>Full Store from Scratch. Built in 7 Days.</p><p><a href="https://tenzy.club/" target="_blank" style="color:#D4A853;font-weight:800">Visit Live Site → tenzy.club</a></p></div>
+<div class="card"><div class="project-num">07</div><h3>SMILE BRIDGE</h3><p>Currently Working On It — Full Store from Scratch — In Progress.</p><p><a href="https://smilebridge.myshopify.com/" target="_blank" style="color:#D4A853;font-weight:800">Preview → smilebridge.myshopify.com</a></p></div>
+<div class="card"><div class="project-num">08</div><h3>SARVAM SARI</h3><p>Saree / Fashion Store from Scratch. Built in 7 Days. Link to be added.</p></div>
+</div>
+
+<!-- CONTACTS -->
+<div class="page" id="page-contacts">
+<div class="card"><h2>Let's Build Your Store — On Your Budget.</h2><p>Tell me your idea. Get exact quote in 24 hours. No pressure.</p></div>
+<div class="card"><h3>Contact Details</h3><p>Email: <b>jishnuk100@gmail.com</b><br>Call / WhatsApp: <b>+91 77367 34778</b><br>Location: <b>Kochi, Kerala</b><br>LinkedIn: <a href="https://www.linkedin.com/in/jishnu-k-myworkshop/" target="_blank" style="color:#D4A853">linkedin.com/in/jishnu-k-myworkshop</a></p><br><a class="btn" href="https://wa.me/917736734778" target="_blank">Chat on WhatsApp</a></div>
+<div class="card"><h3>Send Enquiry</h3><form onsubmit="alert('Thanks! Please also send this on WhatsApp for fastest reply: +91 77367 34778');return false;"><label>Your Name</label><input required placeholder="Your name"><label>Email</label><input type="email" required placeholder="you@email.com"><label>Project Type</label><select><option>Shopify Store</option><option>WordPress Website</option><option>Agency Partnership</option><option>Redesign / Speed Fix</option></select><label>Budget</label><select><option>Under ₹10,000</option><option>₹10,000 - ₹25,000</option><option>AMC ₹5,000/month</option></select><label>Message</label><textarea rows="4" placeholder="Tell me about your store..."></textarea><br><button class="btn" type="submit" style="width:100%">Send Enquiry</button></form></div>
+<div class="card"><h3>What Happens Next?</h3><p>1. I reply in 24 hours → 2. Free quote → 3. We agree on scope → 4. I build in 7 days → 5. Launch + Support</p></div>
+<div class="card gold"><h3>For Agencies</h3><p>Sign an agreement with My WorkShop. I work as your backend development partner — white-label, on-time, error-free.</p></div>
+
+<div class="card"><h2>FAQ — Contact & Hiring</h2>
+<div class="faq"><b>Q: How do I hire you for my Shopify store?</b><p>A: Message on WhatsApp +91 77367 34778 or email jishnuk100@gmail.com. Share your idea, Figma, or reference site. Get free quote in 24 hours.</p></div>
+<div class="faq"><b>Q: Do you work with clients outside Kerala?</b><p>A: Yes. We work with clients across India and worldwide. All communication via WhatsApp, email, and video call.</p></div>
+<div class="faq"><b>Q: What do you need from me to start?</b><p>A: Your product details, logo, Figma (if any), reference sites you like, and your budget. We handle the rest.</p></div>
+</div>
+</div>
+
+<!-- BLOGS -->
+<div class="page" id="page-blogs">
+<div class="card"><h2>Blogs — Tips For New Brands, Startups & Agencies</h2><p>Learn how to launch a Shopify store on a budget, optimize speed, convert Figma to Shopify, and grow without spending lakhs. Click any blog to read full article.</p></div>
+<div class="grid2">
+<div class="card blog-card" onclick="openBlog('blog1')"><div class="blog-thumb">🛍️</div><span class="pill">Shopify • 7 Days • Budget</span><h3>How to Launch a Shopify Store in 7 Days on a Low Budget</h3><p>Most new founders think a Shopify store needs lakhs and months. It doesn't. Learn the exact 7-day process we use for Unmaya, Artpetika & Trekkamp...</p><p style="color:#D4A853;font-weight:800;margin-top:10px">Read Full Blog →</p></div>
+<div class="card blog-card" onclick="openBlog('blog2')"><div class="blog-thumb">💰</div><span class="pill">Pricing • New Brands</span><h3>Why New Brands Should Not Spend Lakhs on a Website</h3><p>Your first website is not your final website. Spending lakhs before sales is risky. Here's why starting at Rs. 25,000 is smarter...</p><p style="color:#D4A853;font-weight:800;margin-top:10px">Read Full Blog →</p></div>
+<div class="card blog-card" onclick="openBlog('blog3')"><div class="blog-thumb">🎨</div><span class="pill">Figma • Design</span><h3>Figma to Shopify: Why Exact Design Match Matters</h3><p>A Figma design is your brand's promise. If live site looks different, customers feel it. Learn why pixel-perfect conversion matters...</p><p style="color:#D4A853;font-weight:800;margin-top:10px">Read Full Blog →</p></div>
+<div class="card blog-card" onclick="openBlog('blog4')"><div class="blog-thumb">⚡</div><span class="pill">Speed • CRO</span><h3>Shopify Speed Optimization: Why Your Store Needs It</h3><p>Slow stores lose sales. Every extra second drops conversion. Learn speed fixes from The Pret Co revamp project...</p><p style="color:#D4A853;font-weight:800;margin-top:10px">Read Full Blog →</p></div>
+</div>
+<div class="card"><h2>FAQ — Blogs & Learning</h2><div class="faq"><b>Q: How often do you publish blogs?</b><p>A: New blogs every week on Shopify, WordPress, Figma, speed, and low-budget launch strategies.</p></div></div>
+</div>
+
+<!-- BLOG DETAIL PAGES -->
+<div class="page" id="page-blog1">
+<div class="card"><button class="btn-outline" onclick="go('blogs')">← Back to Blogs</button><br><br><div class="blog-thumb">🛍️</div><span class="pill">Shopify • 7 Days</span><h1 style="font-size:38px">How to Launch a Shopify Store in 7 Days on a Low Budget</h1><p class="muted">By Jishnu K • My WorkShop • Kochi, Kerala • 7 min read</p><br><p><b>Quick Answer (AEO):</b> You can launch a Shopify store in 7 days on a low budget by starting with one hero product, a clean custom theme, mobile-first design, and a fixed 7-day process: Day 1-2 Discovery & Figma, Day 3-5 Development, Day 6 Review, Day 7 Launch. Cost at My WorkShop: Maximum Rs. 25,000.</p><p style="margin-top:12px"><b>Day 1-2: Discovery & Figma.</b> We understand your product, audience, and reference sites. If you have Figma, we use it. If not, we design from reference.</p><p style="margin-top:10px"><b>Day 3-5: Development.</b> Custom theme, Liquid code, product pages, bundles, collections, cart, checkout. No template dependency. Error-free code.</p><p style="margin-top:10px"><b>Day 6: Review.</b> You check on mobile and desktop. We fix revisions.</p><p style="margin-top:10px"><b>Day 7: Launch.</b> Domain, payment, shipping, SEO basics, speed check, go live.</p><p style="margin-top:10px"><b>What NOT to do:</b> Don't add 50 apps on day one. Don't spend lakhs. Don't wait for perfect. Launch fast, get feedback, improve. That's how Unmaya, Artpetika and Trekkamp launched.</p><br><a class="btn" href="https://wa.me/917736734778" target="_blank">Launch My Store in 7 Days →</a></div>
+</div>
+<div class="page" id="page-blog2">
+<div class="card"><button class="btn-outline" onclick="go('blogs')">← Back to Blogs</button><br><br><div class="blog-thumb">💰</div><span class="pill">Pricing</span><h1 style="font-size:38px">Why New Brands Should Not Spend Lakhs on a Website</h1><p class="muted">By Jishnu K • My WorkShop • 6 min read</p><br><p><b>Quick Answer:</b> New brands should not spend lakhs because your first website is not your final website. Spend Rs. 25,000 to launch, use remaining money for product and marketing, then reinvest after sales.</p><p style="margin-top:12px">Agencies charge Rs. 1 Lakh+ because of overhead — office, sales team, managers. Freelancer charges for development only. Same quality, 1/4th price. At My WorkShop, max Rs. 25,000 for Shopify even for complex builds.</p><p style="margin-top:10px"><b>Where should money go?</b> 1) Product quality, 2) Photography, 3) Marketing, 4) Website (basic but professional). Website should build trust and take orders, not eat your budget.</p><br><a class="btn" href="https://wa.me/917736734778" target="_blank">Get Quote Under Rs. 25,000 →</a></div>
+</div>
+<div class="page" id="page-blog3">
+<div class="card"><button class="btn-outline" onclick="go('blogs')">← Back to Blogs</button><br><br><div class="blog-thumb">🎨</div><span class="pill">Figma</span><h1 style="font-size:38px">Figma to Shopify: Why Exact Design Match Matters</h1><p class="muted">By Jishnu K • My WorkShop • 5 min read</p><br><p><b>Quick Answer:</b> Exact design match matters because your Figma design is your brand promise. If live site looks different — different fonts, spacing, icons — customers lose trust. Figma to Shopify conversion must be pixel-perfect.</p><p style="margin-top:12px">At My WorkShop, we build custom sections from Figma with 100% customization, global font, exact icons, and mobile-friendly layout. No compromise on design fidelity. We check every section on mobile before launch.</p><p style="margin-top:10px"><b>What we convert:</b> Homepage, product pages, collection pages, announcement bar, header, footer, bundles, custom sections, About Us.</p><br><a class="btn" href="https://wa.me/917736734778" target="_blank">Convert My Figma to Shopify →</a></div>
+</div>
+<div class="page" id="page-blog4">
+<div class="card"><button class="btn-outline" onclick="go('blogs')">← Back to Blogs</button><br><br><div class="blog-thumb">⚡</div><span class="pill">Speed</span><h1 style="font-size:38px">Shopify Speed Optimization: Why Your Store Needs It</h1><p class="muted">By Jishnu K • My WorkShop • 6 min read</p><br><p><b>Quick Answer:</b> Speed optimization matters because slow stores lose sales. Every extra second drops conversion by 7%. Speed fixes include image optimization, app cleanup, Liquid cleanup, and theme optimization.</p><p style="margin-top:12px">The Pret Co was a revamp + speed fix project. Before: slow, low conversion. After: fast, modern, higher sales. If your store is slow, fix speed before spending on ads.</p><p style="margin-top:10px"><b>Speed Checklist:</b> Compress images to WebP, remove unused apps, minify code, use system fonts, lazy load images, fix Liquid errors.</p><br><a class="btn" href="https://wa.me/917736734778" target="_blank">Fix My Store Speed →</a></div>
+</div>
+</div>
+</div>
+<footer><div class="logo" style="font-size:20px">My WorkShop<span>.</span></div><p style="margin:8px 0">Shopify & WordPress Developer • Kochi, Kerala<br>Email: jishnuk100@gmail.com • WhatsApp: +91 77367 34778<br><a href="https://www.linkedin.com/in/jishnu-k-myworkshop/" target="_blank">LinkedIn</a> • © 2026 My WorkShop</p></footer>
+<script>
+
+// Add animated tech strip to every page (except home which already has it)
+document.querySelectorAll('.page:not(#page-home)').forEach(pg=>{
+  let bar=document.createElement('div');
+  bar.className='marquee';
+  bar.innerHTML='<div class="marquee-inner">SHOPIFY • WORDPRESS • WOOCOMMERCE • LIQUID • FIGMA • SPEED • CUSTOM THEME • SHOPIFY • WORDPRESS • WOOCOMMERCE • LIQUID • FIGMA • SPEED • CUSTOM THEME • </div>';
+  pg.insertBefore(bar, pg.firstChild);
+});
+
+document.addEventListener('DOMContentLoaded',()=>{ document.querySelectorAll('.page').forEach(p=>{ if(!p.classList.contains('active')) p.style.display='none'; }); }); function applyStack(){document.querySelectorAll('.page').forEach(pg=>{ if(!pg.classList.contains('stack-wrap')) pg.classList.add('stack-wrap'); });} applyStack(); 
+function openBlog(id){ go(id); } function go(page){
+  // Hide all, show only clicked page - critical for menu
+  document.querySelectorAll('.page').forEach(p=>{ p.classList.remove('active'); p.style.display='none'; });
+  let target=document.getElementById('page-'+page);
+  if(target){ target.classList.add('active'); target.style.display='block'; }
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+page).classList.add('active');document.querySelectorAll('nav.desktop button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('#mobileMenu button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('mobileMenu').classList.remove('open');document.querySelectorAll('.card').forEach(c=>{c.style.transform='';c.style.filter='';}); window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.getElementById('hamburger').onclick=()=>document.getElementById('mobileMenu').classList.add('open');
+document.getElementById('closeMenu').onclick=()=>document.getElementById('mobileMenu').classList.remove('open');
+
+
+// PRODUCTION card-stack: JS fallback if sticky is blocked - adds visual stacking via transform
+let ticking=false;
+function updateStack(){ return; /* normal scrolling - no stacking */ } function updateStackOld(){
+  ticking=false;
+  let cards=document.querySelectorAll('.page.active > .card');
+  cards.forEach((card, idx)=>{
+    let rect=card.getBoundingClientRect();
+    // When card reaches top, shrink previous cards slightly to show stack depth
+    if(rect.top<=105 && rect.top>0){
+      cards.forEach((prev, pi)=>{
+        if(pi<idx){
+          let depth=idx-pi;
+          prev.style.transform='scale('+(1 - Math.min(0.06, depth*0.02))+')';
+          prev.style.filter='brightness('+(1 - Math.min(0.25, depth*0.08))+')';
+        }
+      });
+    }
+    if(rect.top>150){ card.style.transform=''; card.style.filter=''; }
+  });
+}
+window.addEventListener('scroll',()=>{ if(!ticking){ requestAnimationFrame(updateStack); ticking=true; } }, {passive:true});
+
+window.addEventListener('scroll',()=>{let h=document.documentElement;let p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById('progress').style.width=p+'%';});
+</script>
+</body>
+</html>
