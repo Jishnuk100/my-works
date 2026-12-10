@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { allBlogPosts, scheduledPosts } from './content/all-posts.mjs';
-import { SITE_URL, escapeHtml, renderBlogPostHtml } from './scripts/render-blog.mjs';
+import { SITE_URL, escapeHtml, renderBlogCardMedia, renderBlogPostHtml } from './scripts/render-blog.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.join(__dirname, 'dist');
@@ -80,7 +80,7 @@ const staticFiles = fs.readdirSync(__dirname).filter((file) => {
 const blogCardsHtml = publishedPosts
   .map(
     (post) =>
-      `<article><p class="muted" style="font-size:13px;margin-bottom:4px">By Jishnu · ${escapeHtml(post.displayDate)} · 6:00 PM IST</p><h3>${escapeHtml(post.h1)}</h3><p>${escapeHtml(post.metaDescription)}</p><a class="l" href="${escapeHtml(post.slug)}">${escapeHtml(post.ctaLabel || 'Read full guide')}</a></article>`
+      `<article>${renderBlogCardMedia(post)}<p class="muted" style="font-size:13px;margin-bottom:4px">By Jishnu · ${escapeHtml(post.displayDate)} · 6:00 PM IST</p><h3>${escapeHtml(post.h1)}</h3><p>${escapeHtml(post.metaDescription)}</p><a class="l" href="${escapeHtml(post.slug)}">${escapeHtml(post.ctaLabel || 'Read full guide')}</a></article>`
   )
   .join('');
 

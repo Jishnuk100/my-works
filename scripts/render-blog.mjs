@@ -46,10 +46,110 @@ export function renderMidCta(cta) {
   return `<aside class="cta-mid" aria-label="Contact Jishnu"><h3>${heading}</h3><p>${body}</p><div class="cta"><a class="btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener">${btnText}</a><a class="btn ghost" href="contact.html">Request a flexible quote</a></div></aside>`;
 }
 
+export function getBlogImage(post) {
+  const cat = String(post?.category || '').toLowerCase();
+  const slug = String(post?.slug || '').toLowerCase();
+
+  if (slug.includes('7-days') || cat.includes('checklist') || cat.includes('compliance') || cat.includes('hiring guide')) {
+    return {
+      base: 'section_launch_timeline_1796893567570',
+      width: 840,
+      height: 630,
+      alt: `${post.h1} — 7-day Shopify store planning and launch sprint desk`,
+      caption: 'Structured 7-day Shopify planning, setup & launch workflow',
+    };
+  }
+  if (cat.includes('pricing') || slug.includes('cost')) {
+    return {
+      base: 'section_pricing_value_1796893571272',
+      width: 840,
+      height: 630,
+      alt: `${post.h1} — transparent Shopify store pricing and e-commerce dashboard`,
+      caption: 'Transparent ₹15,000–₹25,000 custom Shopify development for Indian founders',
+    };
+  }
+  if (cat.includes('agency')) {
+    return {
+      base: 'hero_agency_engineering_1796884273147',
+      width: 840,
+      height: 469,
+      alt: `${post.h1} — white-label Shopify development workflow for Indian digital agencies`,
+      caption: 'Quiet white-label Shopify & WordPress delivery for digital marketing agencies',
+    };
+  }
+  if (cat.includes('custom development') || cat.includes('theme strategy') || slug.includes('figma')) {
+    return {
+      base: 'hero_web_architecture_1796884270981',
+      width: 840,
+      height: 469,
+      alt: `${post.h1} — custom Liquid theme architecture and Figma-to-Shopify conversion`,
+      caption: 'Clean custom Shopify Liquid code with zero bloated apps',
+    };
+  }
+  if (cat.includes('local hiring') || cat.includes('pan-india') || slug.includes('kochi') || slug.includes('cities')) {
+    return {
+      base: 'section_kochi_developer_1796893572398',
+      width: 840,
+      height: 630,
+      alt: `${post.h1} — remote Shopify development studio in Kochi serving brands across India`,
+      caption: 'Kochi, Kerala studio delivering Shopify stores across India',
+    };
+  }
+  if (cat.includes('retention') || cat.includes('post-launch') || slug.includes('whatsapp') || slug.includes('maintenance')) {
+    return {
+      base: 'section_direct_contact_1796893570901',
+      width: 840,
+      height: 630,
+      alt: `${post.h1} — direct WhatsApp commerce and ongoing Shopify store support`,
+      caption: 'Direct WhatsApp customer workflows and reliable post-launch support',
+    };
+  }
+  if (cat.includes('d2c') || cat.includes('niche') || cat.includes('migration')) {
+    return {
+      base: 'section_d2c_showcase_1796893568655',
+      width: 840,
+      height: 630,
+      alt: `${post.h1} — mobile-first Indian D2C Shopify storefront on desktop and mobile`,
+      caption: 'Mobile-first Shopify storefronts tailored for Indian D2C brands',
+    };
+  }
+  if (cat.includes('payments') || cat.includes('performance') || cat.includes('indian e-commerce') || cat.includes('conversion') || cat.includes('analytics')) {
+    return {
+      base: 'hero_shopify_dev_1796884272482',
+      width: 840,
+      height: 469,
+      alt: `${post.h1} — high-converting Indian Shopify store checkout and analytics setup`,
+      caption: 'Fast Indian Shopify stores built for UPI, COD & ad conversion',
+    };
+  }
+  return {
+    base: 'section_wordpress_studio_1796893570543',
+    width: 840,
+    height: 630,
+    alt: `${post.h1} — Shopify and WordPress web architecture studio`,
+    caption: 'Practical Shopify, WordPress & SEO architecture guides by Jishnu',
+  };
+}
+
+export function renderBlogCardMedia(post) {
+  const img = getBlogImage(post);
+  const alt = escapeHtml(img.alt);
+  return `<div class="card-media"><picture><source type="image/webp" srcset="src/assets/images/${img.base}_480.webp 480w, src/assets/images/${img.base}_840.webp 840w" sizes="(max-width:860px) 100vw, 360px"><img src="src/assets/images/${img.base}.jpg" alt="${alt}" width="${img.width}" height="${img.height}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></picture></div>`;
+}
+
+export function renderPostCover(post) {
+  const img = getBlogImage(post);
+  const alt = escapeHtml(img.alt);
+  const cap = escapeHtml(img.caption);
+  return `<figure class="sec-media wide post-cover"><picture><source type="image/webp" srcset="src/assets/images/${img.base}_480.webp 480w, src/assets/images/${img.base}_840.webp 840w" sizes="(max-width:860px) 100vw, 780px"><img src="src/assets/images/${img.base}.jpg" alt="${alt}" width="${img.width}" height="${img.height}" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"></picture><figcaption class="sec-cap">${cap}</figcaption></figure>`;
+}
+
 export function renderBlogPostHtml(post, relatedPosts = [], styleTag = '<link rel="stylesheet" href="style.css">') {
   const canonicalUrl = `${SITE_URL}/${post.slug}`;
   const fullTitle = `${post.metaTitle} | My WorkShop`;
   const publishIso = `${post.publishDate}T18:00:00+05:30`;
+  const coverImg = getBlogImage(post);
+  const coverImgUrl = `${SITE_URL}/src/assets/images/${coverImg.base}.jpg`;
   const waEndText = encodeURIComponent(
     post.endCtaText ||
       `Hi Jishnu, I just read "${post.h1}" and want to discuss my budget and requirements.`
@@ -107,6 +207,7 @@ export function renderBlogPostHtml(post, relatedPosts = [], styleTag = '<link re
       '@type': 'BlogPosting',
       headline: post.h1,
       description: post.metaDescription,
+      image: coverImgUrl,
       keywords: (post.keywords || []).join(', '),
       inLanguage: 'en-IN',
       author: { '@id': `${SITE_URL}/#me` },
@@ -183,14 +284,14 @@ export function renderBlogPostHtml(post, relatedPosts = [], styleTag = '<link re
       ? `<section class="alt"><div class="w"><h2>More Shopify &amp; agency guides by Jishnu</h2><div class="cards">${relatedPosts
           .map(
             (rel) =>
-              `<article><p class="muted" style="font-size:13px;margin-bottom:4px">${escapeHtml(rel.displayDate)} · 6:00 PM IST</p><h3>${escapeHtml(rel.h1)}</h3><p>${escapeHtml(rel.metaDescription)}</p><a class="l" href="${escapeHtml(rel.slug)}">${escapeHtml(rel.ctaLabel || 'Read full guide')}</a></article>`
+              `<article>${renderBlogCardMedia(rel)}<p class="muted" style="font-size:13px;margin-bottom:4px">${escapeHtml(rel.displayDate)} · 6:00 PM IST</p><h3>${escapeHtml(rel.h1)}</h3><p>${escapeHtml(rel.metaDescription)}</p><a class="l" href="${escapeHtml(rel.slug)}">${escapeHtml(rel.ctaLabel || 'Read full guide')}</a></article>`
           )
           .join('')}</div></div></section>`
       : '';
 
   return `<!DOCTYPE html><html lang="en-IN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(fullTitle)}</title><meta name="description" content="${escapeHtml(post.metaDescription)}"><meta name="author" content="Jishnu"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="icon" href="/favicon.ico"><link rel="canonical" href="${escapeHtml(canonicalUrl)}">
-<meta name="geo.region" content="IN-KL"><meta name="geo.placename" content="Kochi, Kerala"><meta property="og:type" content="article"><meta property="og:site_name" content="My WorkShop"><meta property="og:locale" content="en_IN"><meta property="og:title" content="${escapeHtml(fullTitle)}"><meta property="og:description" content="${escapeHtml(post.metaDescription)}"><meta property="og:url" content="${escapeHtml(canonicalUrl)}"><meta property="article:published_time" content="${escapeHtml(publishIso)}"><meta property="article:author" content="Jishnu"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(fullTitle)}"><meta name="twitter:description" content="${escapeHtml(post.metaDescription)}">
+<meta name="geo.region" content="IN-KL"><meta name="geo.placename" content="Kochi, Kerala"><meta property="og:type" content="article"><meta property="og:site_name" content="My WorkShop"><meta property="og:locale" content="en_IN"><meta property="og:title" content="${escapeHtml(fullTitle)}"><meta property="og:description" content="${escapeHtml(post.metaDescription)}"><meta property="og:url" content="${escapeHtml(canonicalUrl)}"><meta property="og:image" content="${escapeHtml(coverImgUrl)}"><meta property="article:published_time" content="${escapeHtml(publishIso)}"><meta property="article:author" content="Jishnu"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(fullTitle)}"><meta name="twitter:description" content="${escapeHtml(post.metaDescription)}"><meta name="twitter:image" content="${escapeHtml(coverImgUrl)}">
 ${styleTag}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet"></noscript>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9732LMLE6S"></script>
@@ -203,6 +304,7 @@ ${styleTag}
 <script type="application/ld+json">${schemaJson}</script></head><body><div id="bar" aria-hidden="true"></div>
 <header id="hd"><div class="w nav"><a class="logo" href="index.html">My WorkShop<i>.</i></a><nav id="nv" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Me</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html">Contacts</a></li><li><a href="blogs.html" class="on">Blogs</a></li></ul></nav><a class="btn" href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">WhatsApp</a><button id="mb" type="button" aria-label="Menu" aria-expanded="false">☰</button></div></header>
 <main><section class="ph"><div class="w"><p class="crumb"><a href="index.html">Home</a> / <a href="blogs.html">Blogs</a> / ${escapeHtml(post.category || 'Guide')}</p><article class="post"><h1 style="font-size:clamp(30px,5vw,48px)">${escapeHtml(post.h1)}</h1><p class="post-meta"><span>By <strong>Jishnu</strong> · Kochi, Kerala</span><span aria-hidden="true">·</span><time datetime="${escapeHtml(publishIso)}">${escapeHtml(post.displayDate)} · 6:00 PM IST</time><span aria-hidden="true">·</span><span>${escapeHtml(post.readTime || '6 min read')}</span></p>
+${renderPostCover(post)}
 <p class="qa"><b>Quick answer:</b> ${escapeHtml(post.quickAnswer)}</p>
 ${takeawaysHtml}
 ${sectionsHtml}
