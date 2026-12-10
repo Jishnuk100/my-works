@@ -74,6 +74,19 @@
       ]
     },
     {
+      "source": "/7e4a9c2f1b8d4e6a9c3f5a1d8b2e7c4f.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
       "source": "/src/assets/images/(.*)",
       "headers": [
         {

@@ -39,7 +39,7 @@ jobs:
           AUTHOR_EMAIL=$(git log -1 --pretty=format:'%ae')
           git config user.name "${AUTHOR_NAME:-github-actions[bot]}"
           git config user.email "${AUTHOR_EMAIL:-github-actions[bot]@users.noreply.github.com}"
-          git add .publish-state.json sitemap.xml llms.txt blog-schedule.json
+          git add .publish-state.json sitemap.xml rss.xml llms.txt blog-schedule.json
           git commit -m "chore(blog): auto-publish scheduled post (${{ steps.schedule.outputs.new_slugs }})"
           git push
 
@@ -48,3 +48,7 @@ jobs:
         env:
           VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: curl -sSf -X POST "$VERCEL_DEPLOY_HOOK"
+
+      - name: Ping IndexNow for instant Bing & AI search indexing
+        if: steps.schedule.outputs.should_publish == 'true'
+        run: npm run indexnow || true

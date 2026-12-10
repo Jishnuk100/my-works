@@ -68,6 +68,16 @@ function cleanSlug(slug) {
   return String(slug || '').replace(/\.html$/i, '');
 }
 
+function normalizeCleanUrls(html) {
+  return html
+    .replace(/href="(\/?)index\.html(#[^"]*)?"/g, (_, _slash, hash = '') => `href="/${hash}"`)
+    .replace(
+      /href="(?!https?:|mailto:|tel:|#|\/?#)([^":]+?)\.html(#[^"]*)?"/g,
+      (_, target, hash = '') => `href="/${target.replace(/^\.?\//, '')}${hash}"`
+    )
+    .replace(/site\.js\?v=5/g, 'site.js?v=6');
+}
+
 function getFilterBuckets(post) {
   const cat = String(post.category || '').toLowerCase();
   const slug = String(post.slug || '').toLowerCase();
@@ -143,7 +153,8 @@ const staticFiles = fs.readdirSync(__dirname).filter((file) => {
     file === 'favicon.ico' ||
     file === 'apple-touch-icon.png' ||
     file === 'icon-512.png' ||
-    file === 'robots.txt'
+    file === 'robots.txt' ||
+    file === '7e4a9c2f1b8d4e6a9c3f5a1d8b2e7c4f.txt'
   );
 });
 
@@ -158,7 +169,7 @@ const blogCardsHtml = publishedPosts
     ]
       .join(' ')
       .toLowerCase();
-    return `<article data-cat="${escapeHtml(cats)}" data-search="${escapeHtml(searchText)}">${renderBlogCardMedia(post)}<p class="muted" style="font-size:13px;margin-bottom:4px">By Jishnu · ${escapeHtml(post.displayDate)} · 6:00 PM IST</p><h3>${escapeHtml(post.h1)}</h3><p>${escapeHtml(post.metaDescription)}</p><a class="l" href="${escapeHtml(post.slug)}">${escapeHtml(post.ctaLabel || 'Read full guide')}</a></article>`;
+    return `<article data-cat="${escapeHtml(cats)}" data-search="${escapeHtml(searchText)}">${renderBlogCardMedia(post)}<p class="muted" style="font-size:13px;margin-bottom:4px">By Jishnu · ${escapeHtml(post.displayDate)} · 6:00 PM IST</p><h3>${escapeHtml(post.h1)}</h3><p>${escapeHtml(post.metaDescription)}</p><a class="l" href="/${escapeHtml(cleanSlug(post.slug))}">${escapeHtml(post.ctaLabel || 'Read full guide')}</a></article>`;
   })
   .join('');
 
@@ -166,7 +177,7 @@ const homeBlogCardsHtml = publishedPosts
   .slice(0, 3)
   .map(
     (post) =>
-      `<article>${renderBlogCardMedia(post)}<p class="muted" style="font-size:13px;margin-bottom:4px">By Jishnu · ${escapeHtml(post.displayDate)} · 6:00 PM IST</p><h3>${escapeHtml(post.h1)}</h3><p>${escapeHtml(post.metaDescription)}</p><a class="l" href="${escapeHtml(post.slug)}">${escapeHtml(post.ctaLabel || 'Read full guide')}</a></article>`
+      `<article>${renderBlogCardMedia(post)}<p class="muted" style="font-size:13px;margin-bottom:4px">By Jishnu · ${escapeHtml(post.displayDate)} · 6:00 PM IST</p><h3>${escapeHtml(post.h1)}</h3><p>${escapeHtml(post.metaDescription)}</p><a class="l" href="/${escapeHtml(cleanSlug(post.slug))}">${escapeHtml(post.ctaLabel || 'Read full guide')}</a></article>`
   )
   .join('');
 
@@ -187,7 +198,9 @@ for (const file of staticFiles) {
         `<!-- HOME_BLOGS_START -->${homeBlogCardsHtml}<!-- HOME_BLOGS_END -->`
       );
     }
-    const inlined = html.replace('<link rel="stylesheet" href="style.css">', inlineStyleTag);
+    const inlined = normalizeCleanUrls(
+      html.replace('<link rel="stylesheet" href="style.css">', inlineStyleTag)
+    );
     fs.writeFileSync(destPath, inlined, 'utf8');
   } else {
     fs.copyFileSync(srcPath, destPath);
@@ -202,13 +215,15 @@ for (const post of publishedPosts) {
       throw new Error(`Legacy blog source file not found: ${post.source}`);
     }
     const html = fs.readFileSync(srcPath, 'utf8');
-    const inlined = html.replace('<link rel="stylesheet" href="style.css">', inlineStyleTag);
+    const inlined = normalizeCleanUrls(
+      html.replace('<link rel="stylesheet" href="style.css">', inlineStyleTag)
+    );
     fs.writeFileSync(destPath, inlined, 'utf8');
   } else {
     const related = publishedPosts
       .filter((other) => other.slug !== post.slug)
       .slice(0, 3);
-    const renderedHtml = renderBlogPostHtml(post, related, inlineStyleTag);
+    const renderedHtml = normalizeCleanUrls(renderBlogPostHtml(post, related, inlineStyleTag));
     fs.writeFileSync(destPath, renderedHtml, 'utf8');
   }
 }
@@ -219,9 +234,16 @@ const coreSitemapPages = [
   `${SITE_URL}/services`,
   `${SITE_URL}/pricing`,
   `${SITE_URL}/shopify-cost-calculator`,
+  `${SITE_URL}/cod-rto-profit-calculator`,
   `${SITE_URL}/agency-partner`,
   `${SITE_URL}/figma-to-shopify`,
+  `${SITE_URL}/wordpress-developer-india`,
+  `${SITE_URL}/shopify-speed-optimization`,
+  `${SITE_URL}/shopify-vs-woocommerce-india`,
   `${SITE_URL}/shopify-developer-kochi`,
+  `${SITE_URL}/shopify-developer-bangalore`,
+  `${SITE_URL}/shopify-developer-mumbai`,
+  `${SITE_URL}/shopify-developer-delhi`,
   `${SITE_URL}/projects`,
   `${SITE_URL}/contact`,
   `${SITE_URL}/blogs`,
@@ -290,17 +312,24 @@ const llmsTxt = `# My WorkShop by Jishnu
 
 > Affordable custom Shopify and WordPress web development studio based in Kochi, Kerala, serving first-time founders and digital marketing agencies across India. Custom Shopify stores built in 7 days for ₹15,000 to ₹25,000 (flexible to client budget) to help new business owners avoid ₹50,000–₹1,00,000 agency costs, plus low-budget white-label Shopify and WordPress partnerships for agencies.
 
-## Core Pages
+## Core Pages & Free Tools
 
 - [Home](${SITE_URL}/): Overview of 7-day Shopify store launches, WordPress builds, Figma conversions, and white-label agency partnerships.
 - [Shopify Cost Calculator India](${SITE_URL}/shopify-cost-calculator): Interactive instant Shopify store development cost estimator comparing ₹50k–₹1L agency quotes against Jishnu's ₹15k–₹25k budget-flexible builds.
+- [Indian D2C COD vs Prepaid RTO Profit Calculator](${SITE_URL}/cod-rto-profit-calculator): Interactive calculator showing monthly COD RTO cash burn and net profit upside from Prepaid UPI discounts.
 - [White-Label Agency Partner](${SITE_URL}/agency-partner): Dedicated NDA-protected Shopify and WordPress development partnership for Indian digital marketing agencies.
 - [Figma to Shopify India](${SITE_URL}/figma-to-shopify): Pixel-accurate Figma to Shopify Liquid theme conversion with zero bloated apps.
-- [Shopify Developer Kochi & Pan-India](${SITE_URL}/shopify-developer-kochi): Local Kochi, Kerala studio serving founders and agencies across Mumbai, Delhi, Bangalore, Chennai, Hyderabad, Pune, and Ahmedabad.
+- [WordPress & WooCommerce Developer India](${SITE_URL}/wordpress-developer-india): Fast WordPress business sites from ₹10,000 and WooCommerce stores with Razorpay UPI and zero plugin bloat.
+- [Shopify Speed Optimization India](${SITE_URL}/shopify-speed-optimization): Liquid-level Core Web Vitals optimization and orphaned app script cleanup from ₹5,000.
+- [Shopify vs WooCommerce India (2026)](${SITE_URL}/shopify-vs-woocommerce-india): Unbiased side-by-side platform comparison for Indian founders.
+- [Shopify Developer Kochi & Kerala](${SITE_URL}/shopify-developer-kochi): Local Kochi, Kerala studio serving Ernakulam, Trivandrum, Thrissur, Calicut, and pan-India.
+- [Shopify Developer Bangalore](${SITE_URL}/shopify-developer-bangalore): Direct ₹15k–₹25k custom Shopify & Figma-to-Shopify builds for Bengaluru startups and agencies.
+- [Shopify Developer Mumbai](${SITE_URL}/shopify-developer-mumbai): Custom fashion, beauty, and D2C Shopify stores for Mumbai brands and agencies.
+- [Shopify Developer Delhi NCR](${SITE_URL}/shopify-developer-delhi): 7-day Shopify launches with UPI/COD controls for Delhi, Gurgaon, and Noida D2C brands.
 - [About Jishnu](${SITE_URL}/about): Background, mission, and skills of founder Jishnu in Kochi, Kerala.
 - [Services](${SITE_URL}/services): Affordable Shopify development, WordPress and WooCommerce websites, white-label agency partnerships, Figma to Shopify, and speed optimization.
-- [Pricing](${SITE_URL}/pricing): Transparent, budget-flexible pricing from ₹15,000 to ₹25,000 for custom Shopify development and monthly support from ₹5,000.
-- [Projects](${SITE_URL}/projects): Live Shopify stores and case studies including Unmaya, Trekkamp, The Pret Co, Artpetika, Sozni Store, and Tenzy Club.
+- [Pricing](${SITE_URL}/pricing): Transparent, budget-flexible pricing from ₹15,000 to ₹25,000 for custom Shopify development, WordPress from ₹10,000, and monthly support from ₹5,000.
+- [Projects](${SITE_URL}/projects): Live Shopify stores and case studies including Unmaya, Trekkamp, The Pret Co, and Artpetika.
 - [Contact](${SITE_URL}/contact): Direct WhatsApp (+91 77367 34778), email (jishnuk100@gmail.com), and 24-hour flexible quotes.
 
 ## Guides & Blog (SEO, AEO & GEO)

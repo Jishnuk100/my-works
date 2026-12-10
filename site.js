@@ -150,12 +150,67 @@ applyFilter();
 }
 applyFilter();
 }
+const rto=$('#rto-calc');
+if(rto){
+const g=id=>Number($('#'+id)?.value||0);
+const outProfit=$('#rto-profit'),outLoss=$('#rto-loss'),outPerOrder=$('#rto-per-order'),outGain=$('#rto-gain'),outList=$('#rto-breakdown'),rtoWa=$('#rto-wa');
+const codVal=$('#rto-cod-val'),rateVal=$('#rto-rate-val');
+const calcProfit=(orders,price,cogs,ad,ship,codPct,rtoPct,upiDisc)=>{
+const codOrders=orders*(codPct/100);
+const preOrders=orders-codOrders;
+const codDel=codOrders*(1-rtoPct/100);
+const codRet=codOrders*(rtoPct/100);
+const preDel=preOrders*0.98;
+const preRet=preOrders*0.02;
+const rev=codDel*price+preDel*(price-upiDisc);
+const prodCost=(codDel+preDel)*cogs;
+const adCost=orders*ad;
+const fwdShip=orders*ship;
+const revShip=(codRet+preRet)*ship*0.85;
+const pgFee=preOrders*(price-upiDisc)*0.02;
+const codFee=codDel*25;
+const net=rev-prodCost-adCost-fwdShip-revShip-pgFee-codFee;
+const rtoBurn=codRet*(ad+ship*1.85);
+return{net,rtoBurn,codDel,codRet,preDel};
+};
+const updateRto=()=>{
+const price=Math.max(100,g('rto-price')),cogs=Math.max(0,g('rto-cogs')),ad=Math.max(0,g('rto-ad')),ship=Math.max(0,g('rto-ship')),orders=Math.max(10,g('rto-orders')),codPct=g('rto-cod'),rtoPct=g('rto-rate'),upiDisc=Math.max(0,g('rto-disc'));
+if(codVal)codVal.textContent=codPct+'%';
+if(rateVal)rateVal.textContent=rtoPct+'%';
+const cur=calcProfit(orders,price,cogs,ad,ship,codPct,rtoPct,upiDisc);
+const betterCod=Math.max(15,codPct-20);
+const better=calcProfit(orders,price,cogs,ad,ship,betterCod,Math.max(8,rtoPct-4),upiDisc);
+const upside=Math.max(0,better.net-cur.net);
+const perDelivered=cur.net/Math.max(1,cur.codDel+cur.preDel);
+if(outProfit)outProfit.textContent=(cur.net<0?'-':'')+fmtInr(Math.abs(cur.net));
+if(outLoss)outLoss.textContent=fmtInr(cur.rtoBurn);
+if(outPerOrder)outPerOrder.textContent=(perDelivered<0?'-':'')+fmtInr(Math.abs(perDelivered));
+if(outGain)outGain.innerHTML='Shifting 20% of COD orders to Prepaid UPI adds roughly <b>'+fmtInr(upside)+'/month</b> in net profit.';
+if(outList){
+outList.innerHTML=[
+'Delivered orders/mo: '+Math.round(cur.codDel+cur.preDel)+' of '+orders,
+'Estimated COD RTO returns/mo: '+Math.round(cur.codRet)+' orders',
+'Monthly cash burned on RTO ads & two-way shipping: '+fmtInr(cur.rtoBurn),
+'Projected profit at '+betterCod+'% COD share: '+(better.net<0?'-':'')+fmtInr(Math.abs(better.net))+'/mo'
+].map(s=>'<li>'+s+'</li>').join('');
+}
+if(rtoWa){
+const msg='Hi Jishnu, I used your COD vs Prepaid RTO Calculator:\n- Price: '+fmtInr(price)+' | Monthly Orders: '+orders+'\n- COD Share: '+codPct+'% | RTO Rate: '+rtoPct+'%\n- Monthly RTO Loss: '+fmtInr(cur.rtoBurn)+'\nI want to set up custom Prepaid UPI discounts & COD rules on Shopify.';
+rtoWa.href='https://wa.me/'+W+'?text='+encodeURIComponent(msg);
+}
+};
+rto.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',updateRto));
+updateRto();
+}
 document.addEventListener('click',e=>{
 const a=e.target.closest('a');
 if(!a)return;
 const href=a.getAttribute('href')||'';
 if(a.id==='calc-wa'){
 track('calculator_quote_click',{estimate:$('#calc-total')?.textContent||'',page_path:location.pathname});
+}
+if(a.id==='rto-wa'){
+track('rto_calc_quote_click',{monthly_rto_loss:$('#rto-loss')?.textContent||'',page_path:location.pathname});
 }
 if(href.includes('wa.me')){
 track('whatsapp_click',{link_text:(a.textContent||'').trim().slice(0,60),page_path:location.pathname});
