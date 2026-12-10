@@ -1,0 +1,514 @@
+{
+  "siteUrl": "https://my-work-shop.vercel.app",
+  "timezone": "Asia/Kolkata",
+  "dailyPublishTimeIST": "6:00 PM IST",
+  "totalScheduledDays": 28,
+  "posts": [
+    {
+      "day": 1,
+      "slug": "blog-affordable-shopify-store-development-india.html",
+      "title": "Affordable Shopify Store Development in India: Cut ₹1 Lakh Agency Costs to ₹15,000–₹25,000",
+      "description": "Skip ₹50,000–₹1,00,000 agency quotes. Launch a custom Indian Shopify store for ₹15,000–₹25,000 with flexible pricing for new founders and agencies.",
+      "category": "Shopify Pricing India",
+      "publishDate": "2026-12-10",
+      "publishAt": "2026-12-10T12:00:00+05:30",
+      "displayDate": "10 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "affordable Shopify store development India",
+        "Shopify store under 25000 India",
+        "Shopify developer India low budget",
+        "Shopify website cost for beginners India",
+        "freelance Shopify developer Kochi Kerala"
+      ]
+    },
+    {
+      "day": 2,
+      "slug": "blog-shopify-freelancer-vs-agency-india.html",
+      "title": "Shopify Freelancer vs Agency in India: Why Pay ₹1 Lakh When ₹15,000–₹25,000 Works?",
+      "description": "Should you pay a Shopify agency ₹50,000–₹1,00,000 or hire a freelance Shopify developer in India for ₹15,000–₹25,000? Honest breakdown for founders.",
+      "category": "Hiring Guide",
+      "publishDate": "2026-12-11",
+      "publishAt": "2026-12-11T18:00:00+05:30",
+      "displayDate": "11 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "Shopify freelancer vs agency India",
+        "hire freelance Shopify developer India",
+        "Shopify agency charges in India",
+        "best budget Shopify developer India"
+      ]
+    },
+    {
+      "day": 3,
+      "slug": "blog-white-label-shopify-developer-india-agencies.html",
+      "title": "White-Label Shopify Developer for Digital Marketing Agencies in India: Retain Clients & Upsell More",
+      "description": "Partner with a low-budget, NDA-ready white-label Shopify developer in India. Accept client web enquiries without a dev team and upsell SEO & ads.",
+      "category": "Agency Partnerships",
+      "publishDate": "2026-12-12",
+      "publishAt": "2026-12-12T18:00:00+05:30",
+      "displayDate": "12 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "white label Shopify developer India",
+        "Shopify development partner for digital agencies",
+        "outsource Shopify development India",
+        "silent technical partner Shopify India",
+        "NDA protected Shopify developer India"
+      ]
+    },
+    {
+      "day": 4,
+      "slug": "blog-start-d2c-brand-shopify-india-low-budget.html",
+      "title": "How to Start a D2C Brand on Shopify in India on a Low Budget (2026 Blueprint)",
+      "description": "Step-by-step blueprint to launch a profitable Indian D2C brand on Shopify on a low budget—store setup, UPI/COD, Shiprocket, and smart capital allocation.",
+      "category": "D2C Launch Guide",
+      "publishDate": "2026-12-13",
+      "publishAt": "2026-12-13T18:00:00+05:30",
+      "displayDate": "13 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "how to start D2C brand on Shopify India low budget",
+        "start online store in India low investment",
+        "Shopify India beginner guide",
+        "D2C ecommerce launch budget India"
+      ]
+    },
+    {
+      "day": 5,
+      "slug": "blog-shopify-payment-shipping-cod-india.html",
+      "title": "Shopify Payments, UPI, COD & Shiprocket Setup Guide for Indian D2C Brands",
+      "description": "Complete Indian Shopify setup guide: Razorpay & Cashfree UPI gateways, Shiprocket courier syncing, COD rules, RTO protection, and GST invoices.",
+      "category": "Payments & Logistics",
+      "publishDate": "2026-12-14",
+      "publishAt": "2026-12-14T18:00:00+05:30",
+      "displayDate": "14 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "Shopify UPI payment gateway India",
+        "Shopify Razorpay Cashfree setup India",
+        "Shopify Shiprocket integration India",
+        "Shopify COD setup India"
+      ]
+    },
+    {
+      "day": 6,
+      "slug": "blog-shopify-vs-woocommerce-india.html",
+      "title": "Shopify vs WooCommerce in India: Honest Cost, Speed & Maintenance Comparison",
+      "description": "Shopify vs WooCommerce in India compared honestly: total yearly cost, mobile speed, UPI/Shiprocket support, maintenance effort, and which fits your business.",
+      "category": "Platform Comparison",
+      "publishDate": "2026-12-15",
+      "publishAt": "2026-12-15T18:00:00+05:30",
+      "displayDate": "15 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "Shopify vs WooCommerce India",
+        "best ecommerce platform India small business",
+        "WooCommerce vs Shopify total cost India",
+        "Shopify or WordPress for D2C India"
+      ]
+    },
+    {
+      "day": 7,
+      "slug": "blog-figma-to-shopify-conversion-india.html",
+      "title": "Figma to Shopify Conversion in India: Process, Cost & Handoff Checklist",
+      "description": "Turn your Figma design into clean, fast Shopify 2.0 Liquid code in India for ₹15,000–₹25,000 (flexible budget)—ideal for brands & design agencies.",
+      "category": "Custom Development",
+      "publishDate": "2026-12-16",
+      "publishAt": "2026-12-16T18:00:00+05:30",
+      "displayDate": "16 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "Figma to Shopify conversion India",
+        "Figma to Shopify cost India",
+        "custom Shopify Liquid developer India",
+        "Figma to Shopify for design agencies"
+      ]
+    },
+    {
+      "day": 8,
+      "slug": "blog-digital-marketing-agencies-upsell-shopify-clients.html",
+      "title": "How Digital Marketing Agencies Retain & Upsell Clients With White-Label Shopify Builds",
+      "description": "Turn website enquiries into long-term SEO and Meta Ads retainers. Use a low-budget white-label Shopify developer to retain clients and increase agency MRR.",
+      "category": "Agency Growth",
+      "publishDate": "2026-12-17",
+      "publishAt": "2026-12-17T18:00:00+05:30",
+      "displayDate": "17 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "digital marketing agency offer Shopify websites",
+        "how agencies upsell SEO and ads after web design",
+        "low budget Shopify partner for marketing agencies India",
+        "increase agency MRR with white label web development"
+      ]
+    },
+    {
+      "day": 9,
+      "slug": "blog-instagram-business-to-shopify-store-india.html",
+      "title": "Moving From Instagram DMs to a Shopify Store in India: Complete 2026 Playbook",
+      "description": "Tired of replying \"Price please?\" in Instagram DMs? Move your Indian Instagram shop to a Shopify store for ₹15,000–₹25,000 and automate UPI & Shiprocket.",
+      "category": "D2C Growth",
+      "publishDate": "2026-12-18",
+      "publishAt": "2026-12-18T18:00:00+05:30",
+      "displayDate": "18 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "convert Instagram shop to Shopify store India",
+        "Instagram business website cost India",
+        "Shopify store for Instagram sellers India",
+        "stop taking orders on Instagram DM India"
+      ]
+    },
+    {
+      "day": 10,
+      "slug": "blog-shopify-speed-optimization-guide.html",
+      "title": "How to Fix a Slow Shopify Store: Practical Mobile Speed & Core Web Vitals Guide",
+      "description": "Fix a slow Indian Shopify store without shady fake-score scripts. Practical Liquid, WebP image, app cleanup, and mobile Core Web Vitals fixes by Jishnu.",
+      "category": "Performance & CRO",
+      "publishDate": "2026-12-19",
+      "publishAt": "2026-12-19T18:00:00+05:30",
+      "displayDate": "19 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "Shopify speed optimization India",
+        "fix slow Shopify store mobile",
+        "Shopify Core Web Vitals optimization",
+        "increase Shopify PageSpeed score legitimately"
+      ]
+    },
+    {
+      "day": 11,
+      "slug": "blog-hire-shopify-developer-kerala-kochi.html",
+      "title": "How to Hire a Shopify Developer in Kochi, Kerala Without Overpaying",
+      "description": "Looking for a Shopify developer in Kochi or Kerala? Compare local rates (₹15,000–₹25,000 vs ₹80k agencies), check red flags, and hire directly with Jishnu.",
+      "category": "Local Hiring Guide",
+      "publishDate": "2026-12-20",
+      "publishAt": "2026-12-20T18:00:00+05:30",
+      "displayDate": "20 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "Shopify developer in Kochi Kerala",
+        "freelance Shopify developer Kerala",
+        "ecommerce website development Kochi cost",
+        "Shopify expert Kochi Infopark Kakkanad"
+      ]
+    },
+    {
+      "day": 12,
+      "slug": "blog-shopify-cod-rto-reduction-india.html",
+      "title": "How Indian Shopify Stores Cut COD RTO Losses by 30%–50% Without Killing Sales",
+      "description": "Cut Return to Origin (RTO) losses on your Indian Shopify store with prepaid UPI incentives, WhatsApp COD confirmation, address validation, and partial COD.",
+      "category": "Indian E-Commerce",
+      "publishDate": "2026-12-21",
+      "publishAt": "2026-12-21T18:00:00+05:30",
+      "displayDate": "21 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "reduce COD RTO Shopify India",
+        "Shopify COD verification India",
+        "stop fake COD orders Shopify India",
+        "partial COD Shopify India"
+      ]
+    },
+    {
+      "day": 13,
+      "slug": "blog-do-you-need-gst-for-shopify-india.html",
+      "title": "Do You Need GST to Start a Shopify Store in India? Invoices, Taxes & HSN Guide",
+      "description": "Clear guide for new Indian Shopify founders: when GST registration is needed, how to configure tax-inclusive INR pricing, HSN codes, and GST invoices cleanly.",
+      "category": "Compliance & Setup",
+      "publishDate": "2026-12-22",
+      "publishAt": "2026-12-22T18:00:00+05:30",
+      "displayDate": "22 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "do I need GST to start Shopify store India",
+        "Shopify GST invoice setup India",
+        "Shopify HSN code setup India",
+        "sell on Shopify without GST India"
+      ]
+    },
+    {
+      "day": 14,
+      "slug": "blog-outsource-shopify-development-india-agency-checklist.html",
+      "title": "Outsourcing Shopify Development for Your Agency: NDA, Margin & Handoff Checklist",
+      "description": "Checklist for digital marketing agencies outsourcing Shopify development in India: NDA protection, flexible pricing, staging QA, and client handoff rules.",
+      "category": "Agency Partnerships",
+      "publishDate": "2026-12-23",
+      "publishAt": "2026-12-23T18:00:00+05:30",
+      "displayDate": "23 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "outsource Shopify development India agency",
+        "NDA Shopify developer India",
+        "white label ecommerce QA checklist",
+        "hire dedicated Shopify developer agency model India"
+      ]
+    },
+    {
+      "day": 15,
+      "slug": "blog-shopify-seo-checklist-india.html",
+      "title": "Shopify SEO Checklist for Indian Stores: Rank on Google Without Relying Only on Paid Ads",
+      "description": "Complete 2026 Shopify SEO, AEO & GEO checklist for Indian D2C brands: collection keywords, schema markup, mobile speed, and blog strategy without paid ads.",
+      "category": "Shopify SEO & AEO",
+      "publishDate": "2026-12-24",
+      "publishAt": "2026-12-24T18:00:00+05:30",
+      "displayDate": "24 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "Shopify SEO checklist India",
+        "how to rank Shopify store on Google India",
+        "Shopify technical SEO guide India",
+        "Shopify AEO GEO optimization"
+      ]
+    },
+    {
+      "day": 16,
+      "slug": "blog-shopify-dawn-theme-customization-vs-paid-theme.html",
+      "title": "Customizing Shopify’s Free Dawn Theme vs Buying a ₹25,000–₹35,000 Paid Theme",
+      "description": "Should you buy a ₹25,000–₹35,000 paid Shopify theme or customize Shopify’s free Dawn theme with clean Liquid? Honest advice for budget-conscious Indian brands.",
+      "category": "Theme Strategy",
+      "publishDate": "2026-12-25",
+      "publishAt": "2026-12-25T18:00:00+05:30",
+      "displayDate": "25 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "Shopify Dawn theme customization India",
+        "Shopify free theme vs paid theme India",
+        "best free Shopify theme for Indian store",
+        "custom Shopify Liquid sections on Dawn"
+      ]
+    },
+    {
+      "day": 17,
+      "slug": "blog-woocommerce-to-shopify-migration-india.html",
+      "title": "WooCommerce to Shopify Migration in India Without Losing Google Rankings or Orders",
+      "description": "Migrate from a slow or buggy WooCommerce site to Shopify in India for ₹15,000–₹25,000 while keeping products, customers, and Google rankings intact via 301 redirects.",
+      "category": "Store Migration",
+      "publishDate": "2026-12-26",
+      "publishAt": "2026-12-26T18:00:00+05:30",
+      "displayDate": "26 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "WooCommerce to Shopify migration India",
+        "migrate WordPress store to Shopify cost India",
+        "Shopify migration partner for agencies India",
+        "preserve SEO WooCommerce to Shopify 301 redirects"
+      ]
+    },
+    {
+      "day": 18,
+      "slug": "blog-shopify-fashion-clothing-boutique-india.html",
+      "title": "Building a Shopify Store for an Indian Clothing, Saree or Boutique Brand",
+      "description": "Launch a high-converting Indian clothing, saree, ethnic wear, or streetwear Shopify store for ₹15,000–₹25,000 with size charts, swatches, and low return rates.",
+      "category": "Niche E-Commerce",
+      "publishDate": "2026-12-27",
+      "publishAt": "2026-12-27T18:00:00+05:30",
+      "displayDate": "27 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "Shopify store for clothing brand India",
+        "boutique ecommerce website cost India",
+        "Shopify saree ethnic wear store India",
+        "reduce apparel returns Shopify India"
+      ]
+    },
+    {
+      "day": 19,
+      "slug": "blog-shopify-whatsapp-marketing-abandoned-cart-india.html",
+      "title": "Shopify WhatsApp Integration in India: Chat, Order Updates & Abandoned Cart Recovery",
+      "description": "Use WhatsApp on your Indian Shopify store to answer buyer questions, send order updates, confirm COD, and recover abandoned carts—free & paid options compared.",
+      "category": "Retention & Conversion",
+      "publishDate": "2026-12-28",
+      "publishAt": "2026-12-28T18:00:00+05:30",
+      "displayDate": "28 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "Shopify WhatsApp integration India",
+        "Shopify WhatsApp abandoned cart recovery India",
+        "WhatsApp chat button Shopify without app",
+        "Interakt Wati AiSensy Shopify India"
+      ]
+    },
+    {
+      "day": 20,
+      "slug": "blog-shopify-product-page-conversion-checklist-india.html",
+      "title": "High-Converting Shopify Product Page Checklist for Indian Mobile Buyers",
+      "description": "Turn more mobile Instagram and Google clicks into orders. Follow this 10-point Indian Shopify product page checklist for trust, clarity, and faster checkouts.",
+      "category": "Conversion Optimization",
+      "publishDate": "2026-12-29",
+      "publishAt": "2026-12-29T18:00:00+05:30",
+      "displayDate": "29 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "high converting Shopify product page India",
+        "Shopify conversion rate optimization India",
+        "improve Shopify mobile sales India",
+        "Shopify product page layout checklist"
+      ]
+    },
+    {
+      "day": 21,
+      "slug": "blog-white-label-wordpress-shopify-partner-agencies.html",
+      "title": "One White-Label Developer for Both Shopify & WordPress Agency Projects",
+      "description": "Simplify agency operations with one reliable, low-budget white-label partner in India for both Shopify D2C stores and WordPress websites—strictly NDA-protected.",
+      "category": "Agency Partnerships",
+      "publishDate": "2026-12-30",
+      "publishAt": "2026-12-30T18:00:00+05:30",
+      "displayDate": "30 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "white label WordPress and Shopify developer India",
+        "freelance web developer for digital marketing agencies India",
+        "outsource WordPress and Shopify India low budget",
+        "agency overflow web development partner India"
+      ]
+    },
+    {
+      "day": 22,
+      "slug": "blog-shopify-monthly-cost-hidden-fees-india.html",
+      "title": "Shopify Monthly Cost in India: Plans, Transaction Fees & Hidden App Costs Explained",
+      "description": "Transparent breakdown of Shopify monthly charges in India: Basic plan (~₹1,994/mo), transaction fees, Razorpay TDR, domain renewals, and how to keep app bills near ₹0.",
+      "category": "Shopify Pricing India",
+      "publishDate": "2026-12-31",
+      "publishAt": "2026-12-31T18:00:00+05:30",
+      "displayDate": "31 Dec 2026",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "Shopify monthly charges India",
+        "Shopify hidden fees India",
+        "Shopify transaction fee India Razorpay",
+        "total cost of running Shopify store India"
+      ]
+    },
+    {
+      "day": 23,
+      "slug": "blog-best-free-shopify-apps-indian-stores.html",
+      "title": "Best Free & Low-Cost Shopify Apps for Indian D2C Stores (Skip the Bloat)",
+      "description": "Skip bloated paid apps. Here are the best free and low-cost Shopify apps Indian D2C stores actually need for shipping, reviews, SEO, and analytics in 2027.",
+      "category": "Shopify Apps",
+      "publishDate": "2027-01-01",
+      "publishAt": "2027-01-01T18:00:00+05:30",
+      "displayDate": "01 Jan 2027",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "best free Shopify apps India",
+        "essential Shopify apps for Indian store",
+        "Shopify apps without slowing store",
+        "free review shipping apps Shopify India"
+      ]
+    },
+    {
+      "day": 24,
+      "slug": "blog-shopify-jewellery-cosmetics-ayurveda-india.html",
+      "title": "Shopify Stores for Indian Jewellery, Skincare & Ayurveda Brands: Trust & Bundle UX",
+      "description": "Build a trust-rich Indian Shopify store for imitation/silver jewellery, skincare, cosmetics, or Ayurveda brands for ₹15,000–₹25,000—ingredients, combos & trust UX.",
+      "category": "Niche E-Commerce",
+      "publishDate": "2027-01-02",
+      "publishAt": "2027-01-02T18:00:00+05:30",
+      "displayDate": "02 Jan 2027",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "Shopify store for jewellery brand India",
+        "Shopify skincare cosmetics website India",
+        "Ayurveda ecommerce store development Kerala India",
+        "Shopify bundle combo offers India"
+      ]
+    },
+    {
+      "day": 25,
+      "slug": "blog-prepare-before-hiring-shopify-developer.html",
+      "title": "What to Prepare Before Hiring a Shopify Developer (Save Time, Revisions & Money)",
+      "description": "Save days and avoid extra revisions. Prepare these 7 items—logo, products, KYC, domain, and references—before hiring a Shopify developer in India.",
+      "category": "Founder Checklist",
+      "publishDate": "2027-01-03",
+      "publishAt": "2027-01-03T18:00:00+05:30",
+      "displayDate": "03 Jan 2027",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "what to prepare before hiring Shopify developer",
+        "Shopify store launch checklist India",
+        "documents needed for Shopify store India",
+        "prepare for ecommerce website development"
+      ]
+    },
+    {
+      "day": 26,
+      "slug": "blog-shopify-meta-ads-google-ads-tracking-india.html",
+      "title": "Setting Up Meta Pixel, Conversions API & GA4 on Shopify Before Running Ads",
+      "description": "Do not burn Meta or Google ad budget on broken tracking. Properly wire Meta Pixel, Conversions API (Maximum), and GA4 on your Indian Shopify store before launch.",
+      "category": "Analytics & Ads",
+      "publishDate": "2027-01-04",
+      "publishAt": "2027-01-04T18:00:00+05:30",
+      "displayDate": "04 Jan 2027",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "Shopify Meta Pixel CAPI setup India",
+        "Shopify Google Analytics GA4 setup",
+        "fix Meta Pixel duplicate events Shopify",
+        "Shopify tracking setup for marketing agencies"
+      ]
+    },
+    {
+      "day": 27,
+      "slug": "blog-shopify-store-maintenance-support-india.html",
+      "title": "Shopify Store Maintenance in India: What You Actually Need After Launch",
+      "description": "Skip overpriced ₹25,000/month retainers you do not need. Learn what ongoing Shopify maintenance actually matters in India and when affordable support makes sense.",
+      "category": "Post-Launch Support",
+      "publishDate": "2027-01-05",
+      "publishAt": "2027-01-05T18:00:00+05:30",
+      "displayDate": "05 Jan 2027",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "Shopify store maintenance cost India",
+        "Shopify monthly support retainer India",
+        "Shopify bug fix developer India",
+        "affordable Shopify support Kochi Kerala"
+      ]
+    },
+    {
+      "day": 28,
+      "slug": "blog-hire-remote-shopify-developer-india-cities.html",
+      "title": "Hiring a Remote Shopify Developer in India: Why Brands in Mumbai, Bangalore & Delhi Work With Kochi",
+      "description": "Founders and agencies in Mumbai, Bangalore, Delhi, Chennai, Hyderabad & Pune save 60%+ working remotely with Jishnu in Kochi—₹15,000–₹25,000 custom Shopify stores.",
+      "category": "Pan-India Services",
+      "publishDate": "2027-01-06",
+      "publishAt": "2027-01-06T18:00:00+05:30",
+      "displayDate": "06 Jan 2027",
+      "publishTimeIST": "6:00 PM IST",
+      "author": "Jishnu",
+      "keywords": [
+        "freelance Shopify developer Mumbai Bangalore Delhi",
+        "remote Shopify developer India",
+        "affordable Shopify developer Chennai Hyderabad Pune",
+        "Shopify developer India ₹15000 to ₹25000"
+      ]
+    }
+  ]
+}

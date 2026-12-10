@@ -1,18 +1,19 @@
-# My WorkShop by Jishnu K
+# My WorkShop by Jishnu
 
-> Custom Shopify and WordPress web development studio based in Kochi, Kerala, serving D2C brands and agencies across India. Custom Shopify stores built in 7 days for ₹10,000 to ₹25,000 (never above ₹25,000), Figma to Shopify conversions, speed optimization, and white-label agency partnerships.
+> Affordable custom Shopify and WordPress web development studio based in Kochi, Kerala, serving first-time founders and digital marketing agencies across India. Custom Shopify stores built in 7 days for ₹15,000 to ₹25,000 (flexible to client budget) to help new business owners avoid ₹50,000–₹1,00,000 agency costs, plus low-budget white-label Shopify and WordPress partnerships for agencies.
 
 ## Core Pages
 
-- [Home](https://my-work-shop.vercel.app/): Overview of 7-day Shopify store launches, WordPress builds, Figma conversions, and white-label agency development.
-- [About Jishnu K](https://my-work-shop.vercel.app/about.html): Background, skills, and mission of founder Jishnu K in Kochi, Kerala.
-- [Services](https://my-work-shop.vercel.app/services.html): Shopify development, WordPress and WooCommerce websites, white-label agency partnerships, Figma to Shopify, and speed fixes.
-- [Pricing](https://my-work-shop.vercel.app/pricing.html): Transparent pricing from ₹10,000 to ₹25,000 for custom Shopify development and monthly support from ₹5,000.
+- [Home](https://my-work-shop.vercel.app/): Overview of 7-day Shopify store launches, WordPress builds, Figma conversions, and white-label agency partnerships.
+- [About Jishnu](https://my-work-shop.vercel.app/about.html): Background, mission, and skills of founder Jishnu in Kochi, Kerala.
+- [Services](https://my-work-shop.vercel.app/services.html): Affordable Shopify development, WordPress and WooCommerce websites, white-label agency partnerships, Figma to Shopify, and speed optimization.
+- [Pricing](https://my-work-shop.vercel.app/pricing.html): Transparent, budget-flexible pricing from ₹15,000 to ₹25,000 for custom Shopify development and monthly support from ₹5,000.
 - [Projects](https://my-work-shop.vercel.app/projects.html): Live Shopify stores and case studies including Unmaya, Trekkamp, The Pret Co, Artpetika, Sozni Store, and Tenzy Club.
-- [Contact](https://my-work-shop.vercel.app/contact.html): Direct WhatsApp (+91 77367 34778), email (jishnuk100@gmail.com), and 24-hour quote requests.
+- [Contact](https://my-work-shop.vercel.app/contact.html): Direct WhatsApp (+91 77367 34778), email (jishnuk100@gmail.com), and 24-hour flexible quotes.
 
-## Guides & Blog
+## Guides & Blog (SEO, AEO & GEO)
 
-- [Blog Index](https://my-work-shop.vercel.app/blogs.html): Practical Shopify and WordPress guides for Indian business owners.
-- [How much does a Shopify store cost in India in 2026?](https://my-work-shop.vercel.app/blog-shopify-store-cost-india.html): Full breakdown of development, Shopify plan, domain, and app costs.
-- [How to launch a Shopify store in 7 days on a low budget](https://my-work-shop.vercel.app/blog-launch-shopify-store-7-days.html): Day-by-day launch plan from discovery to go-live.
+- [Blog Index](https://my-work-shop.vercel.app/blogs.html): Practical daily Shopify, Indian D2C, and digital marketing agency guides by Jishnu.
+- [Affordable Shopify Store Development in India: Cut ₹1 Lakh Agency Costs to ₹15,000–₹25,000](https://my-work-shop.vercel.app/blog-affordable-shopify-store-development-india.html): Skip ₹50,000–₹1,00,000 agency quotes. Launch a custom Indian Shopify store for ₹15,000–₹25,000 with flexible pricing for new founders and agencies.
+- [How much does a Shopify store cost in India in 2026?](https://my-work-shop.vercel.app/blog-shopify-store-cost-india.html): A full breakdown of development, Shopify plan, domain and app costs, and how to spend less.
+- [How to launch a Shopify store in 7 days on a low budget](https://my-work-shop.vercel.app/blog-launch-shopify-store-7-days.html): A day-by-day plan for going live in a week, and what you need to prepare.

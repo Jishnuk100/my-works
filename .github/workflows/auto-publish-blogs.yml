@@ -1,0 +1,50 @@
+name: Auto-Publish Daily Scheduled Blogs (6 PM IST)
+
+on:
+  schedule:
+    # Runs every day at 12:30 UTC (6:00 PM IST)
+    - cron: '30 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-due-blogs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check 6 PM IST blog schedule
+        id: schedule
+        run: node scripts/check-schedule.mjs
+
+      - name: Build site and update sitemap.xml and llms.txt
+        if: steps.schedule.outputs.should_publish == 'true'
+        run: |
+          npm run build
+          cp dist/sitemap.xml sitemap.xml
+          cp dist/llms.txt llms.txt
+
+      - name: Commit updated publish state and sitemap to trigger Vercel deployment
+        if: steps.schedule.outputs.should_publish == 'true'
+        run: |
+          AUTHOR_NAME=$(git log -1 --pretty=format:'%an')
+          AUTHOR_EMAIL=$(git log -1 --pretty=format:'%ae')
+          git config user.name "${AUTHOR_NAME:-github-actions[bot]}"
+          git config user.email "${AUTHOR_EMAIL:-github-actions[bot]@users.noreply.github.com}"
+          git add .publish-state.json sitemap.xml llms.txt blog-schedule.json
+          git commit -m "chore(blog): auto-publish scheduled post (${{ steps.schedule.outputs.new_slugs }})"
+          git push
+
+      - name: Trigger optional Vercel deploy hook
+        if: steps.schedule.outputs.should_publish == 'true' && env.VERCEL_DEPLOY_HOOK != ''
+        env:
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: curl -sSf -X POST "$VERCEL_DEPLOY_HOOK"

@@ -7,7 +7,7 @@
     "dev": "node server.js",
     "start": "node server.js",
     "build": "node --check server.js && node --check site.js && node build.mjs",
-    "lint": "node --check server.js && node --check site.js && node --check build.mjs"
+    "lint": "node --check server.js && node --check site.js && node --check build.mjs && node --check scripts/check-schedule.mjs && node --check scripts/render-blog.mjs && node --check content/all-posts.mjs && node --check content/posts-week1.mjs && node --check content/posts-week2.mjs && node --check content/posts-week3.mjs && node --check content/posts-week4.mjs"
   },
   "dependencies": {
     "express": "^4.21.2"
