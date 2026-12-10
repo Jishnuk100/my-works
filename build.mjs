@@ -131,16 +131,23 @@ const coreSitemapPages = [
   `${SITE_URL}/blogs.html`,
 ];
 
+const todayIsoDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Kolkata',
+}).format(new Date(nowMs));
+
 const sitemapEntries = [
-  ...coreSitemapPages.map((url) => `<url><loc>${escapeXml(url)}</loc></url>`),
+  ...coreSitemapPages.map(
+    (url) => `  <url>\n    <loc>${escapeXml(url)}</loc>\n    <lastmod>${escapeXml(todayIsoDate)}</lastmod>\n  </url>`
+  ),
   ...publishedPosts.map(
     (post) =>
-      `<url><loc>${escapeXml(`${SITE_URL}/${post.slug}`)}</loc><lastmod>${escapeXml(`${post.publishDate}T18:00:00+05:30`)}</lastmod></url>`
+      `  <url>\n    <loc>${escapeXml(`${SITE_URL}/${post.slug}`)}</loc>\n    <lastmod>${escapeXml(post.publishDate)}</lastmod>\n  </url>`
   ),
-].join('');
+].join('\n');
 
-const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemapEntries}</urlset>\n`;
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries}\n</urlset>\n`;
 fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemapXml, 'utf8');
+fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemapXml, 'utf8');
 
 const llmsBlogLines = publishedPosts
   .map((post) => `- [${post.h1}](${SITE_URL}/${post.slug}): ${post.metaDescription}`)
