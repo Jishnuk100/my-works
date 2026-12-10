@@ -11,7 +11,10 @@ const PORT = Number(process.env.PORT) || 3000;
 const BLOCKED_PATHS = new Set([
   '/package.json',
   '/package-lock.json',
+  '/bun.lock',
   '/server.js',
+  '/build.mjs',
+  '/vercel.json',
   '/metadata.json',
 ]);
 
@@ -19,6 +22,7 @@ app.use((req, res, next) => {
   if (
     BLOCKED_PATHS.has(req.path) ||
     req.path.startsWith('/node_modules') ||
+    req.path.startsWith('/dist') ||
     req.path.startsWith('/.')
   ) {
     return res.status(404).send('Not found');
