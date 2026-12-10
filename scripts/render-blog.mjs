@@ -145,7 +145,8 @@ export function renderPostCover(post) {
 }
 
 export function renderBlogPostHtml(post, relatedPosts = [], styleTag = '<link rel="stylesheet" href="style.css">') {
-  const canonicalUrl = `${SITE_URL}/${post.slug}`;
+  const cleanSlug = String(post.slug || '').replace(/\.html$/i, '');
+  const canonicalUrl = `${SITE_URL}/${cleanSlug}`;
   const fullTitle = `${post.metaTitle} | My WorkShop`;
   const publishIso = `${post.publishDate}T18:00:00+05:30`;
   const coverImg = getBlogImage(post);
@@ -199,7 +200,7 @@ export function renderBlogPostHtml(post, relatedPosts = [], styleTag = '<link re
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'Blogs', item: `${SITE_URL}/blogs.html` },
+        { '@type': 'ListItem', position: 2, name: 'Blogs', item: `${SITE_URL}/blogs` },
         { '@type': 'ListItem', position: 3, name: post.h1, item: canonicalUrl },
       ],
     },
@@ -290,7 +291,7 @@ export function renderBlogPostHtml(post, relatedPosts = [], styleTag = '<link re
       : '';
 
   return `<!DOCTYPE html><html lang="en-IN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escapeHtml(fullTitle)}</title><meta name="description" content="${escapeHtml(post.metaDescription)}"><meta name="author" content="Jishnu"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="icon" href="/favicon.ico"><link rel="canonical" href="${escapeHtml(canonicalUrl)}">
+<title>${escapeHtml(fullTitle)}</title><meta name="description" content="${escapeHtml(post.metaDescription)}"><meta name="author" content="Jishnu"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="My WorkShop Blog RSS" href="${SITE_URL}/rss.xml"><link rel="canonical" href="${escapeHtml(canonicalUrl)}">
 <meta name="geo.region" content="IN-KL"><meta name="geo.placename" content="Kochi, Kerala"><meta property="og:type" content="article"><meta property="og:site_name" content="My WorkShop"><meta property="og:locale" content="en_IN"><meta property="og:title" content="${escapeHtml(fullTitle)}"><meta property="og:description" content="${escapeHtml(post.metaDescription)}"><meta property="og:url" content="${escapeHtml(canonicalUrl)}"><meta property="og:image" content="${escapeHtml(coverImgUrl)}"><meta property="article:published_time" content="${escapeHtml(publishIso)}"><meta property="article:author" content="Jishnu"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(fullTitle)}"><meta name="twitter:description" content="${escapeHtml(post.metaDescription)}"><meta name="twitter:image" content="${escapeHtml(coverImgUrl)}">
 ${styleTag}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet"></noscript>
@@ -309,7 +310,7 @@ ${renderPostCover(post)}
 ${takeawaysHtml}
 ${sectionsHtml}
 ${faqsHtml}
-<aside class="cta-mid" aria-label="Work with Jishnu"><h3>Ready to launch your Shopify store or partner as an agency?</h3><p>Whether you are a first-time founder trying to avoid ₹50,000–₹1,00,000 agency quotes or a digital marketing agency looking for a reliable white-label Shopify partner, my builds run ₹15,000 to ₹25,000—and I stay flexible around your budget.</p><div class="cta"><a class="btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waEndText}" target="_blank" rel="noopener">Chat with Jishnu on WhatsApp</a><a class="btn ghost" href="pricing.html">See transparent pricing</a></div></aside></article></div></section>${relatedHtml}</main>
-<footer><div class="w fg"><div><div class="logo">My WorkShop<i>.</i></div><p style="margin-top:8px">Shopify and WordPress developer in Kochi, Kerala, serving Mumbai, Delhi, Bangalore, Chennai, Hyderabad, Pune and all of India. Founded by Jishnu.</p><span id="y"></span></div><div><a href="index.html">Home</a><a href="about.html">About Me</a><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="projects.html">Projects</a><a href="contact.html">Contacts</a><a href="blogs.html">Blogs</a></div><div><a href="https://wa.me/${WHATSAPP_NUMBER}">WhatsApp +91 77367 34778</a><a href="mailto:jishnuk100@gmail.com">jishnuk100@gmail.com</a><a href="https://www.linkedin.com/in/jishnu-k-myworkshop/">LinkedIn</a></div></div></footer>
-<a class="btn wa" href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">Chat on WhatsApp</a><script src="site.js?v=4" defer></script></body></html>`;
+<aside class="cta-mid" aria-label="Work with Jishnu"><h3>Ready to launch your Shopify store or partner as an agency?</h3><p>Whether you are a first-time founder trying to avoid ₹50,000–₹1,00,000 agency quotes or a digital marketing agency looking for a reliable white-label Shopify partner, my builds run ₹15,000 to ₹25,000—and I stay flexible around your budget.</p><div class="cta"><a class="btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waEndText}" target="_blank" rel="noopener">Chat with Jishnu on WhatsApp</a><a class="btn ghost" href="shopify-cost-calculator.html">Try the cost calculator</a></div></aside></article></div></section>${relatedHtml}</main>
+<footer><div class="w fg"><div><div class="logo">My WorkShop<i>.</i></div><p style="margin-top:8px">Shopify and WordPress developer in Kochi, Kerala, serving Mumbai, Delhi, Bangalore, Chennai, Hyderabad, Pune and all of India. Founded by Jishnu K.</p><span id="y"></span></div><div><a href="index.html">Home</a><a href="about.html">About Me</a><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="projects.html">Projects</a><a href="contact.html">Contacts</a><a href="blogs.html">Blogs</a></div><div><a href="shopify-cost-calculator.html">Cost Calculator</a><a href="agency-partner.html">Agency Partner</a><a href="figma-to-shopify.html">Figma to Shopify</a><a href="shopify-developer-kochi.html">Kochi Developer</a><a href="rss.xml">Blog RSS Feed</a></div><div><a href="https://wa.me/${WHATSAPP_NUMBER}">WhatsApp +91 77367 34778</a><a href="mailto:jishnuk100@gmail.com">jishnuk100@gmail.com</a><a href="https://www.linkedin.com/in/jishnu-k-myworkshop/">LinkedIn</a></div></div></footer>
+<a class="btn wa" href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">Chat on WhatsApp</a><script src="site.js?v=5" defer></script></body></html>`;
 }

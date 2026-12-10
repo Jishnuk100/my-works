@@ -1,5 +1,7 @@
 
 const $=s=>document.querySelector(s),W='917736734778';
+const track=(ev,params)=>{try{if(typeof window.gtag==='function')window.gtag('event',ev,params||{})}catch{}};
+const fmtInr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const y=$('#y');if(y)y.textContent='© '+new Date().getFullYear();
 const nv=$('#nv'),mb=$('#mb');if(mb&&nv)mb.onclick=()=>{mb.setAttribute('aria-expanded',String(nv.classList.toggle('open')))};
 let ticking=false;const hd=$('#hd'),bar=$('#bar'),dl=$('#days'),li=dl?[...dl.querySelectorAll('li')]:[];
@@ -15,10 +17,11 @@ li.forEach((l,i)=>l.classList.toggle('on',p>(i/li.length)-.02));
 }
 };
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
-const R={s:['Shopify is your fit.','You sell products, so a custom Shopify store gives you checkout, payments and inventory in one place. Development is ₹10,000 to ₹25,000 and takes about 7 days.','Hi Jishnu, I want a Shopify store.'],w:['WordPress is your fit.','For a business site, blog or lead generation, WordPress gives you control over content and SEO at a lower running cost.','Hi Jishnu, I need a WordPress website.'],a:['White-label is your fit.','You handle the client and I build the Shopify or WordPress site as your hidden dev team, monthly or per project.','Hi Jishnu, I run an agency and need a development partner.']};
+const R={s:['Shopify is your fit.','You sell products, so a custom Shopify store gives you checkout, payments and inventory in one place. Development is ₹15,000 to ₹25,000 (flexible to your budget) and takes about 7 days.','Hi Jishnu, I want a Shopify store.'],w:['WordPress is your fit.','For a business site, blog or lead generation, WordPress gives you control over content and SEO at a lower running cost.','Hi Jishnu, I need a WordPress website.'],a:['White-label is your fit.','You handle the client and I build the Shopify or WordPress site as your hidden dev team, monthly or per project.','Hi Jishnu, I run an agency and need a development partner.']};
 document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.opts button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const d=R[b.dataset.k];
+track('fit_quiz_select',{selection:b.dataset.k,page_path:location.pathname});
 $('#res').innerHTML='<h3 class="gold">'+d[0]+'</h3><p>'+d[1]+'</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+W+'?text='+encodeURIComponent(d[2])+'">Chat about it on WhatsApp</a>'});
-const cf=$('#cf');if(cf)cf.onsubmit=e=>{e.preventDefault();location.href='https://wa.me/'+W+'?text='+encodeURIComponent('Hi Jishnu, I found your portfolio.\nMy mobile: '+$('#m').value.trim()+'\nMessage: '+$('#t').value.trim())};
+const cf=$('#cf');if(cf)cf.onsubmit=e=>{e.preventDefault();track('lead_form_submit',{page_path:location.pathname});location.href='https://wa.me/'+W+'?text='+encodeURIComponent('Hi Jishnu, I found your portfolio.\nMy mobile: '+$('#m').value.trim()+'\nMessage: '+$('#t').value.trim())};
 const hs=$('#hero-slider');
 if(hs){
 const bgs=[...hs.querySelectorAll('.hero-slide-bg')];
@@ -70,3 +73,92 @@ if(Math.abs(dx)>45){show(cur+(dx<0?1:-1));start()}
 },{passive:true});
 start();
 }
+const calc=$('#cost-calc');
+if(calc){
+const totalEl=$('#calc-total'),agencyEl=$('#calc-agency'),daysEl=$('#calc-days'),saveEl=$('#calc-save'),listEl=$('#calc-breakdown'),waEl=$('#calc-wa');
+const updateCalc=()=>{
+const clientBtn=calc.querySelector('[data-group="client"] .calc-opt[aria-pressed="true"]');
+const designBtn=calc.querySelector('[data-group="design"] .calc-opt[aria-pressed="true"]');
+const catalogBtn=calc.querySelector('[data-group="catalog"] .calc-opt[aria-pressed="true"]');
+const addonBtns=[...calc.querySelectorAll('[data-group="addons"] .calc-opt[aria-pressed="true"]')];
+let total=Number(clientBtn?.dataset.base||15000);
+let agency=Number(clientBtn?.dataset.agency||55000);
+let days=Number(clientBtn?.dataset.days||7);
+total+=Number(designBtn?.dataset.add||0)+Number(catalogBtn?.dataset.add||0);
+agency+=Number(designBtn?.dataset.agencyAdd||0)+Number(catalogBtn?.dataset.agencyAdd||0);
+days+=Number(designBtn?.dataset.daysAdd||0)+Number(catalogBtn?.dataset.daysAdd||0);
+addonBtns.forEach(b=>{total+=Number(b.dataset.add||0);agency+=Number(b.dataset.agencyAdd||0)});
+total=Math.min(25000,total);
+const saved=Math.max(0,agency-total);
+if(totalEl)totalEl.textContent=fmtInr(total);
+if(agencyEl)agencyEl.textContent=fmtInr(agency);
+if(daysEl)daysEl.textContent='~'+days+' days';
+if(saveEl)saveEl.innerHTML='You save roughly <b>'+fmtInr(saved)+'</b> compared to traditional Indian agencies.';
+const clientLabel=clientBtn?.dataset.val==='agency'?'White-label agency Shopify build (NDA protected)':clientBtn?.dataset.val==='revamp'?'Existing Shopify store redesign & speed cleanup':'Custom mobile-first Shopify Online Store 2.0 theme';
+const items=[clientLabel,designBtn?.dataset.val||'Custom from references','Catalogue: '+(catalogBtn?.dataset.val||'1–15 products'),...addonBtns.map(b=>b.dataset.val).filter(Boolean),'Launch support & handover video'];
+if(listEl)listEl.innerHTML=items.map(i=>'<li>'+i.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</li>').join('');
+if(waEl){
+const msg='Hi Jishnu, I used your Shopify Cost Calculator:\n- Project: '+(clientBtn?.dataset.val||'founder')+'\n- Design: '+(designBtn?.dataset.val||'')+'\n- Catalogue: '+(catalogBtn?.dataset.val||'')+'\n- Features: '+(addonBtns.map(b=>b.dataset.val).join(', ')||'Standard')+'\n- Estimate: '+fmtInr(total)+' (~'+days+' days)\nLet us discuss my exact budget and timeline.';
+waEl.href='https://wa.me/'+W+'?text='+encodeURIComponent(msg);
+}
+};
+calc.querySelectorAll('.calc-group').forEach(group=>{
+const multi=group.dataset.multi==='true';
+group.querySelectorAll('.calc-opt').forEach(btn=>{
+btn.onclick=()=>{
+if(multi){btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-pressed')!=='true'))}
+else{group.querySelectorAll('.calc-opt').forEach(o=>o.setAttribute('aria-pressed',String(o===btn)))}
+updateCalc();
+};
+});
+});
+updateCalc();
+}
+const bGrid=$('#blog-grid');
+if(bGrid){
+const searchIn=$('#blog-search'),filters=$('#blog-filters'),countEl=$('#blog-count');
+const cards=[...bGrid.querySelectorAll('article')];
+let activeCat='all';
+const applyFilter=()=>{
+const q=(searchIn?.value||'').trim().toLowerCase();
+let shown=0;
+cards.forEach(c=>{
+const cats=(c.dataset.cat||'').split(/\s+/);
+const hay=(c.dataset.search||c.textContent||'').toLowerCase();
+const matchCat=activeCat==='all'||cats.includes(activeCat);
+const matchQ=!q||hay.includes(q);
+const ok=matchCat&&matchQ;
+c.style.display=ok?'':'none';
+if(ok)shown++;
+});
+let empty=bGrid.querySelector('.blog-empty');
+if(shown===0){
+if(!empty){empty=document.createElement('p');empty.className='blog-empty muted';empty.style.gridColumn='1/-1';bGrid.appendChild(empty)}
+empty.textContent='No matching guides yet. Try another keyword or message Jishnu on WhatsApp with your question.';
+}else if(empty){empty.remove()}
+if(countEl)countEl.textContent='Showing '+shown+' of '+cards.length+' published guides';
+};
+if(searchIn)searchIn.addEventListener('input',applyFilter);
+if(filters){
+filters.querySelectorAll('.filter-btn').forEach(btn=>{
+btn.onclick=()=>{
+activeCat=btn.dataset.cat||'all';
+filters.querySelectorAll('.filter-btn').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
+applyFilter();
+};
+});
+}
+applyFilter();
+}
+document.addEventListener('click',e=>{
+const a=e.target.closest('a');
+if(!a)return;
+const href=a.getAttribute('href')||'';
+if(a.id==='calc-wa'){
+track('calculator_quote_click',{estimate:$('#calc-total')?.textContent||'',page_path:location.pathname});
+}
+if(href.includes('wa.me')){
+track('whatsapp_click',{link_text:(a.textContent||'').trim().slice(0,60),page_path:location.pathname});
+if(a.closest('.cta-mid'))track('blog_cta_click',{link_text:(a.textContent||'').trim().slice(0,60),page_path:location.pathname});
+}
+});

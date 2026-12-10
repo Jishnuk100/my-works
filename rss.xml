@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>My WorkShop by Jishnu — Shopify &amp; Agency Guides</title>
+    <link>https://my-work-shop.vercel.app/blogs</link>
+    <atom:link href="https://my-work-shop.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Daily practical Shopify, Indian D2C, and white-label digital agency guides by Jishnu in Kochi, Kerala. Custom Shopify builds from ₹15,000 to ₹25,000.</description>
+    <language>en-in</language>
+    <lastBuildDate>Thu, 10 Dec 2026 12:46:59 GMT</lastBuildDate>
+    <item>
+      <title>Affordable Shopify Store Development in India: Cut ₹1 Lakh Agency Costs to ₹15,000–₹25,000</title>
+      <link>https://my-work-shop.vercel.app/blog-affordable-shopify-store-development-india</link>
+      <guid isPermaLink="true">https://my-work-shop.vercel.app/blog-affordable-shopify-store-development-india</guid>
+      <pubDate>Thu, 10 Dec 2026 06:30:00 GMT</pubDate>
+      <author>jishnuk100@gmail.com (Jishnu)</author>
+      <category>Shopify Pricing India</category>
+      <description>Skip ₹50,000–₹1,00,000 agency quotes. Launch a custom Indian Shopify store for ₹15,000–₹25,000 with flexible pricing for new founders and agencies.</description>
+    </item>
+    <item>
+      <title>How much does a Shopify store cost in India in 2026?</title>
+      <link>https://my-work-shop.vercel.app/blog-shopify-store-cost-india</link>
+      <guid isPermaLink="true">https://my-work-shop.vercel.app/blog-shopify-store-cost-india</guid>
+      <pubDate>Wed, 09 Dec 2026 12:30:00 GMT</pubDate>
+      <author>jishnuk100@gmail.com (Jishnu)</author>
+      <category>Shopify Pricing India</category>
+      <description>A full breakdown of development, Shopify plan, domain and app costs, and how to spend less.</description>
+    </item>
+    <item>
+      <title>How to launch a Shopify store in 7 days on a low budget</title>
+      <link>https://my-work-shop.vercel.app/blog-launch-shopify-store-7-days</link>
+      <guid isPermaLink="true">https://my-work-shop.vercel.app/blog-launch-shopify-store-7-days</guid>
+      <pubDate>Wed, 09 Dec 2026 12:30:00 GMT</pubDate>
+      <author>jishnuk100@gmail.com (Jishnu)</author>
+      <category>D2C Launch Guide</category>
+      <description>A day-by-day plan for going live in a week, and what you need to prepare.</description>
+    </item>
+  </channel>
+</rss>

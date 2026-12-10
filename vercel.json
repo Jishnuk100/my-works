@@ -1,5 +1,6 @@
 {
   "framework": null,
+  "cleanUrls": true,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "headers": [
@@ -26,6 +27,19 @@
         {
           "key": "Content-Type",
           "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/rss.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/rss+xml; charset=utf-8"
         },
         {
           "key": "Cache-Control",
@@ -69,7 +83,7 @@
       ]
     },
     {
-      "source": "/(style\\.css|site\\.js|favicon\\.ico)",
+      "source": "/(style\\.css|site\\.js|favicon\\.ico|apple-touch-icon\\.png|icon-512\\.png)",
       "headers": [
         {
           "key": "Cache-Control",
