@@ -2,13 +2,12 @@
 const $=s=>document.querySelector(s),W='917736734778';
 const y=$('#y');if(y)y.textContent='© '+new Date().getFullYear();
 const nv=$('#nv'),mb=$('#mb');if(mb&&nv)mb.onclick=()=>{mb.setAttribute('aria-expanded',String(nv.classList.toggle('open')))};
-let ly=0,ticking=false;const hd=$('#hd'),bar=$('#bar'),dl=$('#days'),li=dl?[...dl.querySelectorAll('li')]:[];
+let ticking=false;const hd=$('#hd'),bar=$('#bar'),dl=$('#days'),li=dl?[...dl.querySelectorAll('li')]:[];
 const onScroll=()=>{
 ticking=false;
 const s=scrollY,max=document.documentElement.scrollHeight-innerHeight;
 if(bar&&max>0)bar.style.transform='scaleX('+Math.min(1,Math.max(0,s/max))+')';
-if(hd&&nv)hd.classList.toggle('hide',s>ly&&s>200&&!nv.classList.contains('open'));
-ly=s;
+if(hd)hd.classList.toggle('scrolled',s>12);
 if(dl){
 const r=dl.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height));
 dl.style.setProperty('--p',p.toFixed(4));
