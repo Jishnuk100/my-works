@@ -21,7 +21,7 @@ const R={s:['Shopify is your fit.','You sell products, so a custom Shopify store
 document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.opts button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const d=R[b.dataset.k];
 track('fit_quiz_select',{selection:b.dataset.k,page_path:location.pathname});
 $('#res').innerHTML='<h3 class="gold">'+d[0]+'</h3><p>'+d[1]+'</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+W+'?text='+encodeURIComponent(d[2])+'">Chat about it on WhatsApp</a>'});
-const cf=$('#cf');if(cf)cf.onsubmit=e=>{e.preventDefault();track('lead_form_submit',{page_path:location.pathname});location.href='https://wa.me/'+W+'?text='+encodeURIComponent('Hi Jishnu, I found your portfolio.\nMy mobile: '+$('#m').value.trim()+'\nMessage: '+$('#t').value.trim())};
+const cf=$('#cf');if(cf)cf.onsubmit=e=>{e.preventDefault();const role=$('#role')?.value||'',budget=$('#budget')?.value||'';track('lead_form_submit',{role,budget,page_path:location.pathname});const lines=['Hi Jishnu, I found your portfolio.'];if(role)lines.push('Who I am: '+role);if(budget)lines.push('Target budget: '+budget);lines.push('My mobile: '+$('#m').value.trim(),'Message: '+$('#t').value.trim());location.href='https://wa.me/'+W+'?text='+encodeURIComponent(lines.join('\n'))};
 const hs=$('#hero-slider');
 if(hs){
 const bgs=[...hs.querySelectorAll('.hero-slide-bg')];
