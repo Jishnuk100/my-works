@@ -19,18 +19,19 @@ const BLOCKED_PATHS = new Set([
 ]);
 
 app.use((req, res, next) => {
+  const isDotPath = req.path.startsWith('/.') && !req.path.startsWith('/.well-known/');
   if (
     BLOCKED_PATHS.has(req.path) ||
     req.path.startsWith('/node_modules') ||
     req.path.startsWith('/dist') ||
-    req.path.startsWith('/.')
+    isDotPath
   ) {
     return res.status(404).send('Not found');
   }
   next();
 });
 
-app.use(express.static(__dirname, { index: 'index.html', extensions: ['html'] }));
+app.use(express.static(__dirname, { index: 'index.html', extensions: ['html'], dotfiles: 'allow' }));
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server listening on http://0.0.0.0:${PORT}`);
