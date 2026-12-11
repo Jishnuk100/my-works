@@ -85,7 +85,7 @@ function normalizeCleanUrls(html) {
       /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-9732LMLE6S"><\/script>\s*<script>[\s\S]*?gtag\('config',\s*'G-9732LMLE6S'\);\s*<\/script>/g,
       DEFERRED_GTAG
     )
-    .replace(/site\.js\?v=\d+/g, 'site.js?v=10');
+    .replace(/site\.js\?v=\d+/g, 'site.js?v=11');
 }
 
 function getFilterBuckets(post) {
