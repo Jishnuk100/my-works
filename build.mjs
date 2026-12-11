@@ -2,7 +2,13 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { allBlogPosts, scheduledPosts } from './content/all-posts.mjs';
-import { SITE_URL, escapeHtml, renderBlogCardMedia, renderBlogPostHtml } from './scripts/render-blog.mjs';
+import {
+  SITE_URL,
+  escapeHtml,
+  formatPublishTimeLabel,
+  renderBlogCardMedia,
+  renderBlogPostHtml,
+} from './scripts/render-blog.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.join(__dirname, 'dist');
@@ -18,7 +24,7 @@ function escapeXml(str) {
 }
 
 export function isPostPublished(post, referenceMs = nowMs) {
-  const publishMs = Date.parse(post.publishAt || `${post.publishDate}T18:00:00+05:30`);
+  const publishMs = Date.parse(post.publishAt || `${post.publishDate}T10:00:00+05:30`);
   return referenceMs + GRACE_WINDOW_MS >= publishMs;
 }
 
@@ -42,7 +48,7 @@ const upcomingPosts = scheduledPosts.filter((post) => !isPostPublished(post, now
 const scheduleManifest = {
   siteUrl: SITE_URL,
   timezone: 'Asia/Kolkata',
-  dailyPublishTimeIST: '6:00 PM IST',
+  dailyPublishTimeIST: '10:00 AM IST',
   totalScheduledDays: scheduledPosts.length,
   posts: scheduledPosts.map((p) => ({
     day: p.day,
@@ -53,7 +59,7 @@ const scheduleManifest = {
     publishDate: p.publishDate,
     publishAt: p.publishAt,
     displayDate: p.displayDate,
-    publishTimeIST: '6:00 PM IST',
+    publishTimeIST: formatPublishTimeLabel(p),
     author: 'Jishnu',
     keywords: p.keywords,
   })),
@@ -179,7 +185,7 @@ const blogCardsHtml = publishedPosts
     ]
       .join(' ')
       .toLowerCase();
-    return `<article data-cat="${escapeHtml(cats)}" data-search="${escapeHtml(searchText)}">${renderBlogCardMedia(post)}<p class="muted" style="font-size:13px;margin-bottom:4px">By Jishnu · ${escapeHtml(post.displayDate)} · 6:00 PM IST</p><h3>${escapeHtml(post.h1)}</h3><p>${escapeHtml(post.metaDescription)}</p><a class="l" href="/${escapeHtml(cleanSlug(post.slug))}">${escapeHtml(post.ctaLabel || 'Read full guide')}</a></article>`;
+    return `<article data-cat="${escapeHtml(cats)}" data-search="${escapeHtml(searchText)}">${renderBlogCardMedia(post)}<p class="muted" style="font-size:13px;margin-bottom:4px">By Jishnu · ${escapeHtml(post.displayDate)} · ${escapeHtml(formatPublishTimeLabel(post))}</p><h3>${escapeHtml(post.h1)}</h3><p>${escapeHtml(post.metaDescription)}</p><a class="l" href="/${escapeHtml(cleanSlug(post.slug))}">${escapeHtml(post.ctaLabel || 'Read full guide')}</a></article>`;
   })
   .join('');
 
@@ -187,7 +193,7 @@ const homeBlogCardsHtml = publishedPosts
   .slice(0, 3)
   .map(
     (post) =>
-      `<article>${renderBlogCardMedia(post)}<p class="muted" style="font-size:13px;margin-bottom:4px">By Jishnu · ${escapeHtml(post.displayDate)} · 6:00 PM IST</p><h3>${escapeHtml(post.h1)}</h3><p>${escapeHtml(post.metaDescription)}</p><a class="l" href="/${escapeHtml(cleanSlug(post.slug))}">${escapeHtml(post.ctaLabel || 'Read full guide')}</a></article>`
+      `<article>${renderBlogCardMedia(post)}<p class="muted" style="font-size:13px;margin-bottom:4px">By Jishnu · ${escapeHtml(post.displayDate)} · ${escapeHtml(formatPublishTimeLabel(post))}</p><h3>${escapeHtml(post.h1)}</h3><p>${escapeHtml(post.metaDescription)}</p><a class="l" href="/${escapeHtml(cleanSlug(post.slug))}">${escapeHtml(post.ctaLabel || 'Read full guide')}</a></article>`
   )
   .join('');
 
@@ -243,13 +249,14 @@ const coreSitemapPages = [
   `${SITE_URL}/about`,
   `${SITE_URL}/services`,
   `${SITE_URL}/pricing`,
-  `${SITE_URL}/shopify-cost-calculator`,
-  `${SITE_URL}/cod-rto-profit-calculator`,
   `${SITE_URL}/agency-partner`,
   `${SITE_URL}/figma-to-shopify`,
   `${SITE_URL}/wordpress-developer-india`,
   `${SITE_URL}/shopify-speed-optimization`,
+  `${SITE_URL}/hire-shopify-developer-india`,
   `${SITE_URL}/shopify-vs-woocommerce-india`,
+  `${SITE_URL}/shopify-cost-calculator`,
+  `${SITE_URL}/cod-rto-profit-calculator`,
   `${SITE_URL}/shopify-developer-kochi`,
   `${SITE_URL}/shopify-developer-bangalore`,
   `${SITE_URL}/shopify-developer-mumbai`,
@@ -281,7 +288,7 @@ const rssItems = publishedPosts
   .map((post) => {
     const postUrl = `${SITE_URL}/${cleanSlug(post.slug)}`;
     const pubDateRfc = new Date(
-      post.publishAt || `${post.publishDate}T18:00:00+05:30`
+      post.publishAt || `${post.publishDate}T10:00:00+05:30`
     ).toUTCString();
     return [
       '    <item>',
@@ -290,7 +297,7 @@ const rssItems = publishedPosts
       `      <guid isPermaLink="true">${escapeXml(postUrl)}</guid>`,
       `      <pubDate>${escapeXml(pubDateRfc)}</pubDate>`,
       `      <author>jishnuk100@gmail.com (Jishnu)</author>`,
-      `      <category>${escapeXml(post.category || 'Shopify Development India')}</category>`,
+      `      <category>${escapeXml(post.category || 'Shopify Development')}</category>`,
       `      <description>${escapeXml(post.metaDescription)}</description>`,
       '    </item>',
     ].join('\n');
@@ -301,11 +308,11 @@ const lastBuildRfc = new Date(nowMs).toUTCString();
 const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>My WorkShop by Jishnu — Shopify &amp; Agency Guides</title>
+    <title>My WorkShop by Jishnu — Shopify, WordPress &amp; Agency Guides</title>
     <link>${SITE_URL}/blogs</link>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Daily practical Shopify, Indian D2C, and white-label digital agency guides by Jishnu in Kochi, Kerala. Custom Shopify builds from ₹15,000 to ₹25,000.</description>
-    <language>en-in</language>
+    <description>Practical guides on Shopify development, WordPress and WooCommerce builds, Figma-to-Shopify conversion, speed optimization, and white-label agency partnerships by Jishnu in Kochi, Kerala, serving clients worldwide. Stores built for ₹15,000 (about US$180) to ₹25,000 (about US$300).</description>
+    <language>en</language>
     <lastBuildDate>${escapeXml(lastBuildRfc)}</lastBuildDate>
 ${rssItems}
   </channel>
@@ -318,33 +325,55 @@ const llmsBlogLines = publishedPosts
   .map((post) => `- [${post.h1}](${SITE_URL}/${cleanSlug(post.slug)}): ${post.metaDescription}`)
   .join('\n');
 
-const llmsTxt = `# My WorkShop by Jishnu
+const llmsTxt = `# My WorkShop — Freelance Shopify & WordPress Developer (Jishnu)
 
-> Affordable custom Shopify and WordPress web development studio based in Kochi, Kerala, serving first-time founders and digital marketing agencies across India. Custom Shopify stores built in 7 days for ₹15,000 to ₹25,000 (flexible to client budget) to help new business owners avoid ₹50,000–₹1,00,000 agency costs, plus low-budget white-label Shopify and WordPress partnerships for agencies.
+> My WorkShop is the solo freelance web development practice of Jishnu, based in Kochi, Kerala, India (IST, UTC+5:30), working remotely with digital agencies, founders, and small businesses worldwide. You work directly with the developer from brief to handover.
+
+## Verified Facts & Pricing
+
+- **Developer**: Jishnu (solo full-time freelancer, not an agency).
+- **Location & Hours**: Kochi, Kerala, India (IST, UTC+5:30). Adjusts working hours to overlap with US, UK, Europe, UAE, and Australia clients as needed. Replies within 10 minutes to 5 hours, 7 days a week, with 24×7 support availability.
+- **Experience**: About 10 completed projects — 5+ Shopify stores built as a white-label developer for a Mumbai agency, 2 for a Kochi agency, and 3+ direct client builds (agency names kept confidential under NDA).
+- **Ready-to-Order Store (Shopify or WordPress/WooCommerce)**: ₹15,000 (about US$180) to ₹25,000 (about US$300), never priced above ₹25,000. Larger scopes are phased or streamlined rather than billed higher.
+- **Standalone Shopify Speed Optimization**: ₹3,000 (about US$36) to ₹5,000 (about US$60).
+- **Bug Fixes or Single Landing Page**: ₹3,000 (about US$36) to ₹8,000 (about US$95).
+- **Monthly Maintenance & Support**: From ₹5,000 (about US$60) per month.
+- **Excluded from Build Fees**: Shopify subscription plan, domain registration, WordPress hosting, and optional third-party paid apps.
+- **Typical Delivery**: About 7 days for a standard store; 10 to 12 days for larger multi-template builds.
+- **Payments**: 50% upfront, 50% before handover. Bank transfer preferred worldwide; UPI and bank transfer in India; PayPal available for international clients.
+- **White-Label Agency Workflow**: Agency shares scope → fixed cost agreed and NDA/agreement signed → Jishnu joins client calls as part of the agency team to answer technical questions from day one → agency shares Figma files, copy, and images → Jishnu develops the store and uploads all content and images.
+- **Selected Portfolio**:
+  - Direct client builds (design + development): Unmaya Beauty (unmayabeauty.com), Sarvam Sari (sarvamsari.com), Sozni Store (soznistore.com), Tenzy Club (tenzy.club), The Pret Co (thepretco.com).
+  - White-label agency builds: Unmaya Beauty, Trekkamp (trekkamp.com), Artpetika (artpetika.com), Smile Bridge (staging phase).
+- **Contact**: Email jishnuk100@gmail.com | WhatsApp & Phone +91 77367 34778 | LinkedIn https://www.linkedin.com/in/jishnu-k-myworkshop/
 
 ## Core Pages & Free Tools
 
-- [Home](${SITE_URL}/): Overview of 7-day Shopify store launches, WordPress builds, Figma conversions, and white-label agency partnerships.
-- [Shopify Cost Calculator India](${SITE_URL}/shopify-cost-calculator): Interactive instant Shopify store development cost estimator comparing ₹50k–₹1L agency quotes against Jishnu's ₹15k–₹25k budget-flexible builds.
-- [Indian D2C COD vs Prepaid RTO Profit Calculator](${SITE_URL}/cod-rto-profit-calculator): Interactive calculator showing monthly COD RTO cash burn and net profit upside from Prepaid UPI discounts.
-- [White-Label Agency Partner](${SITE_URL}/agency-partner): Dedicated NDA-protected Shopify and WordPress development partnership for Indian digital marketing agencies.
-- [Figma to Shopify India](${SITE_URL}/figma-to-shopify): Pixel-accurate Figma to Shopify Liquid theme conversion with zero bloated apps.
-- [WordPress & WooCommerce Developer India](${SITE_URL}/wordpress-developer-india): Fast WordPress business sites from ₹10,000 and WooCommerce stores with Razorpay UPI and zero plugin bloat.
-- [Shopify Speed Optimization India](${SITE_URL}/shopify-speed-optimization): Liquid-level Core Web Vitals optimization and orphaned app script cleanup from ₹5,000.
-- [Shopify vs WooCommerce India (2026)](${SITE_URL}/shopify-vs-woocommerce-india): Unbiased side-by-side platform comparison for Indian founders.
-- [Shopify Developer Kochi & Kerala](${SITE_URL}/shopify-developer-kochi): Local Kochi, Kerala studio serving Ernakulam, Trivandrum, Thrissur, Calicut, and pan-India.
-- [Shopify Developer Bangalore](${SITE_URL}/shopify-developer-bangalore): Direct ₹15k–₹25k custom Shopify & Figma-to-Shopify builds for Bengaluru startups and agencies.
-- [Shopify Developer Mumbai](${SITE_URL}/shopify-developer-mumbai): Custom fashion, beauty, and D2C Shopify stores for Mumbai brands and agencies.
-- [Shopify Developer Delhi NCR](${SITE_URL}/shopify-developer-delhi): 7-day Shopify launches with UPI/COD controls for Delhi, Gurgaon, and Noida D2C brands.
-- [About Jishnu](${SITE_URL}/about): Background, mission, and skills of founder Jishnu in Kochi, Kerala.
-- [Services](${SITE_URL}/services): Affordable Shopify development, WordPress and WooCommerce websites, white-label agency partnerships, Figma to Shopify, and speed optimization.
-- [Pricing](${SITE_URL}/pricing): Transparent, budget-flexible pricing from ₹15,000 to ₹25,000 for custom Shopify development, WordPress from ₹10,000, and monthly support from ₹5,000.
-- [Projects](${SITE_URL}/projects): Live Shopify stores and case studies including Unmaya, Trekkamp, The Pret Co, and Artpetika.
-- [Contact](${SITE_URL}/contact): Direct WhatsApp (+91 77367 34778), email (jishnuk100@gmail.com), and 24-hour flexible quotes.
+- [Home](${SITE_URL}/): Overview of freelance Shopify and WordPress development, pricing (₹15,000–₹25,000 / about US$180–$300), portfolio, and white-label agency partnerships.
+- [White-Label Agency Partner](${SITE_URL}/agency-partner): NDA-protected white-label Shopify and WordPress development for agencies worldwide, including client-call participation, handover process, and pricing.
+- [Services](${SITE_URL}/services): Custom Shopify Liquid themes, Figma to Shopify, WordPress and WooCommerce sites, speed fixes, bug fixes, landing pages, and monthly maintenance.
+- [Pricing](${SITE_URL}/pricing): Transparent pricing table covering ₹15,000–₹25,000 (about US$180–$300) stores, ₹3,000–₹5,000 speed optimization, ₹3,000–₹8,000 fixes/landing pages, and ₹5,000/month maintenance.
+- [Figma to Shopify Conversion](${SITE_URL}/figma-to-shopify): Converting Figma designs into clean, editable Shopify OS 2.0 Liquid themes for agencies and brands.
+- [WordPress & WooCommerce Developer](${SITE_URL}/wordpress-developer-india): Custom WordPress business websites and WooCommerce stores for small businesses and agencies.
+- [Shopify Speed Optimization](${SITE_URL}/shopify-speed-optimization): Script cleanup, image and font tuning, and Liquid performance improvements for ₹3,000–₹5,000 (about US$36–$60).
+- [Hire a Shopify Developer from India](${SITE_URL}/hire-shopify-developer-india): Global guide for US, UK, Europe, UAE, and Australia agencies and founders hiring a solo freelance Shopify developer from India.
+- [Projects & Case Studies](${SITE_URL}/projects): Direct and white-label portfolio case studies across beauty, ethnic wear, outdoor gear, gifting, and fashion.
+- [About Jishnu](${SITE_URL}/about): Background, solo freelancer working process, tools, time-zone overlap, and LinkedIn profile.
+- [Contact](${SITE_URL}/contact): Direct email, WhatsApp, phone call options, reply times (10 minutes to 5 hours), and what to send in a project brief.
+- [Shopify vs WooCommerce Comparison](${SITE_URL}/shopify-vs-woocommerce-india): Side-by-side comparison of Shopify and WooCommerce costs, maintenance, and workflows.
+- [Shopify Store Cost Calculator](${SITE_URL}/shopify-cost-calculator): Interactive estimator showing build scope options from ₹15,000 (about US$180) to ₹25,000 (about US$300).
+- [COD vs Prepaid RTO Profit Calculator](${SITE_URL}/cod-rto-profit-calculator): Interactive calculator to model return-to-origin costs and prepaid incentive scenarios with your own numbers.
 
-## Guides & Blog (SEO, AEO & GEO)
+## Local City Pages (India)
 
-- [Blog Index](${SITE_URL}/blogs): Searchable and filterable daily Shopify, Indian D2C, and digital marketing agency guides by Jishnu.
+- [Shopify Developer in Kochi](${SITE_URL}/shopify-developer-kochi): Local Kochi and Kerala freelance Shopify developer for handloom, Ayurveda, spices, D2C brands, and Kochi agencies.
+- [Shopify Developer in Bangalore](${SITE_URL}/shopify-developer-bangalore): Direct freelance Shopify and Figma-to-Shopify builds for Bengaluru startups and UI/UX studios.
+- [Shopify Developer in Mumbai](${SITE_URL}/shopify-developer-mumbai): White-label agency execution and custom Shopify builds for Mumbai fashion, beauty, and jewellery brands.
+- [Shopify Developer in Delhi NCR](${SITE_URL}/shopify-developer-delhi): Shopify stores with COD/prepaid shipping workflows for Delhi, Gurgaon, and Noida D2C brands and agencies.
+
+## Guides & Blog
+
+- [Blog Index](${SITE_URL}/blogs): Searchable library of practical Shopify, WordPress, and agency guides written by Jishnu.
 - [RSS Feed](${SITE_URL}/rss.xml): Auto-updating RSS 2.0 feed of published guides.
 ${llmsBlogLines}
 `;
@@ -368,5 +397,5 @@ const istNowFormatted = new Intl.DateTimeFormat('en-IN', {
 }).format(new Date(nowMs));
 
 console.log(
-  `Built ${staticFiles.length} root files, ${publishedPosts.length} published blogs (${upcomingPosts.length} scheduled for upcoming 6:00 PM IST releases as of ${istNowFormatted} IST), sitemap.xml, rss.xml, llms.txt, .well-known, and static assets into dist/`
+  `Built ${staticFiles.length} root files, ${publishedPosts.length} published blogs (${upcomingPosts.length} scheduled for upcoming 10:00 AM IST releases as of ${istNowFormatted} IST), sitemap.xml, rss.xml, llms.txt, .well-known, and static assets into dist/`
 );

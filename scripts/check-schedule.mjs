@@ -30,7 +30,7 @@ if (fs.existsSync(statePath)) {
 
 const alreadyPublished = new Set(Array.isArray(state.publishedSlugs) ? state.publishedSlugs : []);
 const duePosts = allBlogPosts.filter((post) => {
-  const publishMs = Date.parse(post.publishAt || `${post.publishDate}T18:00:00+05:30`);
+  const publishMs = Date.parse(post.publishAt || `${post.publishDate}T10:00:00+05:30`);
   return nowMs + GRACE_WINDOW_MS >= publishMs;
 });
 
@@ -50,7 +50,7 @@ if (newlyDue.length === 0) {
 
 const updatedState = {
   publishedSlugs: duePosts.map((post) => post.slug),
-  lastChecked: `${istDate}T18:00:00+05:30`,
+  lastChecked: `${istDate}T10:00:00+05:30`,
 };
 
 fs.writeFileSync(statePath, `${JSON.stringify(updatedState, null, 2)}\n`, 'utf8');

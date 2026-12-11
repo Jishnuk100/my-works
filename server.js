@@ -51,6 +51,18 @@ app.use((req, res, next) => {
 
 app.use(express.static(__dirname, { index: 'index.html', extensions: ['html'], dotfiles: 'allow' }));
 
+app.use((req, res) => {
+  const dist404 = path.join(distDir, '404.html');
+  const root404 = path.join(__dirname, '404.html');
+  if (fs.existsSync(dist404)) {
+    return res.status(404).sendFile(dist404);
+  }
+  if (fs.existsSync(root404)) {
+    return res.status(404).sendFile(root404);
+  }
+  return res.status(404).send('Not found');
+});
+
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server listening on http://0.0.0.0:${PORT}`);
 });

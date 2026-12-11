@@ -201,6 +201,7 @@ requestAnimationFrame(frame);
 const calc=$('#cost-calc');
 if(calc){
 const totalEl=$('#calc-total'),agencyEl=$('#calc-agency'),daysEl=$('#calc-days'),saveEl=$('#calc-save'),listEl=$('#calc-breakdown'),waEl=$('#calc-wa');
+const fmtUsd=n=>'about US$'+Math.round(n/83.33);
 const updateCalc=()=>{
 const clientBtn=calc.querySelector('[data-group="client"] .calc-opt[aria-pressed="true"]');
 const designBtn=calc.querySelector('[data-group="design"] .calc-opt[aria-pressed="true"]');
@@ -213,17 +214,17 @@ total+=Number(designBtn?.dataset.add||0)+Number(catalogBtn?.dataset.add||0);
 agency+=Number(designBtn?.dataset.agencyAdd||0)+Number(catalogBtn?.dataset.agencyAdd||0);
 days+=Number(designBtn?.dataset.daysAdd||0)+Number(catalogBtn?.dataset.daysAdd||0);
 addonBtns.forEach(b=>{total+=Number(b.dataset.add||0);agency+=Number(b.dataset.agencyAdd||0)});
-total=Math.min(25000,total);
+total=Math.max(15000,Math.min(25000,total));
 const saved=Math.max(0,agency-total);
-if(totalEl)totalEl.textContent=fmtInr(total);
-if(agencyEl)agencyEl.textContent=fmtInr(agency);
-if(daysEl)daysEl.textContent='~'+days+' days';
-if(saveEl)saveEl.innerHTML='You save roughly <b>'+fmtInr(saved)+'</b> compared to traditional Indian agencies.';
-const clientLabel=clientBtn?.dataset.val==='agency'?'White-label agency Shopify build (NDA protected)':clientBtn?.dataset.val==='revamp'?'Existing Shopify store redesign & speed cleanup':'Custom mobile-first Shopify Online Store 2.0 theme';
-const items=[clientLabel,designBtn?.dataset.val||'Custom from references','Catalogue: '+(catalogBtn?.dataset.val||'1–15 products'),...addonBtns.map(b=>b.dataset.val).filter(Boolean),'Launch support & handover video'];
+if(totalEl)totalEl.textContent=fmtInr(total)+' ('+fmtUsd(total)+')';
+if(agencyEl)agencyEl.textContent=fmtInr(agency)+' ('+fmtUsd(agency)+')';
+if(daysEl)daysEl.textContent='about '+days+' days';
+if(saveEl)saveEl.innerHTML='Estimated savings of <b>'+fmtInr(saved)+' ('+fmtUsd(saved)+')</b> compared to typical agency quotes.';
+const clientLabel=clientBtn?.dataset.val==='agency'?'White-label agency Shopify build (NDA available)':clientBtn?.dataset.val==='revamp'?'Existing Shopify store redesign and speed cleanup':'Custom mobile-first Shopify Online Store 2.0 theme';
+const items=[clientLabel,designBtn?.dataset.val||'Custom layout from references','Catalogue: '+(catalogBtn?.dataset.val||'1–15 products'),...addonBtns.map(b=>b.dataset.val).filter(Boolean),'Launch handover and walkthrough'];
 if(listEl)listEl.innerHTML=items.map(i=>'<li>'+i.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</li>').join('');
 if(waEl){
-const msg='Hi Jishnu, I used your Shopify Cost Calculator:\n- Project: '+(clientBtn?.dataset.val||'founder')+'\n- Design: '+(designBtn?.dataset.val||'')+'\n- Catalogue: '+(catalogBtn?.dataset.val||'')+'\n- Features: '+(addonBtns.map(b=>b.dataset.val).join(', ')||'Standard')+'\n- Estimate: '+fmtInr(total)+' (~'+days+' days)\nLet us discuss my exact budget and timeline.';
+const msg='Hi Jishnu, I used your Shopify Cost Calculator:\n- Project: '+(clientBtn?.dataset.val||'founder')+'\n- Design: '+(designBtn?.dataset.val||'')+'\n- Catalogue: '+(catalogBtn?.dataset.val||'')+'\n- Features: '+(addonBtns.map(b=>b.dataset.val).join(', ')||'Standard')+'\n- Estimate: '+fmtInr(total)+' ('+fmtUsd(total)+', about '+days+' days)\nCan we discuss my scope and timeline?';
 waEl.href='https://wa.me/'+W+'?text='+encodeURIComponent(msg);
 }
 };
