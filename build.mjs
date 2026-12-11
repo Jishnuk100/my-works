@@ -75,7 +75,7 @@ function normalizeCleanUrls(html) {
       /href="(?!https?:|mailto:|tel:|#|\/?#)([^":]+?)\.html(#[^"]*)?"/g,
       (_, target, hash = '') => `href="/${target.replace(/^\.?\//, '')}${hash}"`
     )
-    .replace(/site\.js\?v=5/g, 'site.js?v=6');
+    .replace(/site\.js\?v=\d+/g, 'site.js?v=8');
 }
 
 function getFilterBuckets(post) {

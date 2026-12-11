@@ -24,54 +24,171 @@ $('#res').innerHTML='<h3 class="gold">'+d[0]+'</h3><p>'+d[1]+'</p><a class="btn"
 const cf=$('#cf');if(cf)cf.onsubmit=e=>{e.preventDefault();const role=$('#role')?.value||'',budget=$('#budget')?.value||'';track('lead_form_submit',{role,budget,page_path:location.pathname});const lines=['Hi Jishnu, I found your portfolio.'];if(role)lines.push('Who I am: '+role);if(budget)lines.push('Target budget: '+budget);lines.push('My mobile: '+$('#m').value.trim(),'Message: '+$('#t').value.trim());location.href='https://wa.me/'+W+'?text='+encodeURIComponent(lines.join('\n'))};
 const hs=$('#hero-slider');
 if(hs){
-const bgs=[...hs.querySelectorAll('.hero-slide-bg')];
-const copies=[...hs.querySelectorAll('.hero-copy')];
+const slides=[...hs.querySelectorAll('.hero-slide')];
 const tabs=[...hs.querySelectorAll('.hero-tab')];
 const prev=$('#hero-prev'),next=$('#hero-next');
+const pend=$('#hero-pendulum'),arm=$('#pendulum-arm');
 hs.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{img.style.opacity='0'}));
-const DUR=6000;
-let cur=0,timer=null,paused=false,tx=0;
+const PERIOD=6400;
+const HALF_PI=Math.PI/2,TWO_PI=Math.PI*2;
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,incoming=-1,sweeping=false,tabSwitched=false,paused=false,tx=0;
+let phase=Math.PI,lastTs=0,heroW=hs.clientWidth||1200,heroH=hs.clientHeight||640;
 const warmSlide=idx=>{
-const img=bgs[(idx+bgs.length)%bgs.length]?.querySelector('img');
+const img=slides[(idx+slides.length)%slides.length]?.querySelector('img');
 if(img&&img.loading==='lazy')img.loading='eager';
 };
-const show=idx=>{
-cur=(idx+bgs.length)%bgs.length;
-warmSlide(cur);
-warmSlide(cur+1);
-bgs.forEach((el,i)=>el.classList.toggle('is-active',i===cur));
-copies.forEach((el,i)=>{const on=i===cur;el.classList.toggle('is-active',on);el.setAttribute('aria-hidden',String(!on))});
+const syncMetrics=()=>{
+heroW=hs.clientWidth||1200;
+heroH=hs.clientHeight||640;
+const len=heroW>860?Math.min(heroH*0.76,heroW*0.44):Math.min(heroH*0.42,heroW*0.42);
+hs.style.setProperty('--pendulum-len',Math.round(len)+'px');
+};
+syncMetrics();
+if(typeof ResizeObserver==='function'){new ResizeObserver(syncMetrics).observe(hs)}
+else{addEventListener('resize',syncMetrics,{passive:true})}
+const clipForAngle=phiRad=>{
+if(phiRad<=-HALF_PI+0.002)return 'polygon(50% 0%, 0% 0%, 0% 0%)';
+if(phiRad>=HALF_PI-0.002)return 'polygon(50% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%)';
+const cx=heroW*0.5,corner=Math.atan2(cx,heroH);
+if(phiRad<=-corner){
+const yPct=Math.min(100,Math.max(0,(cx/Math.tan(-phiRad)/heroH)*100));
+return 'polygon(50% 0%, 0% '+yPct.toFixed(2)+'%, 0% 0%)';
+}
+if(phiRad<corner){
+const xPct=Math.min(100,Math.max(0,((cx+heroH*Math.tan(phiRad))/heroW)*100));
+return 'polygon(50% 0%, '+xPct.toFixed(2)+'% 100%, 0% 100%, 0% 0%)';
+}
+const yPct=Math.min(100,Math.max(0,(cx/Math.tan(phiRad)/heroH)*100));
+return 'polygon(50% 0%, 100% '+yPct.toFixed(2)+'%, 100% 100%, 0% 100%, 0% 0%)';
+};
+const setTabs=idx=>{
 tabs.forEach((el,i)=>{
-const on=i===cur;
+const on=i===idx;
 el.classList.toggle('is-active',on);
-el.classList.remove('is-running');
 el.setAttribute('aria-current',String(on));
-if(on&&!reduceMotion)requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('is-running')));
+if(!on)el.style.setProperty('--prog','0');
 });
 };
-const start=()=>{
-if(reduceMotion)return;
-clearInterval(timer);
-timer=setInterval(()=>{if(!paused)show(cur+1)},DUR);
+const syncSlideA11y=activeIdx=>{
+slides.forEach((el,i)=>{
+const on=i===activeIdx;
+el.setAttribute('aria-hidden',String(!on));
+el.inert=!on;
+});
 };
-tabs.forEach(t=>t.onclick=()=>{show(Number(t.dataset.go));start()});
-if(prev)prev.onclick=()=>{show(cur-1);start()};
-if(next)next.onclick=()=>{show(cur+1);start()};
-hs.addEventListener('mouseenter',()=>{paused=true;hs.classList.add('is-paused')});
-hs.addEventListener('mouseleave',()=>{paused=false;hs.classList.remove('is-paused')});
-hs.addEventListener('focusin',()=>{paused=true;hs.classList.add('is-paused')});
-hs.addEventListener('focusout',e=>{if(!hs.contains(e.relatedTarget)){paused=false;hs.classList.remove('is-paused')}});
+const pulseTrigger=()=>{
+if(!pend)return;
+pend.classList.add('is-trigger');
+setTimeout(()=>pend.classList.remove('is-trigger'),460);
+};
+const commitReveal=()=>{
+if(incoming<0)return;
+slides.forEach((el,i)=>{
+el.classList.remove('is-revealing');
+el.style.clipPath='';
+el.classList.toggle('is-active',i===incoming);
+});
+cur=incoming;
+syncSlideA11y(cur);
+if(!tabSwitched)setTabs(cur);
+incoming=-1;
+sweeping=false;
+tabSwitched=false;
+if(pend)pend.classList.remove('is-sweeping');
+};
+const beginSweep=targetIdx=>{
+const nextIdx=(targetIdx+slides.length)%slides.length;
+if(nextIdx===cur&&!sweeping)return;
+if(sweeping&&incoming>=0){
+slides[incoming].classList.remove('is-revealing');
+slides[incoming].style.clipPath='';
+}
+incoming=nextIdx;
+sweeping=true;
+tabSwitched=false;
+warmSlide(incoming);
+warmSlide(incoming+1);
+slides.forEach((el,i)=>{
+el.classList.toggle('is-active',i===cur);
+el.classList.toggle('is-revealing',i===incoming);
+if(i===incoming)el.style.clipPath='polygon(50% 0%, 0% 0%, 0% 0%)';
+else el.style.clipPath='';
+});
+if(pend)pend.classList.add('is-sweeping');
+pulseTrigger();
+};
+const showInstant=idx=>{
+const nextIdx=(idx+slides.length)%slides.length;
+cur=nextIdx;incoming=-1;sweeping=false;tabSwitched=false;
+warmSlide(cur);warmSlide(cur+1);
+slides.forEach((el,i)=>{el.classList.remove('is-revealing');el.style.clipPath='';el.classList.toggle('is-active',i===cur)});
+syncSlideA11y(cur);
+setTabs(cur);
+tabs[cur]?.style.setProperty('--prog','1');
+};
+const jumpTo=idx=>{
+const target=(idx+slides.length)%slides.length;
+if(reduceMotion){showInstant(target);return}
+if(sweeping&&incoming>=0)commitReveal();
+if(target===cur)return;
+paused=false;hs.classList.remove('is-paused');lastTs=0;
+phase=0.001;
+beginSweep(target);
+};
+tabs.forEach(t=>t.onclick=()=>jumpTo(Number(t.dataset.go)));
+if(prev)prev.onclick=()=>jumpTo((sweeping&&incoming>=0?incoming:cur)-1);
+if(next)next.onclick=()=>jumpTo((sweeping&&incoming>=0?incoming:cur)+1);
+hs.addEventListener('focusin',e=>{if(e.target&&typeof e.target.matches==='function'&&e.target.matches(':focus-visible')){paused=true;hs.classList.add('is-paused')}});
+hs.addEventListener('focusout',e=>{if(!hs.contains(e.relatedTarget)){paused=false;hs.classList.remove('is-paused');lastTs=0}});
 hs.addEventListener('keydown',e=>{
-if(e.key==='ArrowLeft'){show(cur-1);start()}
-else if(e.key==='ArrowRight'){show(cur+1);start()}
+if(e.key==='ArrowLeft')jumpTo((sweeping&&incoming>=0?incoming:cur)-1);
+else if(e.key==='ArrowRight')jumpTo((sweeping&&incoming>=0?incoming:cur)+1);
 });
 hs.addEventListener('touchstart',e=>{tx=e.changedTouches[0].clientX},{passive:true});
 hs.addEventListener('touchend',e=>{
 const dx=e.changedTouches[0].clientX-tx;
-if(Math.abs(dx)>45){show(cur+(dx<0?1:-1));start()}
+if(Math.abs(dx)>45)jumpTo((sweeping&&incoming>=0?incoming:cur)+(dx<0?1:-1));
 },{passive:true});
-start();
+document.addEventListener('visibilitychange',()=>{lastTs=0});
+warmSlide(0);warmSlide(1);
+syncSlideA11y(0);
+if(reduceMotion){
+showInstant(0);
+}else{
+const frame=ts=>{
+if(!lastTs)lastTs=ts;
+const dt=Math.min(64,Math.max(0,ts-lastTs));
+lastTs=ts;
+if(!paused&&!document.hidden){
+const prevPhase=phase;
+phase+=dt/PERIOD*TWO_PI;
+if(phase>=TWO_PI){
+phase%=TWO_PI;
+if(sweeping)commitReveal();
+beginSweep(cur+1);
+}else if(prevPhase<Math.PI&&phase>=Math.PI&&sweeping){
+commitReveal();
+}
+}
+const u=(1-Math.cos(phase))*0.5;
+const phiDeg=-90+u*180;
+const rodDeg=Math.max(-86,Math.min(86,phiDeg));
+if(arm)arm.style.transform='rotate('+(-rodDeg).toFixed(3)+'deg)';
+if(sweeping&&incoming>=0){
+slides[incoming].style.clipPath=clipForAngle(phiDeg*Math.PI/180);
+if(!tabSwitched&&u>=0.42){
+setTabs(incoming);
+tabSwitched=true;
+}
+}
+const activeIdx=(sweeping&&tabSwitched&&incoming>=0)?incoming:cur;
+const prog=Math.min(1,Math.max(0,phase/TWO_PI));
+if(tabs[activeIdx])tabs[activeIdx].style.setProperty('--prog',prog.toFixed(4));
+requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+}
 }
 const calc=$('#cost-calc');
 if(calc){
