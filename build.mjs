@@ -75,7 +75,11 @@ function normalizeCleanUrls(html) {
       /href="(?!https?:|mailto:|tel:|#|\/?#)([^":]+?)\.html(#[^"]*)?"/g,
       (_, target, hash = '') => `href="/${target.replace(/^\.?\//, '')}${hash}"`
     )
-    .replace(/site\.js\?v=\d+/g, 'site.js?v=8');
+    .replace(
+      /family=Fraunces[^"&]+&family=Manrope[^"&]+/g,
+      'family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800'
+    )
+    .replace(/site\.js\?v=\d+/g, 'site.js?v=9');
 }
 
 function getFilterBuckets(post) {
