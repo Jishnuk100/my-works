@@ -339,6 +339,7 @@ const llmsTxt = `# My WorkShop by Jishnu
 ${llmsBlogLines}
 `;
 fs.writeFileSync(path.join(outDir, 'llms.txt'), llmsTxt, 'utf8');
+fs.writeFileSync(path.join(__dirname, 'llms.txt'), llmsTxt, 'utf8');
 
 const wellKnownSrc = path.join(__dirname, '.well-known');
 if (fs.existsSync(wellKnownSrc)) {
