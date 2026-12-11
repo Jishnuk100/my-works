@@ -16,14 +16,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
+          ref: main
           fetch-depth: 0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Check 6 PM IST blog schedule
         id: schedule
@@ -47,8 +48,8 @@ jobs:
             echo "No tracked feed or state changes to commit."
           else
             git commit -m "chore(blog): auto-publish scheduled post (${{ steps.schedule.outputs.new_slugs }})"
-            git pull --rebase --autostash
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
 
       - name: Trigger optional Vercel deploy hook
