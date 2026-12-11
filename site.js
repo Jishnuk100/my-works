@@ -35,8 +35,14 @@ const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=0,incoming=-1,sweeping=false,tabSwitched=false,paused=false,tx=0;
 let phase=Math.PI,lastTs=0,heroW=hs.clientWidth||1200,heroH=hs.clientHeight||640;
 const warmSlide=idx=>{
-const img=slides[(idx+slides.length)%slides.length]?.querySelector('img');
-if(img&&img.loading==='lazy')img.loading='eager';
+const slide=slides[(idx+slides.length)%slides.length];
+if(!slide)return;
+slide.querySelectorAll('source[data-srcset]').forEach(s=>{s.srcset=s.dataset.srcset;s.removeAttribute('data-srcset')});
+const img=slide.querySelector('img');
+if(img){
+if(img.dataset.src){img.src=img.dataset.src;img.removeAttribute('data-src')}
+if(img.loading==='lazy')img.loading='eager';
+}
 };
 const syncMetrics=()=>{
 heroW=hs.clientWidth||1200;
@@ -151,7 +157,9 @@ const dx=e.changedTouches[0].clientX-tx;
 if(Math.abs(dx)>45)jumpTo((sweeping&&incoming>=0?incoming:cur)+(dx<0?1:-1));
 },{passive:true});
 document.addEventListener('visibilitychange',()=>{lastTs=0});
-warmSlide(0);warmSlide(1);
+warmSlide(0);
+const deferWarm=()=>setTimeout(()=>warmSlide(1),1600);
+if(document.readyState==='complete')deferWarm();else addEventListener('load',deferWarm,{once:true});
 syncSlideA11y(0);
 if(reduceMotion){
 showInstant(0);

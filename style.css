@@ -20,7 +20,7 @@ header.scrolled{background:rgba(246,245,240,.96);border-bottom-color:rgba(13,15,
 .logo{justify-self:start;display:inline-flex;align-items:center;font:800 22px 'Bricolage Grotesque',sans-serif;text-decoration:none;flex-shrink:0;color:var(--ink)}
 .logo i{color:var(--cobalt);font-style:normal}
 .logo picture{display:block;line-height:0}
-.logo img{height:38px;width:auto;display:block;filter:brightness(0);transition:opacity .2s ease}
+.logo img{height:38px;width:auto;aspect-ratio:246/128;display:block;filter:brightness(0);transition:opacity .2s ease}
 .logo:hover img{opacity:.72}
 nav{justify-self:center}
 nav ul{display:flex;align-items:center;gap:clamp(16px,2.2vw,30px);list-style:none}

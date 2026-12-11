@@ -68,6 +68,8 @@ function cleanSlug(slug) {
   return String(slug || '').replace(/\.html$/i, '');
 }
 
+const DEFERRED_GTAG = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var d=false;function l(){if(d)return;d=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-9732LMLE6S';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-9732LMLE6S');}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,l,{once:true,passive:true});});addEventListener('load',function(){setTimeout(l,4500);},{once:true});})();</script>`;
+
 function normalizeCleanUrls(html) {
   return html
     .replace(/href="(\/?)index\.html(#[^"]*)?"/g, (_, _slash, hash = '') => `href="/${hash}"`)
@@ -79,7 +81,11 @@ function normalizeCleanUrls(html) {
       /family=Fraunces[^"&]+&family=Manrope[^"&]+/g,
       'family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800'
     )
-    .replace(/site\.js\?v=\d+/g, 'site.js?v=9');
+    .replace(
+      /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-9732LMLE6S"><\/script>\s*<script>[\s\S]*?gtag\('config',\s*'G-9732LMLE6S'\);\s*<\/script>/g,
+      DEFERRED_GTAG
+    )
+    .replace(/site\.js\?v=\d+/g, 'site.js?v=10');
 }
 
 function getFilterBuckets(post) {
