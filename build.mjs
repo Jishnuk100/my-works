@@ -362,8 +362,8 @@ const llmsTxt = `# My WorkShop — Freelance Shopify & WordPress Developer (Jish
 - **Payments**: 50% upfront, 50% before handover. Bank transfer preferred worldwide; UPI and bank transfer in India; PayPal available for international clients.
 - **White-Label Agency Workflow**: Agency shares scope → fixed cost agreed and NDA/agreement signed → Jishnu joins client calls as part of the agency team to answer technical questions from day one → agency shares Figma files, copy, and images → Jishnu develops the store and uploads all content and images.
 - **Selected Portfolio**:
-  - Direct client builds (design + development): Unmaya Beauty (unmayabeauty.com), Sarvam Sari (sarvamsari.com), Sozni Store (soznistore.com), Tenzy Club (tenzy.club), The Pret Co (thepretco.com).
-  - White-label agency builds: Unmaya Beauty, Trekkamp (trekkamp.com), Artpetika (artpetika.com), Smile Bridge (staging phase).
+  - Direct client builds (design + development): Sarvam Sari (sarvamsari.com), Sozni Store (soznistore.com), Tenzy Club (tenzy.club), The Pret Co (thepretco.com).
+  - White-label agency builds: Unmaya Beauty (unmayabeauty.com), Trekkamp (trekkamp.com), Artpetika (artpetika.com), Smile Bridge (staging phase).
 - **Contact**: Email jishnuk100@gmail.com | WhatsApp & Phone +91 77367 34778 | LinkedIn https://www.linkedin.com/in/jishnu-k-myworkshop/
 
 ## Core Pages & Free Tools

@@ -777,7 +777,7 @@ export const week3Posts = [
           headers: ['Client Project Type', 'Recommended Stack', 'Fixed White-Label Rate', 'Typical Timeline'],
           rows: [
             ['D2C retail / product storefront', 'Shopify Online Store 2.0', '₹15,000 – ₹25,000 (US$180 – $300)', 'About 7 days (10–12 larger)'],
-            ['Figma design to e-commerce store', 'Shopify Liquid or WooCommerce', '₹15,000 – ₹25,000 (US$180 – $300)', '7 – 10 days'],
+            ['Figma design to e-commerce store', 'Shopify Liquid or WooCommerce', '₹15,000 – ₹25,000 (US$180 – $300)', 'About 7 days (10–12 larger)'],
             ['Service business / B2B company site', 'Clean WordPress build', '₹15,000 – ₹25,000 (US$180 – $300)', 'About 7 days (10–12 larger)'],
             ['Content + shop hybrid website', 'WordPress + WooCommerce', '₹15,000 – ₹25,000 (US$180 – $300)', '7 – 12 days'],
             ['Paid-ads campaign landing page', 'Shopify or WordPress', '₹3,000 – ₹8,000 (US$36 – $95)', '2 – 4 days'],

@@ -755,7 +755,7 @@ export const week4Posts = [
       {
         heading: 'Why does hiring a solo remote developer in India beat traditional metro or overseas agencies?',
         paragraphs: [
-          'Whether you run a startup in London, Sydney, Dubai, or New York—or a fast-growing D2C brand in Mumbai, Bangalore, or Delhi—local web agencies frequently charge US$2,500 to US$6,000 (or ₹65,000 to ₹1,50,000+ in Indian metros) for a straightforward Shopify Online Store 2.0 build. Most of that bill covers office overhead, sales staff, and account management layers.',
+          'Whether you run a startup in London, Sydney, Dubai, or New York—or a fast-growing D2C brand in Mumbai, Bangalore, or Delhi—typical quotes I have seen from local web agencies run several times higher than solo freelance rates for a straightforward Shopify Online Store 2.0 build. Most of that bill covers office overhead, sales staff, and account management layers.',
           'Meanwhile, hiring a solo full-time specialist operating from Kochi, Kerala keeps overhead low while giving you direct access to the exact person building your Liquid theme, configuring your checkout, and uploading your products. At My WorkShop, a ready-to-order Shopify or WordPress store costs ₹15,000 (about US$180) to ₹25,000 (about US$300)—never above ₹25,000—and typically launches in about 7 days.',
           'Explore full international collaboration details on my dedicated <a class="l" href="/hire-shopify-developer-india">Hire a Shopify Developer from India page</a>.',
         ],

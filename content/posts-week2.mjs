@@ -53,7 +53,7 @@ export const week2Posts = [
           headers: ['Agency Service Add-On', 'White-Label Cost (My WorkShop)', 'Typical Turnaround', 'How It Helps Your Retainer'],
           rows: [
             ['Full ready-to-order Shopify store', '₹15,000 – ₹25,000 (US$180 – $300)', 'About 7 days (10–12 larger)', 'Moves new brands straight into monthly ad &amp; SEO retainers'],
-            ['Figma to Shopify conversion', '₹15,000 – ₹25,000 (US$180 – $300)', '7 – 10 days', 'Lets creative agencies sell design + build end to end'],
+            ['Figma to Shopify conversion', '₹15,000 – ₹25,000 (US$180 – $300)', 'About 7 days (10–12 larger)', 'Lets creative agencies sell design + build end to end'],
             ['WordPress / WooCommerce site', '₹15,000 – ₹25,000 (US$180 – $300)', 'About 7 days (10–12 larger)', 'Serves B2B, lead-gen, and local service accounts cleanly'],
             ['Campaign ad landing page', '₹3,000 – ₹8,000 (US$36 – $95)', '2 – 4 days', 'Gives Meta &amp; Google Ads focused, fast offer pages'],
             ['Store speed cleanup', '₹3,000 – ₹5,000 (US$36 – $60)', '2 – 4 days', 'Fixes slow mobile loading before scaling ad spend'],
@@ -187,7 +187,7 @@ export const week2Posts = [
         paragraphs: [
           'You do not need to photograph every single item you have ever posted on Instagram before launching your store. Start with your 10 to 25 clearest best-sellers—the items people message you about most often—and launch quickly so real customers start using the site.',
           'Use the photos and short clips that already perform well on your Instagram feed, making sure every product has at least three clean angles, consistent lighting, accurate variant names (size, color, shade, or weight), and a short, honest description answering the top three questions buyers usually ask in DMs.',
-          'If you do not have a Figma website design yet, do not let that slow you down. For direct clients like Sarvam Sari, Sozni Store, Tenzy Club, The Pret Co, and Unmaya Beauty, I handle both the storefront layout design and full Shopify development—simplifying the buyer journey based on how your customers actually shop.',
+          'If you do not have a Figma website design yet, do not let that slow you down. For direct clients like Sarvam Sari, Sozni Store, Tenzy Club, and The Pret Co, I handle both the storefront layout design and full Shopify development—simplifying the buyer journey based on how your customers actually shop.',
         ],
         bullets: [
           '<b>Curate 10–25 hero products first:</b> Launch fast, then add secondary items once orders are flowing smoothly.',
@@ -429,7 +429,7 @@ export const week2Posts = [
         heading: 'How do you verify a developer’s portfolio honestly?',
         paragraphs: [
           'When a developer shares portfolio links, open two or three stores on your own mobile phone over normal cellular data. Tap the navigation menu, filter a collection, select a product variant, add an item to the cart drawer, and proceed to the checkout screen.',
-          'Notice how smoothly everything feels. Are fonts crisp and easy to read? Do product images fit cleanly without cropping heads or products awkwardly? Does the cart drawer update cleanly without freezing? Honest freelancers will also tell you clearly what they did on each project—for example, on my <a class="l" href="/projects">Projects page</a>, I clearly separate direct builds where I handled both design and development (Unmaya Beauty, Sarvam Sari, Sozni Store, Tenzy Club, The Pret Co) from agency-partnered builds (Trekkamp, Artpetika, Unmaya Beauty, and Smile Bridge in staging).',
+          'Notice how smoothly everything feels. Are fonts crisp and easy to read? Do product images fit cleanly without cropping heads or products awkwardly? Does the cart drawer update cleanly without freezing? Honest freelancers will also tell you clearly what they did on each project—for example, on my <a class="l" href="/projects">Projects page</a>, I clearly separate direct builds where I handled both design and development (Sarvam Sari, Sozni Store, Tenzy Club, The Pret Co) from agency-partnered builds (Unmaya Beauty, Trekkamp, Artpetika, and Smile Bridge in staging).',
         ],
       },
       {

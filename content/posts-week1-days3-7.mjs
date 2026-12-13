@@ -195,7 +195,7 @@ export const week1Days3to7 = [
       {
         heading: 'Why do so many new e-commerce brands overspend before their first order?',
         paragraphs: [
-          'When founders prepare to launch an online brand, the website often feels like the biggest hurdle. Traditional agencies frequently quote ₹60,000 to ₹1,50,000 (or US$2,000 to US$5,000+ abroad) for an initial storefront, plus weeks of discovery decks and revisions. If you are bootstrapping a new clothing label, beauty brand, or home goods line, spending half your starting funds on the first version of your website leaves very little room for product photography, packaging, and customer acquisition.',
+          'When founders prepare to launch an online brand, the website often feels like the biggest hurdle. Typical quotes I have seen from traditional agencies often run several times higher than a solo freelance build, plus weeks of discovery decks and revisions. If you are bootstrapping a new clothing label, beauty brand, or home goods line, spending half your starting funds on the first version of your website leaves very little room for product photography, packaging, and customer acquisition.',
           'The opposite mistake is just as costly: grabbing a free template, installing fifteen random apps to mimic big brands, and launching a slow, cluttered mobile checkout that confuses shoppers. Neither extreme serves a growing founder.',
           'The practical middle ground is working directly with an experienced solo freelance developer on a fixed scope. At My WorkShop, a ready-to-order store costs ₹15,000 (about US$180) to ₹25,000 (about US$300)—never above ₹25,000—giving you a clean, brand-matched mobile storefront while keeping your capital available for inventory and marketing.',
         ],
@@ -222,7 +222,7 @@ export const week1Days3to7 = [
         heading: 'What actually matters on a first-version storefront?',
         paragraphs: [
           'New founders often worry about complex features—loyalty points, custom quiz funnels, or elaborate mega-menus—long before they have steady daily traffic. Shoppers visiting an unfamiliar store care about far simpler signals: does the page load quickly on their phone, do the product photos look genuine, is pricing clear, and is checkout easy to trust?',
-          'On direct client builds like Sarvam Sari, Sozni Store, Tenzy Club, The Pret Co, and Unmaya Beauty, simplifying the buyer journey consistently mattered more than adding extra widgets. Clear category menus, honest delivery windows, easy variant selection, and visible support contact details remove friction right where buyers hesitate.',
+          'On direct client builds like Sarvam Sari, Sozni Store, Tenzy Club, and The Pret Co—as well as white-label agency stores like Unmaya Beauty—simplifying the buyer journey consistently mattered more than adding extra widgets. Clear category menus, honest delivery windows, easy variant selection, and visible support contact details remove friction right where buyers hesitate.',
         ],
         bullets: [
           '<b>Clean mobile product pages:</b> Crisp images, clear pricing, concise sizing or usage notes, and an obvious Add to Cart button.',
@@ -543,7 +543,7 @@ export const week1Days3to7 = [
     ctaLabel: 'Read the Figma to Shopify guide',
     metaTitle: 'Figma to Shopify Conversion: Cost & Guide',
     metaDescription:
-      'Turn Figma designs into clean, editable Shopify Online Store 2.0 Liquid themes for ₹15,000–₹25,000 (US$180–$300) in about 7–10 days. See the checklist.',
+      'Turn Figma designs into clean, editable Shopify Online Store 2.0 Liquid themes for ₹15,000–₹25,000 (US$180–$300) in about 7 days. See the checklist.',
     h1: 'Figma to Shopify Conversion: Clean Process, Cost, and Handoff Checklist',
     keywords: [
       'Figma to Shopify conversion',
@@ -553,7 +553,7 @@ export const week1Days3to7 = [
       'Figma to Shopify for agencies',
     ],
     quickAnswer:
-      'A proper Figma to Shopify conversion turns your approved desktop and mobile Figma frames into native, editable Shopify Online Store 2.0 Liquid sections rather than heavy drag-and-drop page builders. At My WorkShop, custom Figma to Shopify builds cost ₹15,000 (about US$180) to ₹25,000 (about US$300) and typically deliver in 7 to 10 days.',
+      'A proper Figma to Shopify conversion turns your approved desktop and mobile Figma frames into native, editable Shopify Online Store 2.0 Liquid sections rather than heavy drag-and-drop page builders. At My WorkShop, custom Figma to Shopify builds cost ₹15,000 (about US$180) to ₹25,000 (about US$300) and typically deliver in about 7 days for standard builds, or 10 to 12 days for larger multi-template designs.',
     takeaways: [
       'Native Online Store 2.0 Liquid sections preserve your typography, spacing, and visual hierarchy while staying fully editable in Shopify Customizer.',
       'Avoid rebuilding Figma layouts inside third-party page-builder apps that add recurring fees and extra front-end script weight.',
@@ -586,9 +586,9 @@ export const week1Days3to7 = [
           rows: [
             ['1. Figma Audit &amp; Quote', 'Day 1', 'Review every desktop/mobile frame, hover state, drawer, and template; confirm fixed fee (₹15k–₹25k / US$180–$300)'],
             ['2. Design Tokens &amp; Theme Base', 'Days 2–3', 'Set up fonts, color tokens, spacing rules, header, footer, and global mobile navigation in Online Store 2.0'],
-            ['3. Custom Liquid Sections', 'Days 4–6', 'Build homepage, collection, product page, cart drawer, and CMS sections with clean Theme Customizer schema settings'],
-            ['4. Content, Payments &amp; Speed', 'Days 7–8', 'Upload final copy and product images, compress WebP media, wire payments/shipping, and check mobile responsiveness'],
-            ['5. Review, QA &amp; Launch', 'Days 8–10', 'Walk through staging link together, complete revision polish, test live checkout, and connect your domain'],
+            ['3. Custom Liquid Sections', 'Days 3–5', 'Build homepage, collection, product page, cart drawer, and CMS sections with clean Theme Customizer schema settings'],
+            ['4. Content, Payments &amp; Speed', 'Day 6', 'Upload final copy and product images, compress WebP media, wire payments/shipping, and check mobile responsiveness'],
+            ['5. Review, QA &amp; Launch', 'Day 7 (10–12 larger)', 'Walk through staging link together, complete revision polish, test live checkout, and connect your domain'],
           ],
         },
       },
