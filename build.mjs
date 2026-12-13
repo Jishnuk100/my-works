@@ -77,7 +77,7 @@ function cleanSlug(slug) {
 const DEFERRED_GTAG = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var d=false;function l(){if(d)return;d=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-9732LMLE6S';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-9732LMLE6S');}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,l,{once:true,passive:true});});addEventListener('load',function(){setTimeout(l,4500);},{once:true});})();</script>`;
 
 function normalizeCleanUrls(html) {
-  return html
+  let out = html
     .replace(/href="(\/?)index\.html(#[^"]*)?"/g, (_, _slash, hash = '') => `href="/${hash}"`)
     .replace(
       /href="(?!https?:|mailto:|tel:|#|\/?#)([^":]+?)\.html(#[^"]*)?"/g,
@@ -92,6 +92,24 @@ function normalizeCleanUrls(html) {
       DEFERRED_GTAG
     )
     .replace(/site\.js\?v=\d+/g, 'site.js?v=11');
+
+  const headInject = [];
+  if (!/name="application-name"/i.test(out)) {
+    headInject.push('<meta name="application-name" content="My WorkShop">');
+  }
+  if (!/name="apple-mobile-web-app-title"/i.test(out)) {
+    headInject.push('<meta name="apple-mobile-web-app-title" content="My WorkShop">');
+  }
+  if (!/property="og:site_name"/i.test(out)) {
+    headInject.push('<meta property="og:site_name" content="My WorkShop">');
+  }
+  if (!/rel="manifest"/i.test(out)) {
+    headInject.push('<link rel="manifest" href="/site.webmanifest">');
+  }
+  if (headInject.length > 0 && /<\/head>/i.test(out)) {
+    out = out.replace(/<\/head>/i, `${headInject.join('')}</head>`);
+  }
+  return out;
 }
 
 function getFilterBuckets(post) {
@@ -169,6 +187,7 @@ const staticFiles = fs.readdirSync(__dirname).filter((file) => {
     file === 'favicon.ico' ||
     file === 'apple-touch-icon.png' ||
     file === 'icon-512.png' ||
+    file === 'site.webmanifest' ||
     file === 'robots.txt' ||
     file === '7e4a9c2f1b8d4e6a9c3f5a1d8b2e7c4f.txt'
   );
