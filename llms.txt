@@ -48,6 +48,7 @@
 
 - [Blog Index](https://my-work-shop.vercel.app/blogs): Searchable library of practical Shopify, WordPress, and agency guides written by Jishnu.
 - [RSS Feed](https://my-work-shop.vercel.app/rss.xml): Auto-updating RSS 2.0 feed of published guides.
+- [How to Launch a Shopify Store on a Realistic Budget Without Cutting Corners](https://my-work-shop.vercel.app/blog-start-d2c-brand-shopify-india-low-budget): Step-by-step guide to launching a Shopify store on a smart budget: ₹15k–₹25k (US$180–$300) build costs, lean catalogue tips, and mistakes to avoid.
 - [How to Work With a White-Label Shopify Developer for Your Agency](https://my-work-shop.vercel.app/blog-white-label-shopify-developer-india-agencies): Learn how agencies hire a white-label Shopify developer under NDA for ₹15,000–₹25,000 (US$180–$300). Fixed scope, client calls, and Figma handoff.
 - [Shopify Freelancer vs Agency in India: Why Pay ₹1 Lakh When ₹15,000–₹25,000 Works?](https://my-work-shop.vercel.app/blog-shopify-freelancer-vs-agency-india): Should you pay a Shopify agency ₹50,000–₹1,00,000 or hire a freelance Shopify developer in India for ₹15,000–₹25,000? Honest breakdown for founders.
 - [Affordable Shopify Store Development in India: Cut ₹1 Lakh Agency Costs to ₹15,000–₹25,000](https://my-work-shop.vercel.app/blog-affordable-shopify-store-development-india): Skip ₹50,000–₹1,00,000 agency quotes. Launch a custom Indian Shopify store for ₹15,000–₹25,000 with flexible pricing for new founders and agencies.
