@@ -74,9 +74,222 @@ function cleanSlug(slug) {
   return String(slug || '').replace(/\.html$/i, '');
 }
 
-const DEFERRED_GTAG = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var d=false;function l(){if(d)return;d=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-9732LMLE6S';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-9732LMLE6S');}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,l,{once:true,passive:true});});addEventListener('load',function(){setTimeout(l,4500);},{once:true});})();</script>`;
+const DEFERRED_GTAG = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var c='denied';try{if(localStorage.getItem('mw_consent')==='granted')c='granted';}catch(e){}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:c,wait_for_update:500});var d=false;function l(){if(d)return;d=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-9732LMLE6S';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-9732LMLE6S',{anonymize_ip:true});}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,l,{once:true,passive:true});});addEventListener('load',function(){setTimeout(l,4500);},{once:true});})();</script>`;
 
-function normalizeCleanUrls(html) {
+const imagesDir = path.join(__dirname, 'src', 'assets', 'images');
+const availableAvifs = new Set(
+  fs.existsSync(imagesDir)
+    ? fs.readdirSync(imagesDir).filter((f) => f.endsWith('.avif'))
+    : []
+);
+
+function hasAllAvifs(srcset) {
+  const refs = srcset
+    .split(',')
+    .map((part) => part.trim().split(/\s+/)[0])
+    .filter((u) => /\.webp$/i.test(u));
+  if (refs.length === 0) return false;
+  return refs.every((ref) => {
+    const avifFile = path.basename(ref).replace(/\.webp$/i, '.avif');
+    return availableAvifs.has(avifFile);
+  });
+}
+
+function injectAvifSources(html) {
+  let out = html.replace(
+    /<link rel="preload" as="image" type="image\/webp" imagesrcset="([^"]+)"([^>]*)>/g,
+    (full, srcset, rest) => {
+      if (!hasAllAvifs(srcset)) return full;
+      const avifSrcset = srcset.replace(/\.webp(\b)/gi, '.avif$1');
+      return `<link rel="preload" as="image" type="image/avif" imagesrcset="${avifSrcset}"${rest}>`;
+    }
+  );
+  out = out.replace(
+    /<source type="image\/webp" (srcset|data-srcset)="([^"]+)"([^>]*)>/g,
+    (full, attr, srcset, rest) => {
+      if (!hasAllAvifs(srcset)) return full;
+      const avifSrcset = srcset.replace(/\.webp(\b)/gi, '.avif$1');
+      return `<source type="image/avif" ${attr}="${avifSrcset}"${rest}>${full}`;
+    }
+  );
+  return out;
+}
+
+function enhanceAccessibility(html, fileName = '') {
+  if (/^google[a-z0-9]+\.html$/i.test(fileName)) return html;
+  let out = html;
+  if (!/class="skip-link"/i.test(out)) {
+    out = out.replace(/<body>/i, '<body><a class="skip-link" href="#main">Skip to main content</a>');
+  }
+  out = out.replace(/<main(?![^>]*\bid=)/i, '<main id="main"');
+  out = out.replace(
+    /<aside class="calc-summary"([^>]*)><h3([^>]*)>([^<]+)<\/h3>/gi,
+    '<aside class="calc-summary"$1><h2 class="kf-title">$3</h2>'
+  );
+  return out;
+}
+
+const SERVICE_OFFER_DEFAULTS = {
+  'services.html': {
+    name: 'Custom Shopify & WordPress Development Services',
+    serviceType: 'Shopify and WordPress Development',
+    lowPrice: '3000',
+    highPrice: '25000',
+    url: `${SITE_URL}/services`,
+  },
+  'agency-partner.html': {
+    name: 'White-Label Shopify & WordPress Development for Agencies',
+    serviceType: 'White-Label Shopify Development',
+    lowPrice: '15000',
+    highPrice: '25000',
+    url: `${SITE_URL}/agency-partner`,
+  },
+  'figma-to-shopify.html': {
+    name: 'Figma to Shopify Liquid Theme Conversion',
+    serviceType: 'Figma to Shopify Conversion',
+    lowPrice: '15000',
+    highPrice: '25000',
+    url: `${SITE_URL}/figma-to-shopify`,
+  },
+  'wordpress-developer-india.html': {
+    name: 'WordPress & WooCommerce Store Development',
+    serviceType: 'WordPress and WooCommerce Development',
+    lowPrice: '15000',
+    highPrice: '25000',
+    url: `${SITE_URL}/wordpress-developer-india`,
+  },
+  'shopify-speed-optimization.html': {
+    name: 'Shopify Speed Optimization Service',
+    serviceType: 'Shopify Performance Optimization',
+    lowPrice: '3000',
+    highPrice: '5000',
+    url: `${SITE_URL}/shopify-speed-optimization`,
+  },
+  'hire-shopify-developer-india.html': {
+    name: 'Hire Freelance Shopify Developer from India',
+    serviceType: 'Freelance Shopify Development',
+    lowPrice: '15000',
+    highPrice: '25000',
+    url: `${SITE_URL}/hire-shopify-developer-india`,
+  },
+  'shopify-developer-kochi.html': {
+    name: 'Freelance Shopify Developer in Kochi, Kerala',
+    serviceType: 'Shopify Store Development',
+    lowPrice: '15000',
+    highPrice: '25000',
+    url: `${SITE_URL}/shopify-developer-kochi`,
+  },
+  'shopify-developer-bangalore.html': {
+    name: 'Freelance Shopify Developer for Bangalore Brands & Agencies',
+    serviceType: 'Shopify Store Development',
+    lowPrice: '15000',
+    highPrice: '25000',
+    url: `${SITE_URL}/shopify-developer-bangalore`,
+  },
+  'shopify-developer-mumbai.html': {
+    name: 'Freelance Shopify Developer for Mumbai Brands & Agencies',
+    serviceType: 'Shopify Store Development',
+    lowPrice: '15000',
+    highPrice: '25000',
+    url: `${SITE_URL}/shopify-developer-mumbai`,
+  },
+  'shopify-developer-delhi.html': {
+    name: 'Freelance Shopify Developer for Delhi NCR D2C Brands',
+    serviceType: 'Shopify Store Development',
+    lowPrice: '15000',
+    highPrice: '25000',
+    url: `${SITE_URL}/shopify-developer-delhi`,
+  },
+};
+
+function enrichStructuredData(html, fileName = '') {
+  let hasServiceOffer = false;
+  let enriched = html.replace(
+    /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
+    (full, rawJson) => {
+      try {
+        const data = JSON.parse(rawJson);
+        const nodes = Array.isArray(data['@graph']) ? data['@graph'] : [data];
+        for (const node of nodes) {
+          const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+          if (types.includes('ProfessionalService') || types.includes('Organization')) {
+            if (!node.logo) {
+              node.logo = {
+                '@type': 'ImageObject',
+                url: `${SITE_URL}/src/assets/images/logo-mw.png`,
+                width: 246,
+                height: 128,
+              };
+            }
+            if (!node.image) {
+              node.image = `${SITE_URL}/src/assets/images/og-myworkshop-1200x630.jpg`;
+            }
+            if (!node.sameAs) {
+              node.sameAs = ['https://www.linkedin.com/in/jishnu-k-myworkshop/'];
+            }
+          }
+          if (types.includes('Person')) {
+            if (!node.url) {
+              node.url = `${SITE_URL}/about`;
+            }
+            if (!node.image) {
+              node.image = `${SITE_URL}/src/assets/images/logo-mw.png`;
+            }
+            if (!node.sameAs) {
+              node.sameAs = ['https://www.linkedin.com/in/jishnu-k-myworkshop/'];
+            }
+          }
+          if (types.includes('Service')) {
+            hasServiceOffer = true;
+            if (!node.offers && SERVICE_OFFER_DEFAULTS[fileName]) {
+              const cfg = SERVICE_OFFER_DEFAULTS[fileName];
+              node.offers = {
+                '@type': 'AggregateOffer',
+                priceCurrency: 'INR',
+                lowPrice: cfg.lowPrice,
+                highPrice: cfg.highPrice,
+                availability: 'https://schema.org/InStock',
+                url: cfg.url,
+              };
+            }
+          }
+        }
+        if (
+          !hasServiceOffer &&
+          SERVICE_OFFER_DEFAULTS[fileName] &&
+          Array.isArray(data['@graph'])
+        ) {
+          const cfg = SERVICE_OFFER_DEFAULTS[fileName];
+          data['@graph'].push({
+            '@type': 'Service',
+            '@id': `${cfg.url}#service`,
+            name: cfg.name,
+            serviceType: cfg.serviceType,
+            provider: { '@id': `${SITE_URL}/#biz` },
+            areaServed: 'Worldwide',
+            offers: {
+              '@type': 'AggregateOffer',
+              priceCurrency: 'INR',
+              lowPrice: cfg.lowPrice,
+              highPrice: cfg.highPrice,
+              availability: 'https://schema.org/InStock',
+              url: cfg.url,
+            },
+          });
+          hasServiceOffer = true;
+        }
+        return `<script type="application/ld+json">${JSON.stringify(data).replace(/<\/script>/gi, '<\\/script>')}</script>`;
+      } catch {
+        return full;
+      }
+    }
+  );
+  return enriched;
+}
+
+function normalizeCleanUrls(html, fileName = '') {
+  if (/^google[a-z0-9]+\.html$/i.test(fileName)) return html;
+
   let out = html
     .replace(/href="(\/?)index\.html(#[^"]*)?"/g, (_, _slash, hash = '') => `href="/${hash}"`)
     .replace(
@@ -91,7 +304,7 @@ function normalizeCleanUrls(html) {
       /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-9732LMLE6S"><\/script>\s*<script>[\s\S]*?gtag\('config',\s*'G-9732LMLE6S'\);\s*<\/script>/g,
       DEFERRED_GTAG
     )
-    .replace(/site\.js\?v=\d+/g, 'site.js?v=11');
+    .replace(/site\.js\?v=\d+/g, 'site.js?v=12');
 
   const headInject = [];
   if (!/name="application-name"/i.test(out)) {
@@ -106,9 +319,28 @@ function normalizeCleanUrls(html) {
   if (!/rel="manifest"/i.test(out)) {
     headInject.push('<link rel="manifest" href="/site.webmanifest">');
   }
+  if (fileName === 'index.html') {
+    headInject.push(
+      '<!-- Search Console verified via /googleb3c12b95bad956ed.html | [FILL: Google Search Console meta tag if preferred] <meta name="google-site-verification" content=""> | [FILL: Bing Webmaster] <meta name="msvalidate.01" content=""> -->'
+    );
+  }
+  if (fileName !== '404.html' && !out.includes('G-9732LMLE6S')) {
+    headInject.push(DEFERRED_GTAG);
+  }
   if (headInject.length > 0 && /<\/head>/i.test(out)) {
     out = out.replace(/<\/head>/i, `${headInject.join('')}</head>`);
   }
+
+  if (/<\/footer>/i.test(out) && !out.includes('data-consent-open')) {
+    out = out.replace(
+      /<\/div><\/div><\/footer>/i,
+      '<a href="/sitemap">HTML Sitemap</a><button type="button" class="footer-consent-btn" data-consent-open>Cookie Settings</button></div></div></footer>'
+    );
+  }
+
+  out = injectAvifSources(out);
+  out = enhanceAccessibility(out, fileName);
+  out = enrichStructuredData(out, fileName);
   return out;
 }
 
@@ -216,6 +448,13 @@ const homeBlogCardsHtml = publishedPosts
   )
   .join('');
 
+const sitemapBlogsHtml = publishedPosts
+  .map(
+    (post) =>
+      `<li><a href="/${escapeHtml(cleanSlug(post.slug))}">${escapeHtml(post.h1)}</a> <span class="muted">(${escapeHtml(post.displayDate)})</span></li>`
+  )
+  .join('');
+
 for (const file of staticFiles) {
   const srcPath = path.join(__dirname, file);
   const destPath = path.join(outDir, file);
@@ -233,8 +472,15 @@ for (const file of staticFiles) {
         `<!-- HOME_BLOGS_START -->${homeBlogCardsHtml}<!-- HOME_BLOGS_END -->`
       );
     }
+    if (file === 'sitemap.html') {
+      html = html.replace(
+        /<!-- SITEMAP_BLOGS_START -->[\s\S]*?<!-- SITEMAP_BLOGS_END -->/,
+        `<!-- SITEMAP_BLOGS_START -->${sitemapBlogsHtml}<!-- SITEMAP_BLOGS_END -->`
+      );
+    }
     const inlined = normalizeCleanUrls(
-      html.replace('<link rel="stylesheet" href="style.css">', inlineStyleTag)
+      html.replace('<link rel="stylesheet" href="style.css">', inlineStyleTag),
+      file
     );
     fs.writeFileSync(destPath, inlined, 'utf8');
   } else {
@@ -251,47 +497,66 @@ for (const post of publishedPosts) {
     }
     const html = fs.readFileSync(srcPath, 'utf8');
     const inlined = normalizeCleanUrls(
-      html.replace('<link rel="stylesheet" href="style.css">', inlineStyleTag)
+      html.replace('<link rel="stylesheet" href="style.css">', inlineStyleTag),
+      post.slug
     );
     fs.writeFileSync(destPath, inlined, 'utf8');
   } else {
     const related = publishedPosts
       .filter((other) => other.slug !== post.slug)
       .slice(0, 3);
-    const renderedHtml = normalizeCleanUrls(renderBlogPostHtml(post, related, inlineStyleTag));
+    const renderedHtml = normalizeCleanUrls(
+      renderBlogPostHtml(post, related, inlineStyleTag),
+      post.slug
+    );
     fs.writeFileSync(destPath, renderedHtml, 'utf8');
   }
 }
 
 const coreSitemapPages = [
-  `${SITE_URL}/`,
-  `${SITE_URL}/about`,
-  `${SITE_URL}/services`,
-  `${SITE_URL}/pricing`,
-  `${SITE_URL}/agency-partner`,
-  `${SITE_URL}/figma-to-shopify`,
-  `${SITE_URL}/wordpress-developer-india`,
-  `${SITE_URL}/shopify-speed-optimization`,
-  `${SITE_URL}/hire-shopify-developer-india`,
-  `${SITE_URL}/shopify-vs-woocommerce-india`,
-  `${SITE_URL}/shopify-cost-calculator`,
-  `${SITE_URL}/cod-rto-profit-calculator`,
-  `${SITE_URL}/shopify-developer-kochi`,
-  `${SITE_URL}/shopify-developer-bangalore`,
-  `${SITE_URL}/shopify-developer-mumbai`,
-  `${SITE_URL}/shopify-developer-delhi`,
-  `${SITE_URL}/projects`,
-  `${SITE_URL}/contact`,
-  `${SITE_URL}/blogs`,
+  { url: `${SITE_URL}/`, file: 'index.html', dynamicWithBlogs: true },
+  { url: `${SITE_URL}/about`, file: 'about.html' },
+  { url: `${SITE_URL}/services`, file: 'services.html' },
+  { url: `${SITE_URL}/pricing`, file: 'pricing.html' },
+  { url: `${SITE_URL}/agency-partner`, file: 'agency-partner.html' },
+  { url: `${SITE_URL}/figma-to-shopify`, file: 'figma-to-shopify.html' },
+  { url: `${SITE_URL}/wordpress-developer-india`, file: 'wordpress-developer-india.html' },
+  { url: `${SITE_URL}/shopify-speed-optimization`, file: 'shopify-speed-optimization.html' },
+  { url: `${SITE_URL}/hire-shopify-developer-india`, file: 'hire-shopify-developer-india.html' },
+  { url: `${SITE_URL}/shopify-vs-woocommerce-india`, file: 'shopify-vs-woocommerce-india.html' },
+  { url: `${SITE_URL}/shopify-cost-calculator`, file: 'shopify-cost-calculator.html' },
+  { url: `${SITE_URL}/cod-rto-profit-calculator`, file: 'cod-rto-profit-calculator.html' },
+  { url: `${SITE_URL}/shopify-developer-kochi`, file: 'shopify-developer-kochi.html' },
+  { url: `${SITE_URL}/shopify-developer-bangalore`, file: 'shopify-developer-bangalore.html' },
+  { url: `${SITE_URL}/shopify-developer-mumbai`, file: 'shopify-developer-mumbai.html' },
+  { url: `${SITE_URL}/shopify-developer-delhi`, file: 'shopify-developer-delhi.html' },
+  { url: `${SITE_URL}/projects`, file: 'projects.html' },
+  { url: `${SITE_URL}/contact`, file: 'contact.html' },
+  { url: `${SITE_URL}/blogs`, file: 'blogs.html', dynamicWithBlogs: true },
+  { url: `${SITE_URL}/sitemap`, file: 'sitemap.html', dynamicWithBlogs: true },
 ];
 
-const todayIsoDate = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'Asia/Kolkata',
-}).format(new Date(nowMs));
+const formatIstDate = (ms) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date(ms));
+
+const latestPostDate = publishedPosts[0]?.publishDate || formatIstDate(nowMs);
+
+function getRealLastmod(entry) {
+  const srcFile = path.join(__dirname, entry.file);
+  let mtimeDate = formatIstDate(nowMs);
+  if (fs.existsSync(srcFile)) {
+    mtimeDate = formatIstDate(fs.statSync(srcFile).mtimeMs);
+  }
+  if (entry.dynamicWithBlogs && latestPostDate > mtimeDate) {
+    return latestPostDate;
+  }
+  return mtimeDate;
+}
 
 const sitemapEntries = [
   ...coreSitemapPages.map(
-    (url) => `  <url>\n    <loc>${escapeXml(url)}</loc>\n    <lastmod>${escapeXml(todayIsoDate)}</lastmod>\n  </url>`
+    (entry) =>
+      `  <url>\n    <loc>${escapeXml(entry.url)}</loc>\n    <lastmod>${escapeXml(getRealLastmod(entry))}</lastmod>\n  </url>`
   ),
   ...publishedPosts.map(
     (post) =>
@@ -382,6 +647,7 @@ const llmsTxt = `# My WorkShop — Freelance Shopify & WordPress Developer (Jish
 - [Shopify vs WooCommerce Comparison](${SITE_URL}/shopify-vs-woocommerce-india): Side-by-side comparison of Shopify and WooCommerce costs, maintenance, and workflows.
 - [Shopify Store Cost Calculator](${SITE_URL}/shopify-cost-calculator): Interactive estimator showing build scope options from ₹15,000 (about US$180) to ₹25,000 (about US$300).
 - [COD vs Prepaid RTO Profit Calculator](${SITE_URL}/cod-rto-profit-calculator): Interactive calculator to model return-to-origin costs and prepaid incentive scenarios with your own numbers.
+- [HTML Sitemap](${SITE_URL}/sitemap): Human-readable directory of every page, service, calculator, city page, and published guide on My WorkShop.
 
 ## Local City Pages (India)
 

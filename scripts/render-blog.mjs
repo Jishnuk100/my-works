@@ -76,7 +76,7 @@ export function getBlogImage(post) {
 
   if (slug.includes('7-days') || cat.includes('checklist') || cat.includes('compliance') || cat.includes('hiring')) {
     return {
-      base: 'section_launch_timeline_1796893567570',
+      base: 'section-shopify-7-day-launch-plan',
       width: 840,
       height: 630,
       alt: `${post.h1} — 7-day Shopify store planning and launch checklist workspace`,
@@ -85,7 +85,7 @@ export function getBlogImage(post) {
   }
   if (cat.includes('pricing') || slug.includes('cost')) {
     return {
-      base: 'section_pricing_value_1796893571272',
+      base: 'section-shopify-pricing-breakdown',
       width: 840,
       height: 630,
       alt: `${post.h1} — fixed Shopify store pricing breakdown in INR and USD`,
@@ -94,7 +94,7 @@ export function getBlogImage(post) {
   }
   if (cat.includes('agency') || slug.includes('white-label')) {
     return {
-      base: 'hero_agency_engineering_1796884273147',
+      base: 'hero-white-label-shopify-engineering',
       width: 840,
       height: 469,
       alt: `${post.h1} — white-label Shopify and WordPress delivery workflow for agencies`,
@@ -103,7 +103,7 @@ export function getBlogImage(post) {
   }
   if (cat.includes('custom') || cat.includes('theme') || slug.includes('figma')) {
     return {
-      base: 'hero_web_architecture_1796884270981',
+      base: 'hero-shopify-liquid-architecture',
       width: 840,
       height: 469,
       alt: `${post.h1} — custom Shopify Online Store 2.0 Liquid theme development`,
@@ -112,7 +112,7 @@ export function getBlogImage(post) {
   }
   if (cat.includes('local') || cat.includes('remote') || cat.includes('pan-india') || slug.includes('kochi') || slug.includes('cities')) {
     return {
-      base: 'section_kochi_developer_1796893572398',
+      base: 'section-kochi-kerala-shopify-desk',
       width: 840,
       height: 630,
       alt: `${post.h1} — remote freelance Shopify developer workspace in Kochi, Kerala`,
@@ -121,7 +121,7 @@ export function getBlogImage(post) {
   }
   if (cat.includes('retention') || cat.includes('post-launch') || slug.includes('whatsapp') || slug.includes('maintenance')) {
     return {
-      base: 'section_direct_contact_1796893570901',
+      base: 'section-direct-developer-consultation',
       width: 840,
       height: 630,
       alt: `${post.h1} — customer support workflows and post-launch store care`,
@@ -130,7 +130,7 @@ export function getBlogImage(post) {
   }
   if (cat.includes('d2c') || cat.includes('niche') || cat.includes('migration')) {
     return {
-      base: 'section_d2c_showcase_1796893568655',
+      base: 'section-shopify-d2c-showcase',
       width: 840,
       height: 630,
       alt: `${post.h1} — mobile-first Shopify storefront on desktop and mobile`,
@@ -139,7 +139,7 @@ export function getBlogImage(post) {
   }
   if (cat.includes('payment') || cat.includes('performance') || cat.includes('speed') || cat.includes('conversion') || cat.includes('analytics') || cat.includes('indian')) {
     return {
-      base: 'hero_shopify_dev_1796884272482',
+      base: 'hero-shopify-developer-workspace',
       width: 840,
       height: 469,
       alt: `${post.h1} — Shopify checkout, mobile performance, and analytics setup`,
@@ -147,7 +147,7 @@ export function getBlogImage(post) {
     };
   }
   return {
-    base: 'section_wordpress_studio_1796893570543',
+    base: 'section-wordpress-woocommerce-studio',
     width: 840,
     height: 630,
     alt: `${post.h1} — Shopify and WordPress web development guide by Jishnu`,
@@ -325,10 +325,10 @@ export function renderBlogPostHtml(post, relatedPosts = [], styleTag = '<link re
 <title>${escapeHtml(fullTitle)}</title><meta name="description" content="${escapeHtml(post.metaDescription)}"><meta name="author" content="Jishnu"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="My WorkShop Blog RSS" href="${SITE_URL}/rss.xml"><link rel="canonical" href="${escapeHtml(canonicalUrl)}">
 <meta name="geo.region" content="IN-KL"><meta name="geo.placename" content="Kochi, Kerala"><meta property="og:type" content="article"><meta property="og:site_name" content="My WorkShop"><meta property="og:locale" content="en_US"><meta property="og:title" content="${escapeHtml(fullTitle)}"><meta property="og:description" content="${escapeHtml(post.metaDescription)}"><meta property="og:url" content="${escapeHtml(canonicalUrl)}"><meta property="og:image" content="${escapeHtml(OG_IMAGE_URL)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="article:published_time" content="${escapeHtml(publishIso)}"><meta property="article:modified_time" content="${escapeHtml(modifiedIso)}"><meta property="article:author" content="Jishnu"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(fullTitle)}"><meta name="twitter:description" content="${escapeHtml(post.metaDescription)}"><meta name="twitter:image" content="${escapeHtml(OG_IMAGE_URL)}">
 ${styleTag}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">${schemaJson}</script></head><body><div id="bar" aria-hidden="true"></div>
 <header id="hd"><div class="w nav"><a class="logo" href="/" aria-label="My WorkShop — Home"><picture><source type="image/webp" srcset="src/assets/images/logo-mw.webp"><img src="src/assets/images/logo-mw.png" alt="My WorkShop — Where Creativity Meets Code" width="246" height="128" decoding="async" fetchpriority="high" referrerpolicy="no-referrer"></picture></a><nav id="nv" aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/about">About Me</a></li><li><a href="/services">Services</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/projects">Projects</a></li><li><a href="/contact">Contact</a></li><li><a href="/blogs" class="on">Blogs</a></li></ul></nav><a class="btn" href="/contact">Get a free quote</a><button id="mb" type="button" aria-label="Menu" aria-expanded="false">☰</button></div></header>
-<main><section class="ph"><div class="w"><p class="crumb"><a href="/">Home</a> / <a href="/blogs">Blogs</a> / ${escapeHtml(post.category || 'Guide')}</p><article class="post"><h1 style="font-size:clamp(30px,5vw,48px)">${escapeHtml(post.h1)}</h1><p class="post-meta"><span>By <strong>Jishnu</strong> · Kochi, Kerala</span><span aria-hidden="true">·</span><time datetime="${escapeHtml(publishIso)}">Published ${escapeHtml(post.displayDate)} · ${escapeHtml(timeLabel)}</time><span aria-hidden="true">·</span><span>Last updated ${escapeHtml(updatedDisplay)}</span><span aria-hidden="true">·</span><span>${escapeHtml(post.readTime || '8 min read')}</span></p>
+<main id="main"><section class="ph"><div class="w"><p class="crumb"><a href="/">Home</a> / <a href="/blogs">Blogs</a> / ${escapeHtml(post.category || 'Guide')}</p><article class="post"><h1 style="font-size:clamp(30px,5vw,48px)">${escapeHtml(post.h1)}</h1><p class="post-meta"><span>By <strong>Jishnu</strong> · Kochi, Kerala</span><span aria-hidden="true">·</span><time datetime="${escapeHtml(publishIso)}">Published ${escapeHtml(post.displayDate)} · ${escapeHtml(timeLabel)}</time><span aria-hidden="true">·</span><span>Last updated ${escapeHtml(updatedDisplay)}</span><span aria-hidden="true">·</span><span>${escapeHtml(post.readTime || '8 min read')}</span></p>
 ${renderPostCover(post)}
 <p class="qa"><b>Quick answer:</b> ${escapeHtml(post.quickAnswer)}</p>
 ${takeawaysHtml}
@@ -337,5 +337,5 @@ ${faqsHtml}
 ${authorBioHtml}
 <aside class="cta-mid" aria-label="Work with Jishnu"><h3>${isAgency ? 'Ready to send a white-label project brief?' : 'Ready to launch your Shopify or WordPress site?'}</h3><p>Ready-to-order stores cost ₹15,000 (about US$180) to ₹25,000 (about US$300), never above ₹25,000, and typically launch in about 7 days. Speed optimization costs ₹3,000–₹5,000, bug fixes or landing pages cost ₹3,000–₹8,000, and monthly maintenance starts from ₹5,000/month. Replies typically arrive within 10 minutes to 5 hours.</p><div class="cta"><a class="btn" href="${isAgency ? '/agency-partner' : '/contact'}">${isAgency ? 'Send me your project brief' : 'Get a free quote'}</a><a class="btn ghost" href="mailto:jishnuk100@gmail.com?subject=${encodeURIComponent(post.h1)}">Email jishnuk100@gmail.com</a><a class="btn ghost" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waEndText}" target="_blank" rel="noopener">WhatsApp +91 77367 34778</a><a class="btn ghost" href="tel:+917736734778">Call for a 15-min chat</a></div></aside></article></div></section>${relatedHtml}</main>
 <footer><div class="w fg"><div><div class="logo">My WorkShop<i>.</i></div><p style="margin-top:8px">Solo freelance Shopify and WordPress developer based in Kochi, Kerala, India—working remotely with founders and agencies worldwide. Founded by Jishnu.</p><span id="y"></span></div><div><a href="/">Home</a><a href="/about">About Me</a><a href="/services">Services</a><a href="/pricing">Pricing</a><a href="/projects">Projects</a><a href="/contact">Contact</a><a href="/blogs">Blogs</a></div><div><a href="/agency-partner">Agency Partner</a><a href="/hire-shopify-developer-india">Hire from India</a><a href="/figma-to-shopify">Figma to Shopify</a><a href="/wordpress-developer-india">WordPress &amp; WooCommerce</a><a href="/shopify-speed-optimization">Speed Optimization</a><a href="/shopify-cost-calculator">Cost Calculator</a><a href="/cod-rto-profit-calculator">COD vs RTO Calculator</a></div><div><a href="/shopify-developer-kochi">Kochi</a><a href="/shopify-developer-bangalore">Bangalore</a><a href="/shopify-developer-mumbai">Mumbai</a><a href="/shopify-developer-delhi">Delhi NCR</a><a href="mailto:jishnuk100@gmail.com">jishnuk100@gmail.com</a><a href="https://wa.me/${WHATSAPP_NUMBER}">WhatsApp +91 77367 34778</a><a href="https://www.linkedin.com/in/jishnu-k-myworkshop/" target="_blank" rel="noopener">LinkedIn</a></div></div></footer>
-<a class="btn wa" href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">Chat on WhatsApp</a><script src="site.js?v=11" defer></script></body></html>`;
+<a class="btn wa" href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">Chat on WhatsApp</a><script src="site.js?v=12" defer></script></body></html>`;
 }

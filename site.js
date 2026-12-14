@@ -20,8 +20,8 @@ addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(o
 const R={s:['Shopify is likely your best fit.','A custom ready-to-order Shopify store costs ₹15,000 (about US$180) to ₹25,000 (about US$300) and typically takes about 7 days to launch.','Hi Jishnu, I would like a free quote for a Shopify store.'],w:['WordPress or WooCommerce fits well.','A ready-to-order WordPress business website or WooCommerce store costs ₹15,000 (about US$180) to ₹25,000 (about US$300), and single landing pages cost ₹3,000 to ₹8,000.','Hi Jishnu, I would like a free quote for a WordPress website.'],a:['White-label agency partnership fits well.','Send your scope and Figma files. I sign an NDA, join client meetings as your teammate, and deliver builds for ₹15,000 (about US$180) to ₹25,000 (about US$300).','Hi Jishnu, I run an agency and want to share a project brief.']};
 document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.opts button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const d=R[b.dataset.k];
 track('fit_quiz_select',{selection:b.dataset.k,page_path:location.pathname});
-$('#res').innerHTML='<h3 class="gold">'+d[0]+'</h3><p>'+d[1]+'</p><div class="cta"><a class="btn" href="contact.html">Get a free quote</a><a class="btn ghost" href="mailto:jishnuk100@gmail.com?subject=Project%20Enquiry">Email Jishnu</a><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/'+W+'?text='+encodeURIComponent(d[2])+'">WhatsApp</a></div>'});
-const cf=$('#cf');if(cf)cf.onsubmit=e=>{e.preventDefault();const role=$('#role')?.value||'',budget=$('#budget')?.value||'';track('lead_form_submit',{role,budget,page_path:location.pathname});const lines=['Hi Jishnu, I found your portfolio.'];if(role)lines.push('Who I am: '+role);if(budget)lines.push('Target budget: '+budget);lines.push('My mobile: '+$('#m').value.trim(),'Message: '+$('#t').value.trim());location.href='https://wa.me/'+W+'?text='+encodeURIComponent(lines.join('\n'))};
+$('#res').innerHTML='<h3 class="gold">'+d[0]+'</h3><p>'+d[1]+'</p><div class="cta"><a class="btn" href="/contact">Get a free quote</a><a class="btn ghost" href="mailto:jishnuk100@gmail.com?subject=Project%20Enquiry">Email Jishnu</a><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/'+W+'?text='+encodeURIComponent(d[2])+'">WhatsApp</a></div>'});
+const cf=$('#cf');if(cf)cf.onsubmit=e=>{e.preventDefault();const role=$('#role')?.value||'',budget=$('#budget')?.value||'';track('quote_form_submit',{role,budget,page_path:location.pathname});const lines=['Hi Jishnu, I found your portfolio.'];if(role)lines.push('Who I am: '+role);if(budget)lines.push('Target budget: '+budget);lines.push('My mobile: '+$('#m').value.trim(),'Message: '+$('#t').value.trim());location.href='https://wa.me/'+W+'?text='+encodeURIComponent(lines.join('\n'))};
 const hs=$('#hero-slider');
 if(hs){
 const slides=[...hs.querySelectorAll('.hero-slide')];
@@ -234,6 +234,7 @@ btn.onclick=()=>{
 if(multi){btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-pressed')!=='true'))}
 else{group.querySelectorAll('.calc-opt').forEach(o=>o.setAttribute('aria-pressed',String(o===btn)))}
 updateCalc();
+track('calculator_use',{calculator_name:'shopify_cost_calculator',group:group.dataset.group||'',value:btn.dataset.val||'',page_path:location.pathname});
 };
 });
 });
@@ -324,22 +325,32 @@ const msg='Hi Jishnu, I used your COD vs Prepaid RTO Calculator:\n- Price: '+fmt
 rtoWa.href='https://wa.me/'+W+'?text='+encodeURIComponent(msg);
 }
 };
-rto.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',updateRto));
+let rtoTrackTimer=0;
+rto.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{
+updateRto();
+clearTimeout(rtoTrackTimer);
+rtoTrackTimer=setTimeout(()=>{track('calculator_use',{calculator_name:'cod_rto_profit_calculator',field:inp.id||'',page_path:location.pathname})},700);
+}));
 updateRto();
 }
 document.addEventListener('click',e=>{
 const a=e.target.closest('a');
 if(!a)return;
 const href=a.getAttribute('href')||'';
+const label=(a.textContent||'').trim().slice(0,60);
 if(a.id==='calc-wa'){
-track('calculator_quote_click',{estimate:$('#calc-total')?.textContent||'',page_path:location.pathname});
+track('calculator_use',{calculator_name:'shopify_cost_calculator',action:'send_estimate',estimate:$('#calc-total')?.textContent||'',page_path:location.pathname});
 }
 if(a.id==='rto-wa'){
-track('rto_calc_quote_click',{monthly_rto_loss:$('#rto-loss')?.textContent||'',page_path:location.pathname});
+track('calculator_use',{calculator_name:'cod_rto_profit_calculator',action:'send_estimate',monthly_rto_loss:$('#rto-loss')?.textContent||'',page_path:location.pathname});
 }
 if(href.includes('wa.me')){
-track('whatsapp_click',{link_text:(a.textContent||'').trim().slice(0,60),page_path:location.pathname});
-if(a.closest('.cta-mid'))track('blog_cta_click',{link_text:(a.textContent||'').trim().slice(0,60),page_path:location.pathname});
+track('whatsapp_click',{link_text:label,page_path:location.pathname});
+if(a.closest('.cta-mid'))track('blog_cta_click',{link_text:label,page_path:location.pathname});
+}else if(href.startsWith('mailto:')){
+track('email_click',{link_text:label,page_path:location.pathname});
+}else if(href.startsWith('tel:')){
+track('call_click',{link_text:label,page_path:location.pathname});
 }
 });
 const pourSec=$('#pour-theater');
@@ -418,4 +429,41 @@ entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('is-in');io.u
 reveals.forEach(el=>io.observe(el));
 }
 }
+(function(){
+const KEY='mw_consent';
+const CLARITY_ID=''; // [FILL: Microsoft Clarity Project ID]
+let clarityLoaded=false;
+const loadClarity=()=>{
+if(clarityLoaded||!CLARITY_ID)return;
+clarityLoaded=true;
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script',CLARITY_ID);
+};
+const applyConsent=state=>{
+try{localStorage.setItem(KEY,state)}catch{}
+if(typeof window.gtag==='function'){
+window.gtag('consent','update',{analytics_storage:state==='granted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+}
+if(state==='granted')loadClarity();
+};
+let saved='';
+try{saved=localStorage.getItem(KEY)||''}catch{}
+if(saved==='granted')loadClarity();
+const bar=document.createElement('aside');
+bar.className='consent-bar';
+bar.setAttribute('role','dialog');
+bar.setAttribute('aria-label','Cookie and analytics preferences');
+bar.innerHTML='<p><strong>Cookie &amp; analytics notice:</strong> My WorkShop uses essential storage and optional privacy-friendly analytics (GA4) to understand which guides and calculators help visitors. No ad tracking is used.</p><div class="consent-actions"><button type="button" class="btn primary" data-consent-choice="granted">Accept analytics</button><button type="button" class="btn ghost" data-consent-choice="denied">Essential only</button></div>';
+if(saved==='granted'||saved==='denied')bar.hidden=true;
+document.body.appendChild(bar);
+bar.addEventListener('click',e=>{
+const btn=e.target.closest('[data-consent-choice]');
+if(!btn)return;
+applyConsent(btn.dataset.consentChoice);
+bar.hidden=true;
+});
+document.addEventListener('click',e=>{
+if(e.target.closest('[data-consent-open]')){bar.hidden=false;bar.querySelector('button')?.focus();}
+});
+})();
+
 

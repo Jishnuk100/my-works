@@ -1,9 +1,81 @@
 {
   "framework": null,
   "cleanUrls": true,
+  "trailingSlash": false,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.my-work-shop.vercel.app"
+        }
+      ],
+      "destination": "https://my-work-shop.vercel.app/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog",
+      "destination": "/blogs",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/projects",
+      "statusCode": 301
+    },
+    {
+      "source": "/work",
+      "destination": "/projects",
+      "statusCode": 301
+    },
+    {
+      "source": "/cost-calculator",
+      "destination": "/shopify-cost-calculator",
+      "statusCode": 301
+    },
+    {
+      "source": "/rto-calculator",
+      "destination": "/cod-rto-profit-calculator",
+      "statusCode": 301
+    }
+  ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
     {
       "source": "/.well-known/ard.json",
       "headers": [
@@ -114,27 +186,6 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        },
-        {
-          "key": "Cross-Origin-Opener-Policy",
-          "value": "same-origin-allow-popups"
         }
       ]
     }
