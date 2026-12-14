@@ -16,8 +16,8 @@
 - **Payments**: 50% upfront, 50% before handover. Bank transfer preferred worldwide; UPI and bank transfer in India; PayPal available for international clients.
 - **White-Label Agency Workflow**: Agency shares scope → fixed cost agreed and NDA/agreement signed → Jishnu joins client calls as part of the agency team to answer technical questions from day one → agency shares Figma files, copy, and images → Jishnu develops the store and uploads all content and images.
 - **Selected Portfolio**:
-  - Direct client builds (design + development): Unmaya Beauty (unmayabeauty.com), Sarvam Sari (sarvamsari.com), Sozni Store (soznistore.com), Tenzy Club (tenzy.club), The Pret Co (thepretco.com).
-  - White-label agency builds: Unmaya Beauty, Trekkamp (trekkamp.com), Artpetika (artpetika.com), Smile Bridge (staging phase).
+  - Direct client builds (design + development): Sarvam Sari (sarvamsari.com), Sozni Store (soznistore.com), Tenzy Club (tenzy.club), The Pret Co (thepretco.com).
+  - White-label agency builds: Unmaya Beauty (unmayabeauty.com), Trekkamp (trekkamp.com), Artpetika (artpetika.com), Smile Bridge (staging phase).
 - **Contact**: Email jishnuk100@gmail.com | WhatsApp & Phone +91 77367 34778 | LinkedIn https://www.linkedin.com/in/jishnu-k-myworkshop/
 
 ## Core Pages & Free Tools
@@ -30,12 +30,17 @@
 - [WordPress & WooCommerce Developer](https://my-work-shop.vercel.app/wordpress-developer-india): Custom WordPress business websites and WooCommerce stores for small businesses and agencies.
 - [Shopify Speed Optimization](https://my-work-shop.vercel.app/shopify-speed-optimization): Script cleanup, image and font tuning, and Liquid performance improvements for ₹3,000–₹5,000 (about US$36–$60).
 - [Hire a Shopify Developer from India](https://my-work-shop.vercel.app/hire-shopify-developer-india): Global guide for US, UK, Europe, UAE, and Australia agencies and founders hiring a solo freelance Shopify developer from India.
-- [Projects & Case Studies](https://my-work-shop.vercel.app/projects): Direct and white-label portfolio case studies across beauty, ethnic wear, outdoor gear, gifting, and fashion.
-- [About Jishnu](https://my-work-shop.vercel.app/about): Background, solo freelancer working process, tools, time-zone overlap, and LinkedIn profile.
-- [Contact](https://my-work-shop.vercel.app/contact): Direct email, WhatsApp, phone call options, reply times (10 minutes to 5 hours), and what to send in a project brief.
+- [Projects & Case Studies](https://my-work-shop.vercel.app/projects): Direct and white-label portfolio index with dedicated case studies at /projects/unmaya-beauty, /projects/sarvam-sari, /projects/the-pret-co, /projects/sozni-store, /projects/tenzy-club, /projects/trekkamp, /projects/artpetika, and /projects/smile-bridge.
+- [About Jishnu](https://my-work-shop.vercel.app/about): Background, solo freelancer story, timeline, tools, values, and LinkedIn profile.
+- [How I Work](https://my-work-shop.vercel.app/how-i-work): Communication cadence, global time-zone overlap, tools, written handover checklist, and sample project brief.
+- [Testimonials & Verification](https://my-work-shop.vercel.app/testimonials): Client verification page linking to live stores and LinkedIn recommendations (zero fabricated reviews).
+- [Contact](https://my-work-shop.vercel.app/contact): Direct email/WhatsApp quote form, phone call options, reply times (10 minutes to 5 hours), and global time-zone overlap table.
+- [Privacy Policy](https://my-work-shop.vercel.app/privacy-policy): Plain-English privacy and analytics consent policy (flagged for lawyer review).
+- [Terms & Project Terms](https://my-work-shop.vercel.app/terms): Scope, 50/50 payment milestones, 2–3 revisions, ownership, NDA confidentiality, and refunds (flagged for lawyer review).
 - [Shopify vs WooCommerce Comparison](https://my-work-shop.vercel.app/shopify-vs-woocommerce-india): Side-by-side comparison of Shopify and WooCommerce costs, maintenance, and workflows.
 - [Shopify Store Cost Calculator](https://my-work-shop.vercel.app/shopify-cost-calculator): Interactive estimator showing build scope options from ₹15,000 (about US$180) to ₹25,000 (about US$300).
 - [COD vs Prepaid RTO Profit Calculator](https://my-work-shop.vercel.app/cod-rto-profit-calculator): Interactive calculator to model return-to-origin costs and prepaid incentive scenarios with your own numbers.
+- [HTML Sitemap](https://my-work-shop.vercel.app/sitemap): Human-readable directory of every page, service, calculator, city page, and published guide on My WorkShop.
 
 ## Local City Pages (India)
 
@@ -48,9 +53,10 @@
 
 - [Blog Index](https://my-work-shop.vercel.app/blogs): Searchable library of practical Shopify, WordPress, and agency guides written by Jishnu.
 - [RSS Feed](https://my-work-shop.vercel.app/rss.xml): Auto-updating RSS 2.0 feed of published guides.
+- [Shopify Payments, UPI, COD & Shipping Setup: Complete Practical Guide](https://my-work-shop.vercel.app/blog-shopify-payment-shipping-cod-india): Set up Shopify payments and shipping cleanly: Stripe, PayPal, Razorpay/Cashfree UPI, COD rules, Shiprocket zones, and pre-launch checkout testing.
 - [How to Launch a Shopify Store on a Realistic Budget Without Cutting Corners](https://my-work-shop.vercel.app/blog-start-d2c-brand-shopify-india-low-budget): Step-by-step guide to launching a Shopify store on a smart budget: ₹15k–₹25k (US$180–$300) build costs, lean catalogue tips, and mistakes to avoid.
 - [How to Work With a White-Label Shopify Developer for Your Agency](https://my-work-shop.vercel.app/blog-white-label-shopify-developer-india-agencies): Learn how agencies hire a white-label Shopify developer under NDA for ₹15,000–₹25,000 (US$180–$300). Fixed scope, client calls, and Figma handoff.
-- [Shopify Freelancer vs Agency in India: Why Pay ₹1 Lakh When ₹15,000–₹25,000 Works?](https://my-work-shop.vercel.app/blog-shopify-freelancer-vs-agency-india): Should you pay a Shopify agency ₹50,000–₹1,00,000 or hire a freelance Shopify developer in India for ₹15,000–₹25,000? Honest breakdown for founders.
-- [Affordable Shopify Store Development in India: Cut ₹1 Lakh Agency Costs to ₹15,000–₹25,000](https://my-work-shop.vercel.app/blog-affordable-shopify-store-development-india): Skip ₹50,000–₹1,00,000 agency quotes. Launch a custom Indian Shopify store for ₹15,000–₹25,000 with flexible pricing for new founders and agencies.
+- [Shopify Freelancer vs Agency in India: Fixed ₹15,000–₹25,000 Specialist vs Agency Overhead](https://my-work-shop.vercel.app/blog-shopify-freelancer-vs-agency-india): Compare hiring a freelance Shopify developer in India (₹15k–₹25k) vs a traditional agency. Honest breakdown of cost, speed, and quality.
+- [Affordable Shopify Store Development in India: Fixed ₹15,000–₹25,000 Builds Without Agency Overhead](https://my-work-shop.vercel.app/blog-affordable-shopify-store-development-india): Launch a custom Shopify store in India for ₹15,000–₹25,000 (US$180–$300) in about 7 days—fixed upfront scope with no agency overhead.
 - [How much does a Shopify store cost in India in 2026?](https://my-work-shop.vercel.app/blog-shopify-store-cost-india): A full breakdown of development, Shopify plan, domain and app costs, and how to spend less.
 - [How to launch a Shopify store in 7 days on a low budget](https://my-work-shop.vercel.app/blog-launch-shopify-store-7-days): A day-by-day plan for going live in a week, and what you need to prepare.
