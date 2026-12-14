@@ -1,0 +1,276 @@
+{
+  "entities": {
+    "CmsUser": {
+      "title": "CMS Team Member & RBAC Role",
+      "description": "Authorized admin portal member with granular power flags. Document ID is the normalized email key (lowercase alphanumeric + underscores).",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "pattern": "^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "roleName": {
+          "type": "string",
+          "maxLength": 40,
+          "enum": ["super_admin", "admin", "editor", "designer", "developer", "viewer", "custom"]
+        },
+        "roleLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "powers": {
+          "type": "object",
+          "description": "Granular boolean capability flags: editContent, editStyles, manageImages, editCss, manageUsers, publishLive"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "addedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "displayName", "roleName", "roleLabel", "powers", "active", "addedByUid", "createdAt", "updatedAt"]
+    },
+    "CmsRolePreset": {
+      "title": "Custom Role Preset",
+      "description": "Reusable role template defining a named combination of powers assignable to users.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "powers": {
+          "type": "object",
+          "description": "Boolean power flags map"
+        },
+        "createdByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "description", "powers", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "CmsPage": {
+      "title": "Page Visual Customization",
+      "description": "Published per-page block overrides (content, typography, colors, spacing, image replacements/ratios), newly inserted blocks, SEO overrides, and page-scoped CSS.",
+      "type": "object",
+      "properties": {
+        "pagePath": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "pageTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "metaDescription": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "blocks": {
+          "type": "object",
+          "description": "Map of stable block keys to content/style/image override objects"
+        },
+        "insertedBlocks": {
+          "type": "array",
+          "description": "Up to 40 custom inserted blocks (heading, text, image, button, banner)"
+        },
+        "pageCss": {
+          "type": "string",
+          "maxLength": 30000
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["pagePath", "pageTitle", "metaDescription", "blocks", "insertedBlocks", "pageCss", "updatedByUid", "updatedByEmail", "createdAt", "updatedAt"]
+    },
+    "CmsSnippet": {
+      "title": "Custom CSS Snippet",
+      "description": "Reusable CSS snippet that can be toggled on/off globally or on a specific page path.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "scope": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "cssCode": {
+          "type": "string",
+          "maxLength": 30000
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "description", "scope", "cssCode", "enabled", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "CmsMedia": {
+      "title": "Media Library Asset",
+      "description": "Reusable image asset (URL or optimized WebP data URI under 350KB) with default aspect ratio and alt text.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "aspectRatio": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "uploadedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "alt", "url", "aspectRatio", "width", "height", "uploadedByUid", "createdAt", "updatedAt"]
+    },
+    "CmsSettings": {
+      "title": "Global Site Theme & Settings",
+      "description": "Site-wide design tokens (colors, typography), global announcement bar, and global CSS applied across all pages.",
+      "type": "object",
+      "properties": {
+        "themeVars": {
+          "type": "object",
+          "description": "Map of CSS custom property overrides (--bg, --bg-2, --ink, --muted, --gold, --accent)"
+        },
+        "globalCss": {
+          "type": "string",
+          "maxLength": 30000
+        },
+        "announcementEnabled": {
+          "type": "boolean"
+        },
+        "announcementText": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "announcementHref": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["themeVars", "globalCss", "announcementEnabled", "announcementText", "announcementHref", "updatedByUid", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/cms_users/{memberId}": {
+      "schema": { "$ref": "#/entities/CmsUser" },
+      "description": "RBAC team roster with granular power flags. PII-isolated to self, Super Admin, and users with manageUsers power."
+    },
+    "/cms_role_presets/{presetId}": {
+      "schema": { "$ref": "#/entities/CmsRolePreset" },
+      "description": "Reusable custom role templates defining power combinations."
+    },
+    "/cms_pages/{pageId}": {
+      "schema": { "$ref": "#/entities/CmsPage" },
+      "description": "Publicly readable per-page visual overrides, inserted blocks, SEO overrides, and page CSS."
+    },
+    "/cms_snippets/{snippetId}": {
+      "schema": { "$ref": "#/entities/CmsSnippet" },
+      "description": "Reusable CSS snippets. Enabled snippets are publicly readable; all snippets manageable by Super Admin or editCss role."
+    },
+    "/cms_media/{mediaId}": {
+      "schema": { "$ref": "#/entities/CmsMedia" },
+      "description": "Admin media asset library for replacing or adding images across the site."
+    },
+    "/cms_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/CmsSettings" },
+      "description": "Publicly readable global theme variables, announcement bar, and global CSS (document ID: global)."
+    }
+  }
+}

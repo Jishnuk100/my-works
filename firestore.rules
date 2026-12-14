@@ -1,0 +1,444 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default-deny everything not explicitly matched
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Global Hardened Primitives
+    // ------------------------------------------------------------------
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email.size() >= 3
+        && request.auth.token.email.size() <= 254
+        && request.auth.token.email_verified == true;
+    }
+
+    function myEmailLower() {
+      return request.auth.token.email.lower();
+    }
+
+    function myMemberId() {
+      return myEmailLower().replace('[^a-z0-9]', '_');
+    }
+
+    function isBootstrapSuperAdmin() {
+      return isVerifiedUser() && myEmailLower() == 'jishnuk100@gmail.com';
+    }
+
+    function hasMemberRecord() {
+      return isVerifiedUser()
+        && exists(/databases/$(database)/documents/cms_users/$(myMemberId()));
+    }
+
+    function memberRecord() {
+      return get(/databases/$(database)/documents/cms_users/$(myMemberId())).data;
+    }
+
+    function isSuperAdmin() {
+      return isBootstrapSuperAdmin()
+        || (hasMemberRecord() && memberRecord().active == true && memberRecord().roleName == 'super_admin');
+    }
+
+    function isCmsMember() {
+      return isBootstrapSuperAdmin()
+        || (hasMemberRecord() && memberRecord().active == true);
+    }
+
+    function hasPower(powerKey) {
+      return isSuperAdmin()
+        || (hasMemberRecord() && memberRecord().active == true && memberRecord().powers[powerKey] == true);
+    }
+
+    // ------------------------------------------------------------------
+    // Validation Blueprints (Anti-Update-Gap Helpers)
+    // ------------------------------------------------------------------
+
+    function isValidPowersMap(p) {
+      return p is map
+        && p.keys().hasAll(['editContent', 'editStyles', 'manageImages', 'editCss', 'manageUsers', 'publishLive'])
+        && p.keys().hasOnly(['editContent', 'editStyles', 'manageImages', 'editCss', 'manageUsers', 'publishLive'])
+        && p.editContent is bool
+        && p.editStyles is bool
+        && p.manageImages is bool
+        && p.editCss is bool
+        && p.manageUsers is bool
+        && p.publishLive is bool;
+    }
+
+    function isValidCmsUser(data) {
+      return data.keys().hasAll(['email', 'displayName', 'roleName', 'roleLabel', 'powers', 'active', 'addedByUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['email', 'displayName', 'roleName', 'roleLabel', 'powers', 'active', 'addedByUid', 'createdAt', 'updatedAt'])
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 254
+        && data.email.matches('^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$')
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && data.roleName is string
+        && data.roleName.size() >= 1
+        && data.roleName.size() <= 40
+        && data.roleName in ['super_admin', 'admin', 'editor', 'designer', 'developer', 'viewer', 'custom']
+        && data.roleLabel is string
+        && data.roleLabel.size() >= 1
+        && data.roleLabel.size() <= 60
+        && isValidPowersMap(data.powers)
+        && data.active is bool
+        && data.addedByUid is string
+        && data.addedByUid.size() >= 1
+        && data.addedByUid.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRolePreset(data) {
+      return data.keys().hasAll(['name', 'description', 'powers', 'createdByUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'description', 'powers', 'createdByUid', 'createdAt', 'updatedAt'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 60
+        && data.description is string
+        && data.description.size() <= 240
+        && isValidPowersMap(data.powers)
+        && data.createdByUid is string
+        && data.createdByUid.size() >= 1
+        && data.createdByUid.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInsertedBlocks(listVal) {
+      return listVal is list
+        && listVal.size() <= 40
+        && (listVal.size() == 0 || listVal[0] is map);
+    }
+
+    function isValidCmsPage(data) {
+      return data.keys().hasAll(['pagePath', 'pageTitle', 'metaDescription', 'blocks', 'insertedBlocks', 'pageCss', 'updatedByUid', 'updatedByEmail', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['pagePath', 'pageTitle', 'metaDescription', 'blocks', 'insertedBlocks', 'pageCss', 'updatedByUid', 'updatedByEmail', 'createdAt', 'updatedAt'])
+        && data.pagePath is string
+        && data.pagePath.size() >= 1
+        && data.pagePath.size() <= 200
+        && data.pageTitle is string
+        && data.pageTitle.size() <= 200
+        && data.metaDescription is string
+        && data.metaDescription.size() <= 320
+        && data.blocks is map
+        && data.blocks.size() <= 250
+        && isValidInsertedBlocks(data.insertedBlocks)
+        && data.pageCss is string
+        && data.pageCss.size() <= 30000
+        && data.updatedByUid is string
+        && data.updatedByUid.size() >= 1
+        && data.updatedByUid.size() <= 128
+        && data.updatedByUid == request.auth.uid
+        && data.updatedByEmail is string
+        && data.updatedByEmail.size() >= 3
+        && data.updatedByEmail.size() <= 254
+        && data.updatedByEmail == myEmailLower()
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCmsSnippet(data) {
+      return data.keys().hasAll(['name', 'description', 'scope', 'cssCode', 'enabled', 'updatedByUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'description', 'scope', 'cssCode', 'enabled', 'updatedByUid', 'createdAt', 'updatedAt'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && data.description is string
+        && data.description.size() <= 240
+        && data.scope is string
+        && data.scope.size() >= 1
+        && data.scope.size() <= 200
+        && data.cssCode is string
+        && data.cssCode.size() <= 30000
+        && data.enabled is bool
+        && data.updatedByUid is string
+        && data.updatedByUid.size() >= 1
+        && data.updatedByUid.size() <= 128
+        && data.updatedByUid == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCmsMedia(data) {
+      return data.keys().hasAll(['title', 'alt', 'url', 'aspectRatio', 'width', 'height', 'uploadedByUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'alt', 'url', 'aspectRatio', 'width', 'height', 'uploadedByUid', 'createdAt', 'updatedAt'])
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 100
+        && data.alt is string
+        && data.alt.size() <= 240
+        && data.url is string
+        && data.url.size() >= 1
+        && data.url.size() <= 450000
+        && (data.url.matches('^https?://.*') || data.url.matches('^/.*') || data.url.matches('^data:image/(webp|png|jpeg|jpg|avif|gif);base64,.*'))
+        && data.aspectRatio is string
+        && data.aspectRatio.size() >= 1
+        && data.aspectRatio.size() <= 20
+        && data.width is number
+        && data.width >= 0
+        && data.width <= 10000
+        && data.height is number
+        && data.height >= 0
+        && data.height <= 10000
+        && data.uploadedByUid is string
+        && data.uploadedByUid.size() >= 1
+        && data.uploadedByUid.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCmsSettings(data) {
+      return data.keys().hasAll(['themeVars', 'globalCss', 'announcementEnabled', 'announcementText', 'announcementHref', 'updatedByUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['themeVars', 'globalCss', 'announcementEnabled', 'announcementText', 'announcementHref', 'updatedByUid', 'createdAt', 'updatedAt'])
+        && data.themeVars is map
+        && data.themeVars.size() <= 30
+        && data.globalCss is string
+        && data.globalCss.size() <= 30000
+        && data.announcementEnabled is bool
+        && data.announcementText is string
+        && data.announcementText.size() <= 240
+        && data.announcementHref is string
+        && data.announcementHref.size() <= 300
+        && data.updatedByUid is string
+        && data.updatedByUid.size() >= 1
+        && data.updatedByUid.size() <= 128
+        && data.updatedByUid == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // ------------------------------------------------------------------
+    // Collection 1: /cms_users/{memberId} (PII Isolated, RBAC Managed)
+    // ------------------------------------------------------------------
+    match /cms_users/{memberId} {
+      allow get: if isVerifiedUser()
+        && isValidId(memberId)
+        && (memberId == myMemberId() || isSuperAdmin() || hasPower('manageUsers'));
+
+      allow list: if isVerifiedUser()
+        && (isSuperAdmin() || hasPower('manageUsers') || resource.data.email == myEmailLower());
+
+      allow create: if isVerifiedUser()
+        && isValidId(memberId)
+        && isValidCmsUser(incoming())
+        && incoming().email.replace('[^a-z0-9]', '_') == memberId
+        && incoming().addedByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isSuperAdmin()
+          || (hasPower('manageUsers') && incoming().roleName != 'super_admin' && memberId != 'jishnuk100_gmail_com')
+        );
+
+      allow update: if isVerifiedUser()
+        && isValidId(memberId)
+        && isValidCmsUser(incoming())
+        && incoming().email == existing().email
+        && incoming().addedByUid == existing().addedByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (memberId != 'jishnuk100_gmail_com' || (isSuperAdmin() && incoming().active == true && incoming().roleName == 'super_admin'))
+        && (
+          (isSuperAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'roleName', 'roleLabel', 'powers', 'active', 'updatedAt']))
+          || (
+            hasPower('manageUsers')
+            && memberId != myMemberId()
+            && memberId != 'jishnuk100_gmail_com'
+            && existing().roleName != 'super_admin'
+            && incoming().roleName != 'super_admin'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'roleName', 'roleLabel', 'powers', 'active', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(memberId)
+        && memberId != 'jishnuk100_gmail_com'
+        && (
+          isSuperAdmin()
+          || (hasPower('manageUsers') && memberId != myMemberId() && existing().roleName != 'super_admin')
+        );
+    }
+
+    // ------------------------------------------------------------------
+    // Collection 2: /cms_role_presets/{presetId}
+    // ------------------------------------------------------------------
+    match /cms_role_presets/{presetId} {
+      allow get: if isValidId(presetId) && isCmsMember();
+      allow list: if isCmsMember();
+
+      allow create: if isVerifiedUser()
+        && isValidId(presetId)
+        && isValidRolePreset(incoming())
+        && incoming().createdByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (isSuperAdmin() || hasPower('manageUsers'));
+
+      allow update: if isVerifiedUser()
+        && isValidId(presetId)
+        && isValidRolePreset(incoming())
+        && incoming().createdByUid == existing().createdByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'powers', 'updatedAt'])
+        && (isSuperAdmin() || hasPower('manageUsers'));
+
+      allow delete: if isVerifiedUser()
+        && isValidId(presetId)
+        && (isSuperAdmin() || hasPower('manageUsers'));
+    }
+
+    // ------------------------------------------------------------------
+    // Collection 3: /cms_pages/{pageId} (Public get for live website rendering)
+    // ------------------------------------------------------------------
+    match /cms_pages/{pageId} {
+      allow get: if isValidId(pageId);
+      allow list: if isCmsMember();
+
+      allow create: if isVerifiedUser()
+        && isValidId(pageId)
+        && isValidCmsPage(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isSuperAdmin()
+          || hasPower('publishLive')
+          || ((hasPower('editContent') || hasPower('editStyles') || hasPower('manageImages')) && (incoming().pageCss == '' || hasPower('editCss')))
+          || (hasPower('editCss') && incoming().blocks.size() == 0 && incoming().insertedBlocks.size() == 0 && incoming().pageTitle == '' && incoming().metaDescription == '')
+        );
+
+      allow update: if isVerifiedUser()
+        && isValidId(pageId)
+        && isValidCmsPage(incoming())
+        && incoming().pagePath == existing().pagePath
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isSuperAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['pageTitle', 'metaDescription', 'blocks', 'insertedBlocks', 'pageCss', 'updatedByUid', 'updatedByEmail', 'updatedAt']))
+          || (hasPower('publishLive') && incoming().diff(existing()).affectedKeys().hasOnly(['pageTitle', 'metaDescription', 'blocks', 'insertedBlocks', 'pageCss', 'updatedByUid', 'updatedByEmail', 'updatedAt']))
+          || ((hasPower('editContent') || hasPower('editStyles') || hasPower('manageImages')) && incoming().diff(existing()).affectedKeys().hasOnly(['pageTitle', 'metaDescription', 'blocks', 'insertedBlocks', 'updatedByUid', 'updatedByEmail', 'updatedAt']))
+          || (hasPower('editCss') && incoming().diff(existing()).affectedKeys().hasOnly(['pageCss', 'updatedByUid', 'updatedByEmail', 'updatedAt']))
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(pageId)
+        && (isSuperAdmin() || hasPower('publishLive'));
+    }
+
+    // ------------------------------------------------------------------
+    // Collection 4: /cms_snippets/{snippetId} (CSS Snippets)
+    // ------------------------------------------------------------------
+    match /cms_snippets/{snippetId} {
+      allow get: if isValidId(snippetId) && (resource.data.enabled == true || isCmsMember());
+      allow list: if resource.data.enabled == true || isCmsMember();
+
+      allow create: if isVerifiedUser()
+        && isValidId(snippetId)
+        && isValidCmsSnippet(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (isSuperAdmin() || hasPower('editCss'));
+
+      allow update: if isVerifiedUser()
+        && isValidId(snippetId)
+        && isValidCmsSnippet(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'scope', 'cssCode', 'enabled', 'updatedByUid', 'updatedAt'])
+        && (isSuperAdmin() || hasPower('editCss'));
+
+      allow delete: if isVerifiedUser()
+        && isValidId(snippetId)
+        && (isSuperAdmin() || hasPower('editCss'));
+    }
+
+    // ------------------------------------------------------------------
+    // Collection 5: /cms_media/{mediaId} (Media Library)
+    // ------------------------------------------------------------------
+    match /cms_media/{mediaId} {
+      allow get: if isValidId(mediaId) && isCmsMember();
+      allow list: if isCmsMember();
+
+      allow create: if isVerifiedUser()
+        && isValidId(mediaId)
+        && isValidCmsMedia(incoming())
+        && incoming().uploadedByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (isSuperAdmin() || hasPower('manageImages'));
+
+      allow update: if isVerifiedUser()
+        && isValidId(mediaId)
+        && isValidCmsMedia(incoming())
+        && incoming().uploadedByUid == existing().uploadedByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'alt', 'url', 'aspectRatio', 'width', 'height', 'updatedAt'])
+        && (isSuperAdmin() || hasPower('manageImages'));
+
+      allow delete: if isVerifiedUser()
+        && isValidId(mediaId)
+        && (isSuperAdmin() || hasPower('manageImages'));
+    }
+
+    // ------------------------------------------------------------------
+    // Collection 6: /cms_settings/{settingId} (Global Site Theme & Announcement)
+    // ------------------------------------------------------------------
+    match /cms_settings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'global';
+      allow list: if isCmsMember();
+
+      allow create: if isVerifiedUser()
+        && isValidId(settingId)
+        && settingId == 'global'
+        && isValidCmsSettings(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isSuperAdmin()
+          || hasPower('publishLive')
+          || (hasPower('editStyles') && (incoming().globalCss == '' || hasPower('editCss')))
+          || (hasPower('editCss') && incoming().themeVars.size() == 0 && incoming().announcementEnabled == false)
+        );
+
+      allow update: if isVerifiedUser()
+        && isValidId(settingId)
+        && settingId == 'global'
+        && isValidCmsSettings(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          ((isSuperAdmin() || hasPower('publishLive')) && incoming().diff(existing()).affectedKeys().hasOnly(['themeVars', 'globalCss', 'announcementEnabled', 'announcementText', 'announcementHref', 'updatedByUid', 'updatedAt']))
+          || (hasPower('editStyles') && incoming().diff(existing()).affectedKeys().hasOnly(['themeVars', 'announcementEnabled', 'announcementText', 'announcementHref', 'updatedByUid', 'updatedAt']))
+          || (hasPower('editCss') && incoming().diff(existing()).affectedKeys().hasOnly(['globalCss', 'updatedByUid', 'updatedAt']))
+        );
+
+      allow delete: if false;
+    }
+  }
+}

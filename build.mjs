@@ -290,7 +290,7 @@ function enrichStructuredData(html, fileName = '') {
 }
 
 function normalizeCleanUrls(html, fileName = '') {
-  if (/^google[a-z0-9]+\.html$/i.test(fileName)) return html;
+  if (/^google[a-z0-9]+\.html$/i.test(fileName) || fileName === 'admin.html') return html;
 
   let out = html
     .replace(/href="(\/?)index\.html(#[^"]*)?"/g, (_, _slash, hash = '') => `href="/${hash}"`)
@@ -346,11 +346,15 @@ function normalizeCleanUrls(html, fileName = '') {
       if (!f.includes('data-consent-open')) {
         f = f.replace(
           /<\/div><\/div><\/footer>/i,
-          '<a href="/privacy-policy">Privacy Policy</a><a href="/terms">Project Terms</a><a href="/sitemap">HTML Sitemap</a><button type="button" class="footer-consent-btn" data-consent-open>Cookie Settings</button></div></div></footer>'
+          '<a href="/privacy-policy">Privacy Policy</a><a href="/terms">Project Terms</a><a href="/sitemap">HTML Sitemap</a><a href="/admin" rel="nofollow">Admin Studio</a><button type="button" class="footer-consent-btn" data-consent-open>Cookie Settings</button></div></div></footer>'
         );
       }
       return f;
     });
+  }
+
+  if (fileName !== 'admin.html' && !out.includes('/cms-runtime.js') && /<\/body>/i.test(out)) {
+    out = out.replace(/<\/body>/i, '<script type="module" src="/cms-runtime.js?v=1"></script></body>');
   }
 
   out = injectAvifSources(out);
@@ -431,6 +435,11 @@ const staticFiles = fs.readdirSync(__dirname).filter((file) => {
     file.endsWith('.html') ||
     file === 'style.css' ||
     file === 'site.js' ||
+    file === 'admin.css' ||
+    file === 'admin.js' ||
+    file === 'cms-firebase.js' ||
+    file === 'cms-runtime.js' ||
+    file === 'firebase-applet-config.json' ||
     file === 'favicon.ico' ||
     file === 'apple-touch-icon.png' ||
     file === 'icon-512.png' ||
@@ -474,6 +483,10 @@ for (const file of staticFiles) {
   const srcPath = path.join(__dirname, file);
   const destPath = path.join(outDir, file);
   if (file.endsWith('.html')) {
+    if (file === 'admin.html') {
+      fs.copyFileSync(srcPath, destPath);
+      continue;
+    }
     let html = fs.readFileSync(srcPath, 'utf8');
     if (file === 'blogs.html') {
       html = html.replace(
@@ -712,6 +725,37 @@ const assetsSrc = path.join(__dirname, 'src', 'assets');
 if (fs.existsSync(assetsSrc)) {
   fs.cpSync(assetsSrc, path.join(outDir, 'src', 'assets'), { recursive: true });
 }
+
+const builtInImages = fs.existsSync(imagesDir)
+  ? fs
+      .readdirSync(imagesDir)
+      .filter((f) => /\.(webp|jpg|jpeg|png)$/i.test(f) && !/-(480|768|960|1200)\./i.test(f))
+      .sort()
+      .map((f) => `/src/assets/images/${f}`)
+  : [];
+
+const cmsManifest = {
+  pages: [
+    ...coreSitemapPages.map((entry) => {
+      const p = entry.url.replace(SITE_URL, '') || '/';
+      const labelName =
+        p === '/'
+          ? 'Home'
+          : p
+              .replace(/^\//, '')
+              .replace(/\//g, ' / ')
+              .replace(/-/g, ' ')
+              .replace(/\b\w/g, (c) => c.toUpperCase());
+      return { path: p, label: `${labelName} (${p})` };
+    }),
+    ...publishedPosts.map((post) => {
+      const p = `/${cleanSlug(post.slug)}`;
+      return { path: p, label: `Blog: ${post.h1.slice(0, 48)} (${p})` };
+    }),
+  ],
+  images: builtInImages,
+};
+fs.writeFileSync(path.join(outDir, 'cms-manifest.json'), JSON.stringify(cmsManifest, null, 2), 'utf8');
 
 const istNowFormatted = new Intl.DateTimeFormat('en-IN', {
   timeZone: 'Asia/Kolkata',

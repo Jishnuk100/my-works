@@ -19,6 +19,11 @@ const BLOCKED_PATHS = new Set([
   '/vercel.json',
   '/metadata.json',
   '/blog-schedule.json',
+  '/firestore.rules',
+  '/firestore.rules.test.ts',
+  '/firebase-blueprint.json',
+  '/eslint.config.mjs',
+  '/security_spec.md',
 ]);
 
 app.use((req, res, next) => {

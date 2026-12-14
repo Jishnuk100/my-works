@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My WorkShop Studio — Visual Website Admin Portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <!-- Authentication Gate -->
+  <div id="auth-gate" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-brand">My WorkShop Studio</div>
+      <h1>Sign in to customize your website</h1>
+      <p class="auth-sub">Visual click-and-edit studio for content, typography, block styling, images, CSS snippets, and team permissions.</p>
+
+      <div id="auth-loading" class="auth-state">
+        <p class="muted">Checking Google session and role permissions…</p>
+      </div>
+
+      <div id="auth-signin" class="auth-state" hidden>
+        <button type="button" id="btn-google-signin" class="btn-primary btn-lg">
+          Sign in with Google
+        </button>
+        <div class="auth-info">
+          <div class="info-row">
+            <span class="info-label">Super Admin Account</span>
+            <code class="mono">jishnuk100@gmail.com</code>
+          </div>
+          <p class="muted small">Sign in with your Google account above for full Super Admin powers. Team members added in Users &amp; Roles sign in with their invited Google email.</p>
+        </div>
+      </div>
+
+      <div id="auth-denied" class="auth-state" hidden>
+        <div class="alert-danger">
+          <strong>Access not granted</strong>
+          <p id="denied-msg">Your Google account does not have an active role in My WorkShop Studio.</p>
+        </div>
+        <p class="muted small">Ask the Super Admin (<code class="mono">jishnuk100@gmail.com</code>) to add your email under Users &amp; Roles.</p>
+        <button type="button" id="btn-denied-signout" class="btn-secondary">Switch Google Account</button>
+      </div>
+
+      <p id="auth-error" class="alert-inline" hidden></p>
+      <a href="/" class="back-link">← Return to live website</a>
+    </div>
+  </div>
+
+  <!-- Main Studio Workspace -->
+  <div id="studio-app" class="studio-app" hidden>
+    <!-- Top Bar (3-Zone Contract) -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="/" target="_blank" rel="noopener" class="studio-wordmark">My WorkShop Studio</a>
+        <div class="divider-v" aria-hidden="true"></div>
+        <label class="sr-only" for="page-select">Select page to edit</label>
+        <select id="page-select" class="select-compact" aria-label="Select page to edit"></select>
+        <div class="segmented" role="group" aria-label="Canvas interaction mode">
+          <button type="button" id="mode-edit" class="seg-btn is-active" data-mode="edit">Click &amp; Edit</button>
+          <button type="button" id="mode-browse" class="seg-btn" data-mode="browse">Browse Links</button>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="segmented" role="group" aria-label="Viewport preview width">
+          <button type="button" class="seg-btn is-active" data-viewport="desktop">Desktop</button>
+          <button type="button" class="seg-btn" data-viewport="tablet">Tablet</button>
+          <button type="button" class="seg-btn" data-viewport="mobile">Mobile</button>
+        </div>
+        <div class="history-btns">
+          <button type="button" id="btn-undo" class="btn-icon" title="Undo last change" disabled>Undo</button>
+          <button type="button" id="btn-redo" class="btn-icon" title="Redo change" disabled>Redo</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span id="save-status" class="save-status">All changes live</span>
+        <button type="button" id="btn-publish" class="btn-primary">Publish Live</button>
+        <button type="button" id="btn-open-live" class="btn-secondary" title="Open live page in new tab">View Live</button>
+        <button type="button" id="btn-signout" class="btn-ghost" title="Sign out">Sign Out</button>
+      </div>
+    </header>
+
+    <!-- Studio Body: Left Nav Rail + Left Panel + Live Canvas + Right Inspector -->
+    <div class="studio-body">
+      <!-- Vertical Module Navigation -->
+      <aside class="nav-rail" aria-label="Admin portal modules">
+        <button type="button" class="rail-btn is-active" data-tab="editor">
+          <span class="rail-label">Visual Editor</span>
+        </button>
+        <button type="button" class="rail-btn" data-tab="snippets">
+          <span class="rail-label">CSS Snippets</span>
+        </button>
+        <button type="button" class="rail-btn" data-tab="media">
+          <span class="rail-label">Media &amp; Images</span>
+        </button>
+        <button type="button" class="rail-btn" data-tab="theme">
+          <span class="rail-label">Global Theme</span>
+        </button>
+        <button type="button" class="rail-btn" data-tab="users" id="nav-tab-users">
+          <span class="rail-label">Users &amp; Roles</span>
+        </button>
+
+        <div class="rail-footer">
+          <div class="user-summary">
+            <div id="user-name" class="user-name">Loading…</div>
+            <div id="user-role" class="user-role">Role</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Left Contextual Drawer (Used for Visual Editor Tools) -->
+      <aside id="left-drawer" class="left-drawer">
+        <div class="drawer-section">
+          <h2 class="section-heading">Add New Block</h2>
+          <p class="hint">Inserts below the selected block (or top of page if none selected).</p>
+          <div class="insert-grid">
+            <button type="button" class="insert-btn" data-insert="image">+ Image Block</button>
+            <button type="button" class="insert-btn" data-insert="heading">+ Heading</button>
+            <button type="button" class="insert-btn" data-insert="text">+ Paragraph</button>
+            <button type="button" class="insert-btn" data-insert="button">+ CTA Button</button>
+            <button type="button" class="insert-btn" data-insert="banner">+ Callout Banner</button>
+            <button type="button" class="insert-btn" data-insert="divider">+ Divider</button>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="section-row">
+            <h2 class="section-heading">Page Customizations</h2>
+            <button type="button" id="btn-reset-page" class="text-danger-btn">Reset Page</button>
+          </div>
+          <div id="modified-blocks-list" class="block-list">
+            <p class="empty-note">Click any element on the page to customize its text, colors, font weight, spacing, or image ratio.</p>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <h2 class="section-heading">Page SEO Metadata</h2>
+          <label class="field-label" for="seo-title">Page Title Override</label>
+          <input type="text" id="seo-title" class="input" maxlength="200" placeholder="Leave blank for default title">
+          <label class="field-label" for="seo-desc">Meta Description Override</label>
+          <textarea id="seo-desc" class="textarea" rows="3" maxlength="320" placeholder="Leave blank for default description"></textarea>
+        </div>
+
+        <div class="drawer-section" id="page-css-section">
+          <h2 class="section-heading">Page-Only CSS</h2>
+          <textarea id="page-css-input" class="textarea mono" rows="5" placeholder="/* CSS applied only to this page */"></textarea>
+        </div>
+      </aside>
+
+      <!-- Center Viewport: Live Preview Canvas OR Full-Width Workspace Views -->
+      <main class="main-stage">
+        <!-- Live Site Click-and-Edit Canvas -->
+        <section id="view-editor" class="stage-view is-active">
+          <div class="canvas-toolbar">
+            <span id="canvas-hint" class="canvas-hint">Click any block to edit · Double-click text to type directly inline</span>
+            <span id="canvas-path" class="mono small muted">/</span>
+          </div>
+          <div id="canvas-shell" class="canvas-shell viewport-desktop">
+            <iframe id="site-iframe" title="Live website visual editor" src="/?cms_edit=1"></iframe>
+          </div>
+        </section>
+
+        <!-- CSS Snippets Workspace -->
+        <section id="view-snippets" class="stage-view workspace-panel" hidden>
+          <div class="panel-header">
+            <div>
+              <h1>Custom CSS Snippets</h1>
+              <p class="muted">Add reusable CSS snippets globally or scoped to a single page, and toggle them on or off anytime.</p>
+            </div>
+            <button type="button" id="btn-new-snippet" class="btn-primary">+ New CSS Snippet</button>
+          </div>
+
+          <div class="snippets-layout">
+            <div class="snippets-list-col">
+              <div id="snippets-list" class="list-stack">
+                <p class="empty-note">No CSS snippets yet. Create one or pick a starter template.</p>
+              </div>
+              <div class="starter-box">
+                <h2 class="section-heading">Quick Starter Snippets</h2>
+                <div class="starter-btns">
+                  <button type="button" class="btn-secondary btn-sm" data-starter="glow-cta">Gold CTA Glow</button>
+                  <button type="button" class="btn-secondary btn-sm" data-starter="card-lift">Smooth Card Hover</button>
+                  <button type="button" class="btn-secondary btn-sm" data-starter="wider-container">Wider Content Layout</button>
+                </div>
+              </div>
+            </div>
+
+            <form id="snippet-form" class="editor-card">
+              <div class="section-row">
+                <h2 id="snippet-form-title" class="section-heading">Create CSS Snippet</h2>
+                <button type="button" id="btn-delete-snippet" class="text-danger-btn" hidden>Delete Snippet</button>
+              </div>
+              <input type="hidden" id="snip-id">
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="snip-name">Snippet Name</label>
+                  <input type="text" id="snip-name" class="input" maxlength="80" required placeholder="e.g. Custom Hero Typography">
+                </div>
+                <div>
+                  <label class="field-label" for="snip-scope">Target Scope</label>
+                  <select id="snip-scope" class="input"></select>
+                </div>
+              </div>
+              <label class="field-label" for="snip-desc">Description</label>
+              <input type="text" id="snip-desc" class="input" maxlength="240" placeholder="Short note on what this CSS adjusts">
+              <label class="field-label" for="snip-code">CSS Code</label>
+              <textarea id="snip-code" class="textarea mono code-area" rows="12" maxlength="30000" required placeholder="/* Example */\nh1 { letter-spacing: -0.03em; }"></textarea>
+              <label class="checkbox-row">
+                <input type="checkbox" id="snip-enabled" checked>
+                <span>Active on live website immediately</span>
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">Save CSS Snippet</button>
+                <button type="button" id="btn-reset-snippet" class="btn-secondary">Clear Form</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Media & Images Workspace -->
+        <section id="view-media" class="stage-view workspace-panel" hidden>
+          <div class="panel-header">
+            <div>
+              <h1>Media &amp; Image Manager</h1>
+              <p class="muted">Upload optimized WebP images, add image URLs, inspect images on the current page, and insert or replace any image with custom aspect ratios.</p>
+            </div>
+          </div>
+
+          <div class="media-top-grid">
+            <div class="editor-card">
+              <h2 class="section-heading">Upload Image From Device</h2>
+              <p class="muted small">Images are automatically resized and optimized to lightweight WebP for fast page loads.</p>
+              <input type="file" id="media-file-input" class="input" accept="image/png,image/jpeg,image/webp,image/avif,image/gif">
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="media-title">Title</label>
+                  <input type="text" id="media-title" class="input" maxlength="100" placeholder="e.g. Unmaya Desktop Screenshot">
+                </div>
+                <div>
+                  <label class="field-label" for="media-ratio">Default Ratio</label>
+                  <select id="media-ratio" class="input">
+                    <option value="auto">Auto (Original)</option>
+                    <option value="16/9">16:9 Widescreen</option>
+                    <option value="4/3">4:3 Classic</option>
+                    <option value="1/1">1:1 Square</option>
+                    <option value="3/2">3:2 Photo</option>
+                    <option value="3/4">3:4 Portrait</option>
+                    <option value="9/16">9:16 Vertical</option>
+                  </select>
+                </div>
+              </div>
+              <label class="field-label" for="media-alt">Alt Text (for SEO &amp; accessibility)</label>
+              <input type="text" id="media-alt" class="input" maxlength="240" placeholder="Describe the image clearly">
+              <label class="field-label" for="media-url">Or Paste Direct Image URL</label>
+              <input type="text" id="media-url" class="input" placeholder="https://... or /src/assets/images/...">
+              <div class="form-actions">
+                <button type="button" id="btn-save-media" class="btn-primary">Save to Media Library</button>
+              </div>
+            </div>
+
+            <div class="editor-card">
+              <h2 class="section-heading">Images on Current Page (<span id="page-images-count" class="mono">0</span>)</h2>
+              <p class="muted small">Click any image below to jump straight to it in the Visual Editor and swap its file or aspect ratio.</p>
+              <div id="page-images-list" class="page-img-list"></div>
+            </div>
+          </div>
+
+          <div class="drawer-section">
+            <h2 class="section-heading">Saved Media Library</h2>
+            <div id="media-grid" class="media-grid">
+              <p class="empty-note">No uploaded media yet. Upload an image above or use existing site assets below.</p>
+            </div>
+          </div>
+
+          <div class="drawer-section">
+            <h2 class="section-heading">Built-in Site Images</h2>
+            <div id="builtin-media-grid" class="media-grid"></div>
+          </div>
+        </section>
+
+        <!-- Global Theme Workspace -->
+        <section id="view-theme" class="stage-view workspace-panel" hidden>
+          <div class="panel-header">
+            <div>
+              <h1>Global Theme &amp; Site Settings</h1>
+              <p class="muted">Adjust site-wide brand colors, announcement bar, and global CSS across all pages.</p>
+            </div>
+            <button type="button" id="btn-save-global" class="btn-primary">Save Global Theme</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="editor-card">
+              <div class="section-row">
+                <h2 class="section-heading">Site-Wide Color Tokens</h2>
+                <button type="button" id="btn-reset-theme-vars" class="text-danger-btn">Reset Defaults</button>
+              </div>
+              <div class="color-grid">
+                <div class="color-field">
+                  <label class="field-label" for="var-bg">Primary Background (--bg)</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="var-bg-pick" value="#0a0a0c">
+                    <input type="text" id="var-bg" class="input mono" placeholder="#0a0a0c">
+                  </div>
+                </div>
+                <div class="color-field">
+                  <label class="field-label" for="var-bg2">Secondary Surface (--bg-2)</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="var-bg2-pick" value="#121216">
+                    <input type="text" id="var-bg2" class="input mono" placeholder="#121216">
+                  </div>
+                </div>
+                <div class="color-field">
+                  <label class="field-label" for="var-ink">Primary Text (--ink)</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="var-ink-pick" value="#f5f5f7">
+                    <input type="text" id="var-ink" class="input mono" placeholder="#f5f5f7">
+                  </div>
+                </div>
+                <div class="color-field">
+                  <label class="field-label" for="var-muted">Muted Text (--muted)</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="var-muted-pick" value="#a1a1aa">
+                    <input type="text" id="var-muted" class="input mono" placeholder="#a1a1aa">
+                  </div>
+                </div>
+                <div class="color-field">
+                  <label class="field-label" for="var-gold">Brand Accent / Gold (--gold)</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="var-gold-pick" value="#d4af37">
+                    <input type="text" id="var-gold" class="input mono" placeholder="#d4af37">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="editor-card">
+              <h2 class="section-heading">Site-Wide Top Announcement Bar</h2>
+              <label class="checkbox-row">
+                <input type="checkbox" id="ann-enabled">
+                <span>Show announcement bar on all public pages</span>
+              </label>
+              <label class="field-label" for="ann-text">Announcement Message</label>
+              <input type="text" id="ann-text" class="input" maxlength="240" placeholder="e.g. Taking 2 new Shopify projects this week — ₹15,000 to ₹25,000.">
+              <label class="field-label" for="ann-href">Optional Action Link</label>
+              <input type="text" id="ann-href" class="input" maxlength="300" placeholder="/contact">
+            </div>
+          </div>
+
+          <div class="editor-card" style="margin-top:16px">
+            <h2 class="section-heading">Global Custom CSS (All Pages)</h2>
+            <textarea id="global-css-input" class="textarea mono code-area" rows="10" maxlength="30000" placeholder="/* Site-wide CSS rules */"></textarea>
+          </div>
+        </section>
+
+        <!-- Users & Roles (RBAC) Workspace -->
+        <section id="view-users" class="stage-view workspace-panel" hidden>
+          <div class="panel-header">
+            <div>
+              <h1>Users &amp; Role Powers (RBAC)</h1>
+              <p class="muted">Add or remove users by Google email, assign role presets, or toggle individual powers per user. Enforced live by Firestore Security Rules.</p>
+            </div>
+          </div>
+
+          <div class="rbac-grid">
+            <form id="user-form" class="editor-card">
+              <div class="section-row">
+                <h2 id="user-form-title" class="section-heading">Add Team Member</h2>
+                <button type="button" id="btn-clear-user-form" class="btn-ghost btn-sm">Clear</button>
+              </div>
+              <input type="hidden" id="usr-editing-id">
+              <label class="field-label" for="usr-email">Google Email Address</label>
+              <input type="email" id="usr-email" class="input" required placeholder="teammate@gmail.com">
+
+              <label class="field-label" for="usr-name">Display Name</label>
+              <input type="text" id="usr-name" class="input" maxlength="100" required placeholder="e.g. Aisha (Designer)">
+
+              <label class="field-label" for="usr-role">Role Template</label>
+              <select id="usr-role" class="input">
+                <option value="super_admin">Super Admin (All Powers)</option>
+                <option value="admin">Site Manager (All except Super Admin grants)</option>
+                <option value="editor">Content Editor (Text, Links, Blocks)</option>
+                <option value="designer">Design &amp; Media (Styles, Colors, Images, Ratios)</option>
+                <option value="developer">CSS Developer (Styles &amp; Custom CSS Snippets)</option>
+                <option value="viewer">Reviewer (Read-Only Preview)</option>
+                <option value="custom">Custom Power Mix</option>
+              </select>
+
+              <label class="field-label" for="usr-role-label">Custom Role Display Title</label>
+              <input type="text" id="usr-role-label" class="input" maxlength="60" required value="Content Editor">
+
+              <div class="powers-box">
+                <div class="field-label">Granular Powers</div>
+                <label class="power-toggle"><input type="checkbox" data-power="editContent"><span><strong>Edit Content</strong> — Click-and-edit text, headings, links, SEO &amp; insert blocks</span></label>
+                <label class="power-toggle"><input type="checkbox" data-power="editStyles"><span><strong>Edit Block Styles</strong> — Font color, weight, size, spacing, borders &amp; global theme</span></label>
+                <label class="power-toggle"><input type="checkbox" data-power="manageImages"><span><strong>Manage Images</strong> — Upload/replace images, change aspect ratios &amp; add image blocks</span></label>
+                <label class="power-toggle"><input type="checkbox" data-power="editCss"><span><strong>Custom CSS Snippets</strong> — Create, edit &amp; toggle page/global CSS code</span></label>
+                <label class="power-toggle"><input type="checkbox" data-power="manageUsers"><span><strong>Manage Users &amp; Roles</strong> — Add/remove non-Super-Admin users &amp; custom role presets</span></label>
+                <label class="power-toggle"><input type="checkbox" data-power="publishLive"><span><strong>Publish Live</strong> — Push full page changes &amp; reset published overrides</span></label>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="usr-active" checked>
+                <span>Account active (can sign in to Admin Portal)</span>
+              </label>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary" id="btn-save-user">Add / Update User</button>
+              </div>
+            </form>
+
+            <div class="users-table-col">
+              <div class="editor-card">
+                <div class="section-row">
+                  <h2 class="section-heading">Team Roster (<span id="users-count" class="mono">0</span>)</h2>
+                  <input type="search" id="users-search" class="input input-sm" placeholder="Filter by email or role…">
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Member</th>
+                        <th>Role</th>
+                        <th>Enabled Powers</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="users-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="editor-card" style="margin-top:16px">
+                <div class="section-row">
+                  <h2 class="section-heading">Custom Role Presets</h2>
+                </div>
+                <form id="preset-form" class="preset-form">
+                  <div class="grid-2">
+                    <input type="text" id="preset-name" class="input" maxlength="60" required placeholder="Preset name (e.g. SEO Copywriter)">
+                    <input type="text" id="preset-desc" class="input" maxlength="240" placeholder="Short description">
+                  </div>
+                  <div class="preset-powers-inline">
+                    <label><input type="checkbox" data-preset-power="editContent" checked> Content</label>
+                    <label><input type="checkbox" data-preset-power="editStyles"> Styles</label>
+                    <label><input type="checkbox" data-preset-power="manageImages"> Images</label>
+                    <label><input type="checkbox" data-preset-power="editCss"> CSS</label>
+                    <label><input type="checkbox" data-preset-power="manageUsers"> Users</label>
+                    <label><input type="checkbox" data-preset-power="publishLive"> Publish</label>
+                    <button type="submit" class="btn-secondary btn-sm">Save Preset</button>
+                  </div>
+                </form>
+                <div id="presets-list" class="list-stack" style="margin-top:12px"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Block Inspector Panel -->
+      <aside id="right-inspector" class="right-inspector">
+        <div id="inspector-empty" class="inspector-empty">
+          <h2>Block Inspector</h2>
+          <p class="muted">Click any text, heading, button, card, section, or image on the live page to edit it immediately.</p>
+          <ul class="quick-tips">
+            <li>Double-click text on the canvas to type inline.</li>
+            <li>Change font color, weight, size, alignment, background, padding, and border radius.</li>
+            <li>Swap any image, upload a new one, or adjust its aspect ratio (16:9, 4:3, 1:1, 3:4, 9:16).</li>
+          </ul>
+        </div>
+
+        <div id="inspector-active" class="inspector-active" hidden>
+          <div class="inspector-head">
+            <div>
+              <div id="sel-tag-title" class="sel-tag-title">H1 · Headline</div>
+              <div id="sel-selector" class="mono tiny muted">main > h1</div>
+            </div>
+            <button type="button" id="btn-deselect" class="btn-ghost btn-sm">Close</button>
+          </div>
+
+          <div id="sel-ancestors" class="ancestor-bar"></div>
+
+          <div class="inspector-tabs" role="tablist">
+            <button type="button" class="itab is-active" data-itab="content">Content</button>
+            <button type="button" class="itab" data-itab="style">Style &amp; Font</button>
+            <button type="button" class="itab" data-itab="image">Image &amp; Ratio</button>
+          </div>
+
+          <!-- Content Sub-Tab -->
+          <div id="itab-content" class="itab-pane">
+            <div id="content-text-group">
+              <label class="field-label" for="inp-text">Text Content</label>
+              <textarea id="inp-text" class="textarea" rows="4" placeholder="Edit block text…"></textarea>
+            </div>
+
+            <div id="content-subtext-group" hidden>
+              <label class="field-label" for="inp-subtext">Subtext / Description</label>
+              <textarea id="inp-subtext" class="textarea" rows="2"></textarea>
+            </div>
+
+            <div id="content-href-group" hidden>
+              <label class="field-label" for="inp-href">Link Destination (URL)</label>
+              <input type="text" id="inp-href" class="input" placeholder="/contact or https://...">
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="inp-hidden">
+              <span>Hide this block on live site</span>
+            </label>
+
+            <div class="inspector-actions">
+              <button type="button" id="btn-insert-after-sel" class="btn-secondary btn-sm">+ Insert Image Below</button>
+              <button type="button" id="btn-reset-block" class="text-danger-btn">Reset Block</button>
+              <button type="button" id="btn-delete-inserted" class="text-danger-btn" hidden>Delete Custom Block</button>
+            </div>
+          </div>
+
+          <!-- Style & Typography Sub-Tab -->
+          <div id="itab-style" class="itab-pane" hidden>
+            <div class="style-group-title">Typography</div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="st-color">Font Color</label>
+                <div class="color-input-wrap">
+                  <input type="color" id="st-color-pick" value="#ffffff">
+                  <input type="text" id="st-color" class="input mono" placeholder="#ffffff">
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="st-weight">Font Weight</label>
+                <select id="st-weight" class="input">
+                  <option value="">Default</option>
+                  <option value="300">300 · Light</option>
+                  <option value="400">400 · Regular</option>
+                  <option value="500">500 · Medium</option>
+                  <option value="600">600 · SemiBold</option>
+                  <option value="700">700 · Bold</option>
+                  <option value="800">800 · ExtraBold</option>
+                  <option value="900">900 · Black</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="quick-swatches" aria-label="Quick color swatches">
+              <button type="button" class="swatch" data-swatch="#ffffff" style="background:#ffffff" title="White"></button>
+              <button type="button" class="swatch" data-swatch="#e4e4e7" style="background:#e4e4e7" title="Soft Light"></button>
+              <button type="button" class="swatch" data-swatch="#a1a1aa" style="background:#a1a1aa" title="Muted"></button>
+              <button type="button" class="swatch" data-swatch="#d4af37" style="background:#d4af37" title="Gold"></button>
+              <button type="button" class="swatch" data-swatch="#f5d57a" style="background:#f5d57a" title="Warm Gold"></button>
+              <button type="button" class="swatch" data-swatch="#38bdf8" style="background:#38bdf8" title="Sky"></button>
+              <button type="button" class="swatch" data-swatch="#22c55e" style="background:#22c55e" title="Green"></button>
+              <button type="button" class="swatch" data-swatch="#0a0a0c" style="background:#0a0a0c" title="Ink Black"></button>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="st-size">Font Size</label>
+                <input type="text" id="st-size" class="input mono" placeholder="e.g. 18px or 2.4rem">
+              </div>
+              <div>
+                <label class="field-label" for="st-family">Font Family</label>
+                <select id="st-family" class="input">
+                  <option value="">Default</option>
+                  <option value="'Bricolage Grotesque', sans-serif">Bricolage Grotesque</option>
+                  <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+                  <option value="Georgia, serif">Georgia Serif</option>
+                  <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="st-lh">Line Height</label>
+                <input type="text" id="st-lh" class="input mono" placeholder="e.g. 1.5">
+              </div>
+              <div>
+                <label class="field-label" for="st-ls">Letter Spacing</label>
+                <input type="text" id="st-ls" class="input mono" placeholder="e.g. -0.02em">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="st-align">Text Align</label>
+                <select id="st-align" class="input">
+                  <option value="">Default</option>
+                  <option value="left">Left</option>
+                  <option value="center">Center</option>
+                  <option value="right">Right</option>
+                  <option value="justify">Justify</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="st-transform">Text Case</label>
+                <select id="st-transform" class="input">
+                  <option value="">Default</option>
+                  <option value="none">Normal</option>
+                  <option value="uppercase">UPPERCASE</option>
+                  <option value="capitalize">Capitalize</option>
+                  <option value="lowercase">lowercase</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="style-group-title">Surface, Spacing &amp; Border</div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="st-bg">Background Color</label>
+                <div class="color-input-wrap">
+                  <input type="color" id="st-bg-pick" value="#121216">
+                  <input type="text" id="st-bg" class="input mono" placeholder="transparent">
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="st-opacity">Opacity (<span id="st-opacity-val" class="mono">100%</span>)</label>
+                <input type="range" id="st-opacity" min="0.1" max="1" step="0.05" value="1">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="st-padding">Padding</label>
+                <input type="text" id="st-padding" class="input mono" placeholder="e.g. 16px 24px">
+              </div>
+              <div>
+                <label class="field-label" for="st-margin">Margin</label>
+                <input type="text" id="st-margin" class="input mono" placeholder="e.g. 0 0 16px 0">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="st-radius">Border Radius</label>
+                <input type="text" id="st-radius" class="input mono" placeholder="e.g. 12px">
+              </div>
+              <div>
+                <label class="field-label" for="st-maxw">Max Width</label>
+                <input type="text" id="st-maxw" class="input mono" placeholder="e.g. 720px">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="st-bw">Border Width</label>
+                <input type="text" id="st-bw" class="input mono" placeholder="e.g. 1px">
+              </div>
+              <div>
+                <label class="field-label" for="st-bc">Border Color</label>
+                <div class="color-input-wrap">
+                  <input type="color" id="st-bc-pick" value="#334155">
+                  <input type="text" id="st-bc" class="input mono" placeholder="#334155">
+                </div>
+              </div>
+            </div>
+
+            <label class="field-label" for="st-shadow">Shadow Preset</label>
+            <select id="st-shadow" class="input">
+              <option value="">Default</option>
+              <option value="none">None</option>
+              <option value="0 4px 16px rgba(0,0,0,0.28)">Subtle Soft</option>
+              <option value="0 16px 40px rgba(0,0,0,0.45)">Elevated Card</option>
+              <option value="0 0 28px rgba(212,175,55,0.25)">Warm Gold Glow</option>
+            </select>
+          </div>
+
+          <!-- Image & Aspect Ratio Sub-Tab -->
+          <div id="itab-image" class="itab-pane" hidden>
+            <div id="img-not-selected-note" class="alert-muted" hidden>
+              <p>The selected element is not an image. You can still insert a new Image Block right below it:</p>
+              <button type="button" id="btn-insert-img-from-tab" class="btn-primary btn-sm" style="margin-top:8px">+ Add Image Block Below</button>
+            </div>
+
+            <div id="img-controls-wrap">
+              <div class="img-preview-box">
+                <img id="img-preview" alt="Selected image preview" referrerpolicy="no-referrer">
+                <div id="img-dims" class="mono tiny muted"></div>
+              </div>
+
+              <label class="field-label" for="img-upload-direct">Upload Replacement Image</label>
+              <input type="file" id="img-upload-direct" class="input" accept="image/png,image/jpeg,image/webp,image/avif,image/gif">
+
+              <label class="field-label" for="img-src">Image URL</label>
+              <input type="text" id="img-src" class="input mono" placeholder="https://... or /src/assets/images/...">
+
+              <label class="field-label" for="img-alt">Alt Text</label>
+              <input type="text" id="img-alt" class="input" maxlength="240" placeholder="Image description">
+
+              <div class="field-label">Aspect Ratio</div>
+              <div class="ratio-grid" id="ratio-picker">
+                <button type="button" class="ratio-btn" data-ratio="auto">Auto</button>
+                <button type="button" class="ratio-btn" data-ratio="16/9">16:9</button>
+                <button type="button" class="ratio-btn" data-ratio="4/3">4:3</button>
+                <button type="button" class="ratio-btn" data-ratio="1/1">1:1</button>
+                <button type="button" class="ratio-btn" data-ratio="3/2">3:2</button>
+                <button type="button" class="ratio-btn" data-ratio="3/4">3:4</button>
+                <button type="button" class="ratio-btn" data-ratio="9/16">9:16</button>
+                <button type="button" class="ratio-btn" data-ratio="21/9">21:9</button>
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="img-fit">Image Fit</label>
+                  <select id="img-fit" class="input">
+                    <option value="cover">Cover (Crop to Fill)</option>
+                    <option value="contain">Contain (Show Full)</option>
+                    <option value="fill">Stretch to Fill</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="img-pos">Focal Point</label>
+                  <select id="img-pos" class="input">
+                    <option value="center">Center</option>
+                    <option value="top">Top</option>
+                    <option value="bottom">Bottom</option>
+                    <option value="left">Left</option>
+                    <option value="right">Right</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="img-width">Image Width</label>
+                  <input type="text" id="img-width" class="input mono" placeholder="100% or 480px">
+                </div>
+                <div>
+                  <label class="field-label" for="img-radius">Corner Radius</label>
+                  <input type="text" id="img-radius" class="input mono" placeholder="e.g. 12px">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>
