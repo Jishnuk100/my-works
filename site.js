@@ -21,7 +21,57 @@ const R={s:['Shopify is likely your best fit.','A custom ready-to-order Shopify 
 document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.opts button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const d=R[b.dataset.k];
 track('fit_quiz_select',{selection:b.dataset.k,page_path:location.pathname});
 $('#res').innerHTML='<h3 class="gold">'+d[0]+'</h3><p>'+d[1]+'</p><div class="cta"><a class="btn" href="/contact">Get a free quote</a><a class="btn ghost" href="mailto:jishnuk100@gmail.com?subject=Project%20Enquiry">Email Jishnu</a><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/'+W+'?text='+encodeURIComponent(d[2])+'">WhatsApp</a></div>'});
-const cf=$('#cf');if(cf)cf.onsubmit=e=>{e.preventDefault();const role=$('#role')?.value||'',budget=$('#budget')?.value||'';track('quote_form_submit',{role,budget,page_path:location.pathname});const lines=['Hi Jishnu, I found your portfolio.'];if(role)lines.push('Who I am: '+role);if(budget)lines.push('Target budget: '+budget);lines.push('My mobile: '+$('#m').value.trim(),'Message: '+$('#t').value.trim());location.href='https://wa.me/'+W+'?text='+encodeURIComponent(lines.join('\n'))};
+const cf=$('#cf');if(cf)cf.onsubmit=e=>{
+e.preventDefault();
+const chan=e.submitter?.dataset?.channel||'whatsapp';
+const role=$('#role')?.value||'',budget=$('#budget')?.value||'',em=$('#em')?.value.trim()||'',mob=$('#m')?.value.trim()||'',msg=$('#t')?.value.trim()||'';
+track('quote_form_submit',{channel:chan,role,budget,page_path:location.pathname});
+const lines=['Hi Jishnu, I found My WorkShop and would like a quote.'];
+if(role)lines.push('Who I am: '+role);
+if(budget)lines.push('Project type: '+budget);
+if(em)lines.push('Email: '+em);
+if(mob)lines.push('Phone / WhatsApp: '+mob);
+lines.push('Brief: '+msg);
+const body=lines.join('\n');
+const target=chan==='email'
+?'mailto:jishnuk100@gmail.com?subject='+encodeURIComponent('Project Quote Request — '+(role||'My WorkShop'))+'&body='+encodeURIComponent(body)
+:'https://wa.me/'+W+'?text='+encodeURIComponent(body);
+try{sessionStorage.setItem('mw_last_enquiry',JSON.stringify({channel:chan,target}))}catch{}
+const a=document.createElement('a');
+a.href=target;
+if(chan==='whatsapp'){a.target='_blank';a.rel='noopener';}
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>{location.href='/thank-you?channel='+encodeURIComponent(chan)},250);
+};
+if(location.pathname==='/thank-you'||location.pathname==='/thank-you.html'){
+const p=new URLSearchParams(location.search);
+const chan=p.get('channel')||'direct';
+track('conversion_thank_you',{channel:chan,page_path:'/thank-you'});
+try{
+const raw=sessionStorage.getItem('mw_last_enquiry');
+if(raw){
+const info=JSON.parse(raw);
+const retry=$('#ty-retry'),tyMsg=$('#ty-msg');
+if(retry&&info.target){
+retry.href=info.target;
+retry.textContent=info.channel==='whatsapp'?'Re-open WhatsApp Message':'Re-open Email Draft';
+if(info.channel==='whatsapp'){retry.target='_blank';retry.rel='noopener';}
+}
+if(tyMsg){
+tyMsg.textContent=info.channel==='email'
+?'Your pre-filled email draft to jishnuk100@gmail.com is ready. Send it from your mail app, or use the quick button below if it did not open automatically.'
+:'Your pre-filled WhatsApp message to +91 77367 34778 is ready. Hit send in WhatsApp, or use the quick button below if the tab did not open.';
+}
+}
+}catch{}
+}
+document.querySelectorAll('[data-copy-target]').forEach(btn=>{
+btn.onclick=async()=>{
+const el=$(btn.dataset.copyTarget);
+if(!el)return;
+try{await navigator.clipboard.writeText(el.textContent.trim());const orig=btn.textContent;btn.textContent='Copied to clipboard';setTimeout(()=>{btn.textContent=orig},2000);}catch{}
+};
+});
 const hs=$('#hero-slider');
 if(hs){
 const slides=[...hs.querySelectorAll('.hero-slide')];

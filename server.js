@@ -37,19 +37,25 @@ app.use((req, res, next) => {
   next();
 });
 
-// Serve built dist/ first so live preview matches production Vercel output (including scheduled blogs & dynamic sitemap.xml)
+// Serve built dist/ first so live preview matches production Vercel output (including scheduled blogs, nested case studies & dynamic sitemap.xml)
 app.use((req, res, next) => {
-  if (fs.existsSync(distDir)) {
-    return express.static(distDir, {
-      index: 'index.html',
-      extensions: ['html'],
-      dotfiles: 'allow',
-    })(req, res, next);
+  if (!fs.existsSync(distDir)) return next();
+  const cleanPath = req.path.replace(/\/+$/, '');
+  if (cleanPath && !path.extname(cleanPath)) {
+    const htmlCandidate = path.join(distDir, `${cleanPath}.html`);
+    if (htmlCandidate.startsWith(distDir) && fs.existsSync(htmlCandidate) && fs.statSync(htmlCandidate).isFile()) {
+      return res.sendFile(htmlCandidate);
+    }
   }
-  next();
+  return express.static(distDir, {
+    index: 'index.html',
+    extensions: ['html'],
+    dotfiles: 'allow',
+    redirect: false,
+  })(req, res, next);
 });
 
-app.use(express.static(__dirname, { index: 'index.html', extensions: ['html'], dotfiles: 'allow' }));
+app.use(express.static(__dirname, { index: 'index.html', extensions: ['html'], dotfiles: 'allow', redirect: false }));
 
 app.use((req, res) => {
   const dist404 = path.join(distDir, '404.html');

@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { allBlogPosts, scheduledPosts } from './content/all-posts.mjs';
+import { projectCaseStudies } from './content/projects-data.mjs';
 import {
   SITE_URL,
   escapeHtml,
@@ -9,6 +10,7 @@ import {
   renderBlogCardMedia,
   renderBlogPostHtml,
 } from './scripts/render-blog.mjs';
+import { renderProjectCaseStudyHtml } from './scripts/render-project.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.join(__dirname, 'dist');
@@ -304,7 +306,8 @@ function normalizeCleanUrls(html, fileName = '') {
       /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-9732LMLE6S"><\/script>\s*<script>[\s\S]*?gtag\('config',\s*'G-9732LMLE6S'\);\s*<\/script>/g,
       DEFERRED_GTAG
     )
-    .replace(/site\.js\?v=\d+/g, 'site.js?v=12');
+    .replace(/src="(?:\/)?site\.js\?v=\d+"/g, 'src="/site.js?v=13"')
+    .replace(/(src|srcset)="src\/assets\//g, '$1="/src/assets/');
 
   const headInject = [];
   if (!/name="application-name"/i.test(out)) {
@@ -331,11 +334,23 @@ function normalizeCleanUrls(html, fileName = '') {
     out = out.replace(/<\/head>/i, `${headInject.join('')}</head>`);
   }
 
-  if (/<\/footer>/i.test(out) && !out.includes('data-consent-open')) {
-    out = out.replace(
-      /<\/div><\/div><\/footer>/i,
-      '<a href="/sitemap">HTML Sitemap</a><button type="button" class="footer-consent-btn" data-consent-open>Cookie Settings</button></div></div></footer>'
-    );
+  if (/<\/footer>/i.test(out)) {
+    out = out.replace(/<footer>[\s\S]*?<\/footer>/i, (footerHtml) => {
+      let f = footerHtml;
+      if (!f.includes('href="/how-i-work"')) {
+        f = f.replace(
+          /<a href="\/blogs">Blogs<\/a>/i,
+          '<a href="/blogs">Blogs</a><a href="/how-i-work">How I Work</a><a href="/testimonials">Testimonials</a>'
+        );
+      }
+      if (!f.includes('data-consent-open')) {
+        f = f.replace(
+          /<\/div><\/div><\/footer>/i,
+          '<a href="/privacy-policy">Privacy Policy</a><a href="/terms">Project Terms</a><a href="/sitemap">HTML Sitemap</a><button type="button" class="footer-consent-btn" data-consent-open>Cookie Settings</button></div></div></footer>'
+        );
+      }
+      return f;
+    });
   }
 
   out = injectAvifSources(out);
@@ -513,9 +528,21 @@ for (const post of publishedPosts) {
   }
 }
 
+const projectsOutDir = path.join(outDir, 'projects');
+fs.mkdirSync(projectsOutDir, { recursive: true });
+for (const project of projectCaseStudies) {
+  const destPath = path.join(projectsOutDir, `${project.slug}.html`);
+  const renderedHtml = normalizeCleanUrls(
+    renderProjectCaseStudyHtml(project, projectCaseStudies, inlineStyleTag),
+    `projects/${project.slug}.html`
+  );
+  fs.writeFileSync(destPath, renderedHtml, 'utf8');
+}
+
 const coreSitemapPages = [
   { url: `${SITE_URL}/`, file: 'index.html', dynamicWithBlogs: true },
   { url: `${SITE_URL}/about`, file: 'about.html' },
+  { url: `${SITE_URL}/how-i-work`, file: 'how-i-work.html' },
   { url: `${SITE_URL}/services`, file: 'services.html' },
   { url: `${SITE_URL}/pricing`, file: 'pricing.html' },
   { url: `${SITE_URL}/agency-partner`, file: 'agency-partner.html' },
@@ -531,8 +558,15 @@ const coreSitemapPages = [
   { url: `${SITE_URL}/shopify-developer-mumbai`, file: 'shopify-developer-mumbai.html' },
   { url: `${SITE_URL}/shopify-developer-delhi`, file: 'shopify-developer-delhi.html' },
   { url: `${SITE_URL}/projects`, file: 'projects.html' },
+  ...projectCaseStudies.map((p) => ({
+    url: `${SITE_URL}/projects/${p.slug}`,
+    file: 'content/projects-data.mjs',
+  })),
+  { url: `${SITE_URL}/testimonials`, file: 'testimonials.html' },
   { url: `${SITE_URL}/contact`, file: 'contact.html' },
   { url: `${SITE_URL}/blogs`, file: 'blogs.html', dynamicWithBlogs: true },
+  { url: `${SITE_URL}/privacy-policy`, file: 'privacy-policy.html' },
+  { url: `${SITE_URL}/terms`, file: 'terms.html' },
   { url: `${SITE_URL}/sitemap`, file: 'sitemap.html', dynamicWithBlogs: true },
 ];
 
@@ -641,9 +675,13 @@ const llmsTxt = `# My WorkShop — Freelance Shopify & WordPress Developer (Jish
 - [WordPress & WooCommerce Developer](${SITE_URL}/wordpress-developer-india): Custom WordPress business websites and WooCommerce stores for small businesses and agencies.
 - [Shopify Speed Optimization](${SITE_URL}/shopify-speed-optimization): Script cleanup, image and font tuning, and Liquid performance improvements for ₹3,000–₹5,000 (about US$36–$60).
 - [Hire a Shopify Developer from India](${SITE_URL}/hire-shopify-developer-india): Global guide for US, UK, Europe, UAE, and Australia agencies and founders hiring a solo freelance Shopify developer from India.
-- [Projects & Case Studies](${SITE_URL}/projects): Direct and white-label portfolio case studies across beauty, ethnic wear, outdoor gear, gifting, and fashion.
-- [About Jishnu](${SITE_URL}/about): Background, solo freelancer working process, tools, time-zone overlap, and LinkedIn profile.
-- [Contact](${SITE_URL}/contact): Direct email, WhatsApp, phone call options, reply times (10 minutes to 5 hours), and what to send in a project brief.
+- [Projects & Case Studies](${SITE_URL}/projects): Direct and white-label portfolio index with dedicated case studies at /projects/unmaya-beauty, /projects/sarvam-sari, /projects/the-pret-co, /projects/sozni-store, /projects/tenzy-club, /projects/trekkamp, /projects/artpetika, and /projects/smile-bridge.
+- [About Jishnu](${SITE_URL}/about): Background, solo freelancer story, timeline, tools, values, and LinkedIn profile.
+- [How I Work](${SITE_URL}/how-i-work): Communication cadence, global time-zone overlap, tools, written handover checklist, and sample project brief.
+- [Testimonials & Verification](${SITE_URL}/testimonials): Client verification page linking to live stores and LinkedIn recommendations (zero fabricated reviews).
+- [Contact](${SITE_URL}/contact): Direct email/WhatsApp quote form, phone call options, reply times (10 minutes to 5 hours), and global time-zone overlap table.
+- [Privacy Policy](${SITE_URL}/privacy-policy): Plain-English privacy and analytics consent policy (flagged for lawyer review).
+- [Terms & Project Terms](${SITE_URL}/terms): Scope, 50/50 payment milestones, 2–3 revisions, ownership, NDA confidentiality, and refunds (flagged for lawyer review).
 - [Shopify vs WooCommerce Comparison](${SITE_URL}/shopify-vs-woocommerce-india): Side-by-side comparison of Shopify and WooCommerce costs, maintenance, and workflows.
 - [Shopify Store Cost Calculator](${SITE_URL}/shopify-cost-calculator): Interactive estimator showing build scope options from ₹15,000 (about US$180) to ₹25,000 (about US$300).
 - [COD vs Prepaid RTO Profit Calculator](${SITE_URL}/cod-rto-profit-calculator): Interactive calculator to model return-to-origin costs and prepaid incentive scenarios with your own numbers.
