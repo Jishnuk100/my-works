@@ -17,6 +17,7 @@ li.forEach((l,i)=>l.classList.toggle('on',p>(i/li.length)-.02));
 }
 };
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
 const R={s:['Shopify is likely your best fit.','A custom ready-to-order Shopify store costs ₹15,000 (about US$180) to ₹25,000 (about US$300) and typically takes about 7 days to launch.','Hi Jishnu, I would like a free quote for a Shopify store.'],w:['WordPress or WooCommerce fits well.','A ready-to-order WordPress business website or WooCommerce store costs ₹15,000 (about US$180) to ₹25,000 (about US$300), and single landing pages cost ₹3,000 to ₹8,000.','Hi Jishnu, I would like a free quote for a WordPress website.'],a:['White-label agency partnership fits well.','Send your scope and Figma files. I sign an NDA, join client meetings as your teammate, and deliver builds for ₹15,000 (about US$180) to ₹25,000 (about US$300).','Hi Jishnu, I run an agency and want to share a project brief.']};
 document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.opts button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const d=R[b.dataset.k];
 track('fit_quiz_select',{selection:b.dataset.k,page_path:location.pathname});
@@ -383,6 +384,124 @@ rtoTrackTimer=setTimeout(()=>{track('calculator_use',{calculator_name:'cod_rto_p
 }));
 updateRto();
 }
+const bb=$('#brief-builder');
+if(bb){
+const out=$('#brief-output'),waLink=$('#brief-wa'),emLink=$('#brief-email');
+const updateBrief=()=>{
+const pick=g=>bb.querySelector('[data-bgroup="'+g+'"] .calc-opt[aria-pressed="true"]')?.dataset.val||'';
+const feats=[...bb.querySelectorAll('[data-bgroup="features"] .calc-opt[aria-pressed="true"]')].map(b=>b.dataset.val).filter(Boolean);
+const name=($('#bb-name')?.value||'').trim();
+const region=($('#bb-region')?.value||'').trim();
+const url=($('#bb-url')?.value||'').trim();
+const notes=($('#bb-notes')?.value||'').trim();
+const lines=[
+'PROJECT BRIEF — MY WORKSHOP (JISHNU)',
+'------------------------------------',
+'Client Type: '+pick('client'),
+'Platform / Scope: '+pick('platform'),
+'Design Status: '+pick('design'),
+'Catalogue / Size: '+pick('catalog'),
+'Key Features: '+(feats.length?feats.join(', '):'Standard setup')
+];
+if(name)lines.push('Name / Brand / Agency: '+name);
+if(region)lines.push('Country / Time Zone: '+region);
+if(url)lines.push('Website / Figma / Reference: '+url);
+if(notes)lines.push('Timeline / Notes: '+notes);
+lines.push('------------------------------------');
+lines.push('Hi Jishnu, please confirm fixed price (₹15,000–₹25,000 cap for full builds) and earliest start date.');
+const text=lines.join('\n');
+if(out)out.textContent=text;
+if(waLink)waLink.href='https://wa.me/'+W+'?text='+encodeURIComponent(text);
+if(emLink)emLink.href='mailto:jishnuk100@gmail.com?subject='+encodeURIComponent('Project Brief — '+(name||pick('platform')))+'&body='+encodeURIComponent(text);
+};
+bb.querySelectorAll('[data-bgroup]').forEach(group=>{
+const multi=group.dataset.multi==='true';
+group.querySelectorAll('.calc-opt').forEach(btn=>{
+btn.onclick=()=>{
+if(multi){btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-pressed')!=='true'))}
+else{group.querySelectorAll('.calc-opt').forEach(o=>o.setAttribute('aria-pressed',String(o===btn)))}
+updateBrief();
+track('calculator_use',{calculator_name:'project_brief_builder',group:group.dataset.bgroup||'',value:btn.dataset.val||'',page_path:location.pathname});
+};
+});
+});
+bb.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',updateBrief));
+updateBrief();
+}
+const fva=$('#fva-calc');
+if(fva){
+const RATE=83.33;
+let cur='INR';
+const fmtMoney=inr=>cur==='USD'?'US$'+Math.round(inr/RATE).toLocaleString('en-US'):fmtInr(inr);
+const syms=[...fva.querySelectorAll('.fva-sym')];
+const inBuild=$('#fva-agency-build'),inDays=$('#fva-agency-days'),inRet=$('#fva-agency-retainer'),inApps=$('#fva-apps');
+const elDiff=$('#fva-diff'),elAgYr=$('#fva-agency-yr'),elMwYr=$('#fva-mw-yr'),elTime=$('#fva-time'),elList=$('#fva-breakdown'),elWa=$('#fva-wa');
+const updateFva=()=>{
+const mult=cur==='USD'?RATE:1;
+const agBuildInr=Math.max(0,Number(inBuild?.value||0))*mult;
+const agDays=Math.max(1,Number(inDays?.value||35));
+const agRetInr=Math.max(0,Number(inRet?.value||0))*mult;
+const appsInr=Math.max(0,Number(inApps?.value||0))*mult;
+const tierBtn=fva.querySelector('[data-fvagroup="tier"] .calc-opt[aria-pressed="true"]');
+const maintBtn=fva.querySelector('[data-fvagroup="maint"] .calc-opt[aria-pressed="true"]');
+const mwBuildInr=Number(tierBtn?.dataset.inr||20000);
+const mwDays=Number(tierBtn?.dataset.days||8);
+const mwMaintInr=Number(maintBtn?.dataset.maint||0);
+const agYear1=agBuildInr+agRetInr*12+appsInr*12;
+const mwYear1=mwBuildInr+mwMaintInr*12;
+const diffInr=agYear1-mwYear1;
+const daysFaster=agDays-mwDays;
+if(elDiff)elDiff.textContent=(diffInr>=0?fmtMoney(diffInr)+' lower':fmtMoney(Math.abs(diffInr))+' higher');
+if(elAgYr)elAgYr.textContent=fmtMoney(agYear1);
+if(elMwYr)elMwYr.textContent=fmtMoney(mwYear1);
+if(elTime){
+elTime.textContent=daysFaster>0
+?'Modeled launch timeline is roughly '+daysFaster+' days faster ('+mwDays+' days vs '+agDays+' days entered).'
+:'Compare both quotes side by side based on your own agency timeline ('+agDays+' days vs ~'+mwDays+' days).';
+}
+if(elList){
+elList.textContent='';
+[
+'Entered agency build + 12-mo retainer: '+fmtMoney(agBuildInr+agRetInr*12),
+'Entered paid apps avoided (12 mo): '+fmtMoney(appsInr*12),
+'My WorkShop fixed build: '+fmtMoney(mwBuildInr)+' (50/50 payment)',
+'My WorkShop optional maintenance (12 mo): '+fmtMoney(mwMaintInr*12)
+].forEach(txt=>{const li=document.createElement('li');li.textContent=txt;elList.appendChild(li)});
+}
+if(elWa){
+const msg='Hi Jishnu, I used your Freelancer vs Agency Cost Calculator:\n- Entered Agency Year-1 Total: '+fmtMoney(agYear1)+'\n- My WorkShop Year-1 Total: '+fmtMoney(mwYear1)+'\n- Selected Build: '+fmtMoney(mwBuildInr)+' (~'+mwDays+' days)\nCan we review my store scope?';
+elWa.href='https://wa.me/'+W+'?text='+encodeURIComponent(msg);
+}
+};
+fva.querySelectorAll('[data-fvagroup="currency"] .calc-opt').forEach(btn=>{
+btn.onclick=()=>{
+const nextCur=btn.dataset.cur||'INR';
+if(nextCur===cur)return;
+const factor=nextCur==='USD'?(1/RATE):RATE;
+[inBuild,inRet,inApps].forEach(inp=>{if(inp)inp.value=String(Math.round(Number(inp.value||0)*factor))});
+cur=nextCur;
+syms.forEach(s=>{s.textContent=cur==='USD'?'US$':'₹'});
+fva.querySelectorAll('[data-fvagroup="currency"] .calc-opt').forEach(o=>o.setAttribute('aria-pressed',String(o===btn)));
+updateFva();
+track('calculator_use',{calculator_name:'freelancer_vs_agency_calculator',group:'currency',value:cur,page_path:location.pathname});
+};
+});
+fva.querySelectorAll('[data-fvagroup="tier"] .calc-opt,[data-fvagroup="maint"] .calc-opt').forEach(btn=>{
+btn.onclick=()=>{
+const grp=btn.closest('[data-fvagroup]');
+grp.querySelectorAll('.calc-opt').forEach(o=>o.setAttribute('aria-pressed',String(o===btn)));
+updateFva();
+track('calculator_use',{calculator_name:'freelancer_vs_agency_calculator',group:grp.dataset.fvagroup||'',value:btn.dataset.inr||btn.dataset.maint||'',page_path:location.pathname});
+};
+});
+let fvaTimer=0;
+fva.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{
+updateFva();
+clearTimeout(fvaTimer);
+fvaTimer=setTimeout(()=>{track('calculator_use',{calculator_name:'freelancer_vs_agency_calculator',field:inp.id||'',page_path:location.pathname})},700);
+}));
+updateFva();
+}
 document.addEventListener('click',e=>{
 const a=e.target.closest('a');
 if(!a)return;
@@ -393,6 +512,12 @@ track('calculator_use',{calculator_name:'shopify_cost_calculator',action:'send_e
 }
 if(a.id==='rto-wa'){
 track('calculator_use',{calculator_name:'cod_rto_profit_calculator',action:'send_estimate',monthly_rto_loss:$('#rto-loss')?.textContent||'',page_path:location.pathname});
+}
+if(a.id==='brief-wa'||a.id==='brief-email'){
+track('calculator_use',{calculator_name:'project_brief_builder',action:a.id,page_path:location.pathname});
+}
+if(a.id==='fva-wa'){
+track('calculator_use',{calculator_name:'freelancer_vs_agency_calculator',action:'send_comparison',page_path:location.pathname});
 }
 if(href.includes('wa.me')){
 track('whatsapp_click',{link_text:label,page_path:location.pathname});

@@ -1,0 +1,96 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+4 0 obj
+<< /Length 3442 >>
+stream
+0.05 0.06 0.08 rg
+0 806 595 36 re f
+1 1 1 rg
+BT /F2 10 Tf 50 818 Td (MY WORKSHOP  |  FREE SHOPIFY & AGENCY RESOURCE) Tj ET
+0.83 0.69 0.22 rg
+BT /F1 9 Tf 370 818 Td (my-work-shop.vercel.app/resources) Tj ET
+0.1 0.1 0.12 rg
+BT /F2 20 Tf 50 785 Td (Figma-to-Shopify Developer Handoff Checklist) Tj ET
+0.35 0.37 0.42 rg
+BT /F1 10.5 Tf 50 761 Td (Prepare agency or founder Figma files cleanly so Liquid conversion runs smoothly) Tj ET
+0.35 0.37 0.42 rg
+BT /F1 10.5 Tf 50 746 Td (with zero guesswork and faster turnaround.) Tj ET
+0.85 0.85 0.88 RG 0.8 w
+50 725 m 545 725 l S
+0.05 0.06 0.08 rg
+BT /F2 13 Tf 50 705 Td (1. Artboards, Breakpoints & Page States) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 687 Td ([ ]  Include both Desktop \(1440px\) and Mobile \(390px\) frames for every unique template:) Tj ET
+BT /F1 10 Tf 54 673 Td (      Home, Collection, Product, Cart Drawer, and Landing Pages.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 656 Td ([ ]  Design empty, hover, active, and error states \(sold-out variant, empty cart,) Tj ET
+BT /F1 10 Tf 54 642 Td (      announcement bar, mobile menu drawer\).) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 625 Td ([ ]  Label frames clearly by Shopify template name and remove outdated draft pages from) Tj ET
+BT /F1 10 Tf 54 611 Td (      the handoff page.) Tj ET
+0.05 0.06 0.08 rg
+BT /F2 13 Tf 50 586 Td (2. Design Tokens, Typography & Media) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 568 Td ([ ]  Confirm font families \(Google Fonts or licensed custom .woff2 webfont files) Tj ET
+BT /F1 10 Tf 54 554 Td (      supplied upfront\).) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 537 Td ([ ]  List hex codes for backgrounds, body copy, headings, borders, primary buttons, and) Tj ET
+BT /F1 10 Tf 54 523 Td (      sale/error states.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 506 Td ([ ]  Ensure all product photos, hero banners, and brand icons are finalized \(or clearly) Tj ET
+BT /F1 10 Tf 54 492 Td (      mark placeholder slots\).) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 475 Td ([ ]  Provide SVG icons cleanly flattened without unexpanded strokes or hidden clipped) Tj ET
+BT /F1 10 Tf 54 461 Td (      layers.) Tj ET
+0.05 0.06 0.08 rg
+BT /F2 13 Tf 50 436 Td (3. Shopify OS 2.0 Section & Dynamic Behavior Notes) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 418 Td ([ ]  Mark which blocks must be merchant-editable in Shopify Theme Customizer \(text,) Tj ET
+BT /F1 10 Tf 54 404 Td (      images, links, colors, toggle visibility\).) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 387 Td ([ ]  Flag dynamic product data needs: color swatches, metafields \(size chart,) Tj ET
+BT /F1 10 Tf 54 373 Td (      ingredients, fabric care\), or native bundle offers.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 356 Td ([ ]  Specify which third-party apps \(reviews, WhatsApp, subscriptions, search\) must be) Tj ET
+BT /F1 10 Tf 54 342 Td (      styled to match the Figma UI.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 325 Td ([ ]  Confirm header mega-menu structure and footer column links before Liquid coding) Tj ET
+BT /F1 10 Tf 54 311 Td (      begins.) Tj ET
+0.94 0.94 0.96 rg
+50 252 495 40 re f
+0.1 0.1 0.12 rg
+BT /F2 9.5 Tf 62 274 Td (Prepared by Jishnu, My WorkShop (Kochi, Kerala, India - IST)) Tj ET
+0.3 0.33 0.38 rg
+BT /F1 9 Tf 62 260 Td (Store builds: INR 15,000-25,000 | Email: jishnuk100@gmail.com | WhatsApp: +91 77367 34778) Tj ET
+0.45 0.48 0.54 rg
+BT /F1 8.5 Tf 50 28 Td (My WorkShop - Free Checklist (No Email Gate)  |  Page 1 of 1) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Type /Catalog /Pages 3 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000211 00000 n 
+0000003705 00000 n 
+0000003841 00000 n 
+trailer
+<< /Size 7 /Root 6 0 R >>
+startxref
+3890
+%%EOF

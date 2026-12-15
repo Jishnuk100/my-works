@@ -11,9 +11,16 @@ import {
   renderBlogPostHtml,
 } from './scripts/render-blog.mjs';
 import { renderProjectCaseStudyHtml } from './scripts/render-project.mjs';
+import { renderLandingPageHtml } from './scripts/render-landing.mjs';
+import { generateAllResourcePdfs } from './scripts/generate-pdfs.mjs';
+import { phase4ServicePages } from './content/phase4-services.mjs';
+import { phase4CountryPages } from './content/phase4-countries.mjs';
+import { phase4IndustryPages } from './content/phase4-industries.mjs';
+import { phase4DecisionPages } from './content/phase4-decisions.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.join(__dirname, 'dist');
+generateAllResourcePdfs();
 
 const GRACE_WINDOW_MS = 15 * 60 * 1000;
 const nowMs = process.env.PUBLISH_AT ? Date.parse(process.env.PUBLISH_AT) : Date.now();
@@ -340,7 +347,7 @@ function normalizeCleanUrls(html, fileName = '') {
       if (!f.includes('href="/how-i-work"')) {
         f = f.replace(
           /<a href="\/blogs">Blogs<\/a>/i,
-          '<a href="/blogs">Blogs</a><a href="/how-i-work">How I Work</a><a href="/testimonials">Testimonials</a>'
+          '<a href="/blogs">Blogs</a><a href="/how-i-work">How I Work</a><a href="/resources">Resources</a><a href="/faq">FAQ</a><a href="/glossary">Glossary</a><a href="/testimonials">Testimonials</a>'
         );
       }
       if (!f.includes('data-consent-open')) {
@@ -552,6 +559,23 @@ for (const project of projectCaseStudies) {
   fs.writeFileSync(destPath, renderedHtml, 'utf8');
 }
 
+const phase4ModularPages = [
+  ...phase4ServicePages.map((p) => ({ page: p, sourceFile: 'content/phase4-services.mjs' })),
+  ...phase4CountryPages.map((p) => ({ page: p, sourceFile: 'content/phase4-countries.mjs' })),
+  ...phase4IndustryPages.map((p) => ({ page: p, sourceFile: 'content/phase4-industries.mjs' })),
+  ...phase4DecisionPages.map((p) => ({ page: p, sourceFile: 'content/phase4-decisions.mjs' })),
+];
+
+for (const { page } of phase4ModularPages) {
+  const fileName = `${page.slug}.html`;
+  const destPath = path.join(outDir, fileName);
+  const renderedHtml = normalizeCleanUrls(
+    renderLandingPageHtml(page, inlineStyleTag),
+    fileName
+  );
+  fs.writeFileSync(destPath, renderedHtml, 'utf8');
+}
+
 const coreSitemapPages = [
   { url: `${SITE_URL}/`, file: 'index.html', dynamicWithBlogs: true },
   { url: `${SITE_URL}/about`, file: 'about.html' },
@@ -564,6 +588,15 @@ const coreSitemapPages = [
   { url: `${SITE_URL}/shopify-speed-optimization`, file: 'shopify-speed-optimization.html' },
   { url: `${SITE_URL}/hire-shopify-developer-india`, file: 'hire-shopify-developer-india.html' },
   { url: `${SITE_URL}/shopify-vs-woocommerce-india`, file: 'shopify-vs-woocommerce-india.html' },
+  ...phase4ModularPages.map(({ page, sourceFile }) => ({
+    url: `${SITE_URL}/${page.slug}`,
+    file: sourceFile,
+  })),
+  { url: `${SITE_URL}/resources`, file: 'resources.html' },
+  { url: `${SITE_URL}/project-brief-builder`, file: 'project-brief-builder.html' },
+  { url: `${SITE_URL}/freelancer-vs-agency-calculator`, file: 'freelancer-vs-agency-calculator.html' },
+  { url: `${SITE_URL}/glossary`, file: 'glossary.html' },
+  { url: `${SITE_URL}/faq`, file: 'faq.html' },
   { url: `${SITE_URL}/shopify-cost-calculator`, file: 'shopify-cost-calculator.html' },
   { url: `${SITE_URL}/cod-rto-profit-calculator`, file: 'cod-rto-profit-calculator.html' },
   { url: `${SITE_URL}/shopify-developer-kochi`, file: 'shopify-developer-kochi.html' },
@@ -698,7 +731,16 @@ const llmsTxt = `# My WorkShop — Freelance Shopify & WordPress Developer (Jish
 - [Shopify vs WooCommerce Comparison](${SITE_URL}/shopify-vs-woocommerce-india): Side-by-side comparison of Shopify and WooCommerce costs, maintenance, and workflows.
 - [Shopify Store Cost Calculator](${SITE_URL}/shopify-cost-calculator): Interactive estimator showing build scope options from ₹15,000 (about US$180) to ₹25,000 (about US$300).
 - [COD vs Prepaid RTO Profit Calculator](${SITE_URL}/cod-rto-profit-calculator): Interactive calculator to model return-to-origin costs and prepaid incentive scenarios with your own numbers.
+- [Project-Brief Builder](${SITE_URL}/project-brief-builder): Interactive 2-minute brief generator that opens directly in email or WhatsApp.
+- [Freelancer vs Agency Cost Calculator](${SITE_URL}/freelancer-vs-agency-calculator): Compare any received agency quote and retainer against My WorkShop fixed builds over 12 months.
+- [Free Resources & PDF Checklists](${SITE_URL}/resources): Four instant no-gate PDF downloads (Shopify launch, Figma handoff, agency brief template, pre-launch QA).
+- [E-Commerce Glossary](${SITE_URL}/glossary): Plain-English definitions of Liquid, Online Store 2.0, white-label development, Figma to Shopify, COD, RTO, and WooCommerce.
+- [Central FAQ Hub](${SITE_URL}/faq): Grouped answers covering pricing, 50/50 payments, timelines, NDAs, migrations, and global time zones.
 - [HTML Sitemap](${SITE_URL}/sitemap): Human-readable directory of every page, service, calculator, city page, and published guide on My WorkShop.
+
+## Additional Services, Industries, Countries & Comparisons
+
+${phase4ModularPages.map(({ page }) => `- [${page.h1}](${SITE_URL}/${page.slug}): ${page.metaDescription}`).join('\n')}
 
 ## Local City Pages (India)
 

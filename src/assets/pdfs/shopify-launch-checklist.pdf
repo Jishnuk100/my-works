@@ -1,0 +1,137 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+4 0 obj
+<< /Length 4420 >>
+stream
+0.05 0.06 0.08 rg
+0 806 595 36 re f
+1 1 1 rg
+BT /F2 10 Tf 50 818 Td (MY WORKSHOP  |  FREE SHOPIFY & AGENCY RESOURCE) Tj ET
+0.83 0.69 0.22 rg
+BT /F1 9 Tf 370 818 Td (my-work-shop.vercel.app/resources) Tj ET
+0.1 0.1 0.12 rg
+BT /F2 20 Tf 50 785 Td (Shopify Store Launch Checklist) Tj ET
+0.35 0.37 0.42 rg
+BT /F1 10.5 Tf 50 761 Td (A practical pre-launch and go-live checklist used by My WorkShop for direct D2C) Tj ET
+0.35 0.37 0.42 rg
+BT /F1 10.5 Tf 50 746 Td (stores and white-label agency launches.) Tj ET
+0.85 0.85 0.88 RG 0.8 w
+50 725 m 545 725 l S
+0.05 0.06 0.08 rg
+BT /F2 13 Tf 50 705 Td (1. Store Settings, Domain & Payments) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 687 Td ([ ]  Connect primary custom domain and verify SSL certificate is active with no) Tj ET
+BT /F1 10 Tf 54 673 Td (      mixed-content warnings.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 656 Td ([ ]  Configure store currency, timezone, unit system, and legal business details in) Tj ET
+BT /F1 10 Tf 54 642 Td (      Shopify Settings.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 625 Td ([ ]  Enable live payment gateways \(UPI, Cards, Netbanking, PayPal/Stripe as applicable\)) Tj ET
+BT /F1 10 Tf 54 611 Td (      and run one real low-value test order + refund.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 594 Td ([ ]  Configure COD rules or prepaid incentives cleanly if shipping within India or) Tj ET
+BT /F1 10 Tf 54 580 Td (      COD-heavy regions.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 563 Td ([ ]  Set up shipping zones, flat/weight/free-shipping thresholds, and tax display) Tj ET
+BT /F1 10 Tf 54 549 Td (      preferences.) Tj ET
+0.05 0.06 0.08 rg
+BT /F2 13 Tf 50 524 Td (2. Catalogue, Collections & Product Pages) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 506 Td ([ ]  Verify all product titles, descriptions, SKUs, inventory counts, variants, and) Tj ET
+BT /F1 10 Tf 54 492 Td (      compare-at prices.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 475 Td ([ ]  Check every collection filter, sort order, and pagination link on both desktop and) Tj ET
+BT /F1 10 Tf 54 461 Td (      mobile.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 444 Td ([ ]  Confirm product images load cleanly with consistent aspect ratios and descriptive) Tj ET
+BT /F1 10 Tf 54 430 Td (      alt text.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 413 Td ([ ]  Test add-to-cart, variant switching, quantity updates, and cart drawer) Tj ET
+BT /F1 10 Tf 54 399 Td (      calculations on mobile.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 382 Td ([ ]  Verify size charts, care guides, or ingredient accordions open smoothly without) Tj ET
+BT /F1 10 Tf 54 368 Td (      page jump.) Tj ET
+0.05 0.06 0.08 rg
+BT /F2 13 Tf 50 343 Td (3. Policies, Notifications & Customer Trust) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 325 Td ([ ]  Publish Privacy Policy, Refund & Return Policy, Shipping Policy, and Terms of) Tj ET
+BT /F1 10 Tf 54 311 Td (      Service in Settings > Policies and footer.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 294 Td ([ ]  Customize order confirmation, shipping update, and refund email templates with) Tj ET
+BT /F1 10 Tf 54 280 Td (      your store logo and reply-to address.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 263 Td ([ ]  Test Contact page form submission and confirm support email / WhatsApp link routes) Tj ET
+BT /F1 10 Tf 54 249 Td (      to the right inbox.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 232 Td ([ ]  Remove storefront password protection right before launch and verify public) Tj ET
+BT /F1 10 Tf 54 218 Td (      browsing in an incognito window.) Tj ET
+0.05 0.06 0.08 rg
+BT /F2 13 Tf 50 193 Td (4. Technical SEO, Analytics & Speed Hygiene) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 175 Td ([ ]  Verify unique <title> and meta description on Home, Collections, top Products,) Tj ET
+BT /F1 10 Tf 54 161 Td (      About, and Policy pages.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 144 Td ([ ]  Confirm single H1 per page, clean navigation breadcrumbs, and working) Tj ET
+BT /F1 10 Tf 54 130 Td (      /sitemap.xml.) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 113 Td ([ ]  Connect Google Search Console, GA4, and Meta/Google ad pixels via Shopify native) Tj ET
+BT /F1 10 Tf 54 99 Td (      channels \(avoiding duplicate scripts\).) Tj ET
+0.18 0.2 0.24 rg
+BT /F1 10 Tf 54 82 Td ([ ]  Remove unused apps and leftover theme snippet injections before go-live.) Tj ET
+0.45 0.48 0.54 rg
+BT /F1 8.5 Tf 50 28 Td (My WorkShop - Free Checklist (No Email Gate)  |  Page 1 of 2) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 614 >>
+stream
+0.05 0.06 0.08 rg
+0 806 595 36 re f
+1 1 1 rg
+BT /F2 10 Tf 50 818 Td (MY WORKSHOP  |  FREE SHOPIFY & AGENCY RESOURCE) Tj ET
+0.83 0.69 0.22 rg
+BT /F1 9 Tf 370 818 Td (my-work-shop.vercel.app/resources) Tj ET
+0.1 0.1 0.12 rg
+0.94 0.94 0.96 rg
+50 751 495 40 re f
+0.1 0.1 0.12 rg
+BT /F2 9.5 Tf 62 773 Td (Prepared by Jishnu, My WorkShop (Kochi, Kerala, India - IST)) Tj ET
+0.3 0.33 0.38 rg
+BT /F1 9 Tf 62 759 Td (Store builds: INR 15,000-25,000 | Email: jishnuk100@gmail.com | WhatsApp: +91 77367 34778) Tj ET
+0.45 0.48 0.54 rg
+BT /F1 8.5 Tf 50 28 Td (My WorkShop - Free Checklist (No Email Gate)  |  Page 2 of 2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Type /Catalog /Pages 3 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000217 00000 n 
+0000004689 00000 n 
+0000004825 00000 n 
+0000005490 00000 n 
+0000005626 00000 n 
+trailer
+<< /Size 9 /Root 8 0 R >>
+startxref
+5675
+%%EOF
