@@ -40,7 +40,32 @@
 - [Shopify vs WooCommerce Comparison](https://my-work-shop.vercel.app/shopify-vs-woocommerce-india): Side-by-side comparison of Shopify and WooCommerce costs, maintenance, and workflows.
 - [Shopify Store Cost Calculator](https://my-work-shop.vercel.app/shopify-cost-calculator): Interactive estimator showing build scope options from ₹15,000 (about US$180) to ₹25,000 (about US$300).
 - [COD vs Prepaid RTO Profit Calculator](https://my-work-shop.vercel.app/cod-rto-profit-calculator): Interactive calculator to model return-to-origin costs and prepaid incentive scenarios with your own numbers.
+- [Project-Brief Builder](https://my-work-shop.vercel.app/project-brief-builder): Interactive 2-minute brief generator that opens directly in email or WhatsApp.
+- [Freelancer vs Agency Cost Calculator](https://my-work-shop.vercel.app/freelancer-vs-agency-calculator): Compare any received agency quote and retainer against My WorkShop fixed builds over 12 months.
+- [Free Resources & PDF Checklists](https://my-work-shop.vercel.app/resources): Four instant no-gate PDF downloads (Shopify launch, Figma handoff, agency brief template, pre-launch QA).
+- [E-Commerce Glossary](https://my-work-shop.vercel.app/glossary): Plain-English definitions of Liquid, Online Store 2.0, white-label development, Figma to Shopify, COD, RTO, and WooCommerce.
+- [Central FAQ Hub](https://my-work-shop.vercel.app/faq): Grouped answers covering pricing, 50/50 payments, timelines, NDAs, migrations, and global time zones.
 - [HTML Sitemap](https://my-work-shop.vercel.app/sitemap): Human-readable directory of every page, service, calculator, city page, and published guide on My WorkShop.
+
+## Additional Services, Industries, Countries & Comparisons
+
+- [Shopify migration from WooCommerce, Wix & Magento](https://my-work-shop.vercel.app/shopify-migration): Migrate WooCommerce, Wix, or Magento to Shopify with 301 redirects and clean product import. Fixed ₹15,000–₹25,000 by Jishnu.
+- [Shopify theme customisation in clean Liquid](https://my-work-shop.vercel.app/shopify-theme-customization): Custom Shopify OS 2.0 sections, PDP upgrades, and Dawn customisation in clean Liquid. ₹3,000–₹8,000 tasks or ₹15,000–₹25,000 builds.
+- [Shopify store redesign without losing SEO or live orders](https://my-work-shop.vercel.app/shopify-store-redesign): Redesign your Shopify store into a fast, mobile-first Online Store 2.0 theme without losing products or SEO URLs. Fixed ₹15,000–₹25,000.
+- [Shopify technical SEO setup for clean indexing](https://my-work-shop.vercel.app/shopify-seo-setup): Technical Shopify SEO: clean titles, meta tags, Product & FAQ JSON-LD schema, canonicals, and Search Console setup. Fixed ₹3,000–₹8,000.
+- [Shopify maintenance & ongoing support plans](https://my-work-shop.vercel.app/shopify-maintenance-plans): Ongoing Shopify & WordPress maintenance, banner swaps, Liquid tweaks, and bug fixes directly from Jishnu. Plans start from ₹5,000/month.
+- [Shopify bundles without paid monthly apps](https://my-work-shop.vercel.app/shopify-bundles-without-apps): Build Buy 2 Get 1, quantity breaks, and Frequently Bought Together Shopify bundles natively in Liquid—zero monthly bundle app fees.
+- [Freelance WooCommerce developer in India](https://my-work-shop.vercel.app/woocommerce-developer-india): Hire Jishnu, a freelance WooCommerce developer in India for custom WordPress stores, Razorpay/UPI & Stripe checkout. Fixed ₹15,000–₹25,000.
+- [Freelance Shopify developer for USA brands & agencies](https://my-work-shop.vercel.app/shopify-developer-usa): Hire Jishnu for US Shopify builds & white-label agency work. Fixed US$180–$300 (₹15k–₹25k), EST/PST overlap, NDA ready, ~7-day delivery.
+- [Freelance Shopify developer for UK brands & agencies](https://my-work-shop.vercel.app/shopify-developer-uk): Hire Jishnu, a solo Shopify developer with full UK morning overlap (GMT/BST). Fixed ₹15,000–₹25,000 (approx. £145–£240), NDA white-label ready.
+- [Freelance Shopify developer for UAE & Dubai brands](https://my-work-shop.vercel.app/shopify-developer-uae): Hire Jishnu, a solo Shopify developer just 1.5 hrs from Dubai (GST). Fixed ₹15,000–₹25,000 (approx. AED 660–1,100), ~7-day standard delivery.
+- [Freelance Shopify developer for Australia brands & agencies](https://my-work-shop.vercel.app/shopify-developer-australia): Hire Jishnu for Australian Shopify builds & white-label agency work. Smooth AEST/AEDT overlap, fixed ₹15,000–₹25,000 (approx. A$275–A$460).
+- [Shopify development for beauty & skincare brands](https://my-work-shop.vercel.app/shopify-for-beauty-brands): Custom Shopify stores for beauty & skincare brands: swatches, ingredient tabs, native routine bundles. Built Unmaya Beauty & Artpetika.
+- [Shopify development for fashion, apparel & handloom saree brands](https://my-work-shop.vercel.app/shopify-for-fashion-saree-brands): Custom Shopify stores for fashion & handloom saree brands: portrait galleries, size charts, fabric tabs. Built Sarvam Sari, The Pret Co & Sozni.
+- [Shopify development for early-stage D2C startups](https://my-work-shop.vercel.app/shopify-for-d2c-startups): Launch your D2C startup on Shopify in ~7 days for ₹15,000–₹25,000 (US$180–$300). Clean Liquid, zero app bloat, direct developer access.
+- [Shopify development for travel & outdoor gear brands](https://my-work-shop.vercel.app/shopify-for-travel-outdoor-brands): Custom Shopify stores for travel, camping & outdoor gear: spec tables, capacity filters, kit bundles. Built Trekkamp (white-label).
+- [Shopify vs WordPress: an honest developer comparison](https://my-work-shop.vercel.app/shopify-vs-wordpress): Honest developer comparison of Shopify vs WordPress (+ WooCommerce): setup cost, hosting, checkout, SEO, and when to choose each.
+- [Shopify vs Wix for e-commerce brands](https://my-work-shop.vercel.app/shopify-vs-wix): Compare Shopify vs Wix for e-commerce: storefront speed, checkout, Liquid control, scaling catalogues, and clean Wix-to-Shopify migration.
 
 ## Local City Pages (India)
 
@@ -53,6 +78,7 @@
 
 - [Blog Index](https://my-work-shop.vercel.app/blogs): Searchable library of practical Shopify, WordPress, and agency guides written by Jishnu.
 - [RSS Feed](https://my-work-shop.vercel.app/rss.xml): Auto-updating RSS 2.0 feed of published guides.
+- [Shopify vs WooCommerce: Honest Comparison of Cost, Speed, and Maintenance](https://my-work-shop.vercel.app/blog-shopify-vs-woocommerce-india): Compare Shopify vs WooCommerce build cost, hosting, speed, and maintenance. Both start at ₹15,000 (US$180). Honest guide by a developer who builds both.
 - [Shopify Payments, UPI, COD & Shipping Setup: Complete Practical Guide](https://my-work-shop.vercel.app/blog-shopify-payment-shipping-cod-india): Set up Shopify payments and shipping cleanly: Stripe, PayPal, Razorpay/Cashfree UPI, COD rules, Shiprocket zones, and pre-launch checkout testing.
 - [How to Launch a Shopify Store on a Realistic Budget Without Cutting Corners](https://my-work-shop.vercel.app/blog-start-d2c-brand-shopify-india-low-budget): Step-by-step guide to launching a Shopify store on a smart budget: ₹15k–₹25k (US$180–$300) build costs, lean catalogue tips, and mistakes to avoid.
 - [How to Work With a White-Label Shopify Developer for Your Agency](https://my-work-shop.vercel.app/blog-white-label-shopify-developer-india-agencies): Learn how agencies hire a white-label Shopify developer under NDA for ₹15,000–₹25,000 (US$180–$300). Fixed scope, client calls, and Figma handoff.

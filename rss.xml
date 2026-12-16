@@ -6,7 +6,16 @@
     <atom:link href="https://my-work-shop.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
     <description>Practical guides on Shopify development, WordPress and WooCommerce builds, Figma-to-Shopify conversion, speed optimization, and white-label agency partnerships by Jishnu in Kochi, Kerala, serving clients worldwide. Stores built for ₹15,000 (about US$180) to ₹25,000 (about US$300).</description>
     <language>en</language>
-    <lastBuildDate>Mon, 14 Dec 2026 21:18:51 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:34:56 GMT</lastBuildDate>
+    <item>
+      <title>Shopify vs WooCommerce: Honest Comparison of Cost, Speed, and Maintenance</title>
+      <link>https://my-work-shop.vercel.app/blog-shopify-vs-woocommerce-india</link>
+      <guid isPermaLink="true">https://my-work-shop.vercel.app/blog-shopify-vs-woocommerce-india</guid>
+      <pubDate>Tue, 15 Dec 2026 04:30:00 GMT</pubDate>
+      <author>jishnuk100@gmail.com (Jishnu)</author>
+      <category>Platform Comparison</category>
+      <description>Compare Shopify vs WooCommerce build cost, hosting, speed, and maintenance. Both start at ₹15,000 (US$180). Honest guide by a developer who builds both.</description>
+    </item>
     <item>
       <title>Shopify Payments, UPI, COD &amp; Shipping Setup: Complete Practical Guide</title>
       <link>https://my-work-shop.vercel.app/blog-shopify-payment-shipping-cod-india</link>
