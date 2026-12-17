@@ -78,6 +78,7 @@
 
 - [Blog Index](https://my-work-shop.vercel.app/blogs): Searchable library of practical Shopify, WordPress, and agency guides written by Jishnu.
 - [RSS Feed](https://my-work-shop.vercel.app/rss.xml): Auto-updating RSS 2.0 feed of published guides.
+- [How Digital Agencies Retain Clients and Start Retainers Faster With White-Label Shopify Builds](https://my-work-shop.vercel.app/blog-digital-marketing-agencies-upsell-shopify-clients): Discover how digital agencies retain accounts and start ad retainers faster using fixed-cost ₹15k–₹25k (US$180–$300) white-label Shopify builds.
 - [Figma to Shopify Conversion: Clean Process, Cost, and Handoff Checklist](https://my-work-shop.vercel.app/blog-figma-to-shopify-conversion-india): Turn Figma designs into clean, editable Shopify Online Store 2.0 Liquid themes for ₹15,000–₹25,000 (US$180–$300) in about 7 days. See the checklist.
 - [Shopify vs WooCommerce: Honest Comparison of Cost, Speed, and Maintenance](https://my-work-shop.vercel.app/blog-shopify-vs-woocommerce-india): Compare Shopify vs WooCommerce build cost, hosting, speed, and maintenance. Both start at ₹15,000 (US$180). Honest guide by a developer who builds both.
 - [Shopify Payments, UPI, COD & Shipping Setup: Complete Practical Guide](https://my-work-shop.vercel.app/blog-shopify-payment-shipping-cod-india): Set up Shopify payments and shipping cleanly: Stripe, PayPal, Razorpay/Cashfree UPI, COD rules, Shiprocket zones, and pre-launch checkout testing.
