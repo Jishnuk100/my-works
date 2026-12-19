@@ -6,7 +6,16 @@
     <atom:link href="https://my-work-shop.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
     <description>Practical guides on Shopify development, WordPress and WooCommerce builds, Figma-to-Shopify conversion, speed optimization, and white-label agency partnerships by Jishnu in Kochi, Kerala, serving clients worldwide. Stores built for ₹15,000 (about US$180) to ₹25,000 (about US$300).</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 10:41:06 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 10:12:26 GMT</lastBuildDate>
+    <item>
+      <title>How to Fix a Slow Shopify Store: Practical Mobile Speed and Core Web Vitals Guide</title>
+      <link>https://my-work-shop.vercel.app/blog-shopify-speed-optimization-guide</link>
+      <guid isPermaLink="true">https://my-work-shop.vercel.app/blog-shopify-speed-optimization-guide</guid>
+      <pubDate>Sat, 19 Dec 2026 04:30:00 GMT</pubDate>
+      <author>jishnuk100@gmail.com (Jishnu)</author>
+      <category>Performance &amp; Speed</category>
+      <description>Practical Shopify speed optimization guide: fix heavy hero images, orphaned app scripts, and layout shifts. Standalone service ₹3,000–₹5,000 (US$36–$60).</description>
+    </item>
     <item>
       <title>Moving From Instagram DMs and WhatsApp Orders to a Shopify Store: Practical Guide</title>
       <link>https://my-work-shop.vercel.app/blog-instagram-business-to-shopify-store-india</link>
