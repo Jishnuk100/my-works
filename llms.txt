@@ -78,6 +78,7 @@
 
 - [Blog Index](https://my-work-shop.vercel.app/blogs): Searchable library of practical Shopify, WordPress, and agency guides written by Jishnu.
 - [RSS Feed](https://my-work-shop.vercel.app/rss.xml): Auto-updating RSS 2.0 feed of published guides.
+- [How Indian Shopify Stores Reduce Cash on Delivery RTO Losses Without Hurting Checkout](https://my-work-shop.vercel.app/blog-shopify-cod-rto-reduction-india): Practical ways Indian Shopify stores lower Cash on Delivery RTO returns with Prepaid UPI incentives, COD rules, and checkout clarity. Read the guide.
 - [How to Hire a Freelance Shopify Developer in India Without Getting Burned](https://my-work-shop.vercel.app/blog-hire-shopify-developer-kerala-kochi): Learn how to vet and hire a freelance Shopify developer in India—live store checks, safe collaborator access, fixed pricing, and red flags to avoid.
 - [How to Fix a Slow Shopify Store: Practical Mobile Speed and Core Web Vitals Guide](https://my-work-shop.vercel.app/blog-shopify-speed-optimization-guide): Practical Shopify speed optimization guide: fix heavy hero images, orphaned app scripts, and layout shifts. Standalone service ₹3,000–₹5,000 (US$36–$60).
 - [Moving From Instagram DMs and WhatsApp Orders to a Shopify Store: Practical Guide](https://my-work-shop.vercel.app/blog-instagram-business-to-shopify-store-india): Turn your Instagram or WhatsApp shop into a clean Shopify store in about 7 days for ₹15,000–₹25,000 (US$180–$300). Step-by-step migration guide.
