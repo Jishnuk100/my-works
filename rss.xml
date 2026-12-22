@@ -6,7 +6,16 @@
     <atom:link href="https://my-work-shop.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
     <description>Practical guides on Shopify development, WordPress and WooCommerce builds, Figma-to-Shopify conversion, speed optimization, and white-label agency partnerships by Jishnu in Kochi, Kerala, serving clients worldwide. Stores built for ₹15,000 (about US$180) to ₹25,000 (about US$300).</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 12:05:24 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 11:52:03 GMT</lastBuildDate>
+    <item>
+      <title>GST, Invoices, and Tax Setup for Shopify Stores in India: Founder Guide</title>
+      <link>https://my-work-shop.vercel.app/blog-do-you-need-gst-for-shopify-india</link>
+      <guid isPermaLink="true">https://my-work-shop.vercel.app/blog-do-you-need-gst-for-shopify-india</guid>
+      <pubDate>Tue, 22 Dec 2026 04:30:00 GMT</pubDate>
+      <author>jishnuk100@gmail.com (Jishnu)</author>
+      <category>Compliance &amp; Setup</category>
+      <description>Plain-English overview of GST registration, HSN codes, tax-inclusive pricing, and invoice setup when launching a Shopify store in India.</description>
+    </item>
     <item>
       <title>How Indian Shopify Stores Reduce Cash on Delivery RTO Losses Without Hurting Checkout</title>
       <link>https://my-work-shop.vercel.app/blog-shopify-cod-rto-reduction-india</link>
