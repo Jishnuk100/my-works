@@ -6,7 +6,16 @@
     <atom:link href="https://my-work-shop.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
     <description>Practical guides on Shopify development, WordPress and WooCommerce builds, Figma-to-Shopify conversion, speed optimization, and white-label agency partnerships by Jishnu in Kochi, Kerala, serving clients worldwide. Stores built for ₹15,000 (about US$180) to ₹25,000 (about US$300).</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 11:40:58 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 11:46:28 GMT</lastBuildDate>
+    <item>
+      <title>Shopify SEO Checklist: Build Organic Search Traffic Without Relying Only on Ads</title>
+      <link>https://my-work-shop.vercel.app/blog-shopify-seo-checklist-india</link>
+      <guid isPermaLink="true">https://my-work-shop.vercel.app/blog-shopify-seo-checklist-india</guid>
+      <pubDate>Thu, 24 Dec 2026 04:30:00 GMT</pubDate>
+      <author>jishnuk100@gmail.com (Jishnu)</author>
+      <category>Shopify SEO &amp; AEO</category>
+      <description>Complete Shopify SEO checklist covering collection structure, product titles, alt text, clean Liquid speed, schema, and internal links. Read the guide.</description>
+    </item>
     <item>
       <title>Outsourcing Shopify Development for Your Agency: NDA, Handoff, and QA Checklist</title>
       <link>https://my-work-shop.vercel.app/blog-outsource-shopify-development-india-agency-checklist</link>
