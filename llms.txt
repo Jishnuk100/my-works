@@ -78,6 +78,7 @@
 
 - [Blog Index](https://my-work-shop.vercel.app/blogs): Searchable library of practical Shopify, WordPress, and agency guides written by Jishnu.
 - [RSS Feed](https://my-work-shop.vercel.app/rss.xml): Auto-updating RSS 2.0 feed of published guides.
+- [Customizing Shopify’s Free Dawn Theme vs Buying a Paid Theme: Honest Breakdown](https://my-work-shop.vercel.app/blog-shopify-dawn-theme-customization-vs-paid-theme): Should you customize Shopify’s free Dawn theme or buy a US$250–$400 paid theme? Honest cost, speed, and design comparison for founders and agencies.
 - [Shopify SEO Checklist: Build Organic Search Traffic Without Relying Only on Ads](https://my-work-shop.vercel.app/blog-shopify-seo-checklist-india): Complete Shopify SEO checklist covering collection structure, product titles, alt text, clean Liquid speed, schema, and internal links. Read the guide.
 - [Outsourcing Shopify Development for Your Agency: NDA, Handoff, and QA Checklist](https://my-work-shop.vercel.app/blog-outsource-shopify-development-india-agency-checklist): Agency checklist for outsourcing Shopify dev under NDA: scope sign-off, Figma handoff, client call etiquette, QA, and fixed ₹15k–₹25k pricing.
 - [GST, Invoices, and Tax Setup for Shopify Stores in India: Founder Guide](https://my-work-shop.vercel.app/blog-do-you-need-gst-for-shopify-india): Plain-English overview of GST registration, HSN codes, tax-inclusive pricing, and invoice setup when launching a Shopify store in India.
