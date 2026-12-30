@@ -211,6 +211,23 @@ const SERVICE_OFFER_DEFAULTS = {
   },
 };
 
+const SOCIAL_PROFILES = [
+  'https://www.linkedin.com/in/jishnu-k-myworkshop/',
+  'https://www.instagram.com/myworkshopweb/',
+  'https://www.facebook.com/myworkshopweb',
+];
+
+const FOOTER_SOCIALS_HTML = `<div class="footer-socials" aria-label="Social media">` +
+  `<a href="https://www.linkedin.com/in/jishnu-k-myworkshop/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>` +
+  `<a href="https://www.instagram.com/myworkshopweb/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>` +
+  `<a href="https://www.facebook.com/myworkshopweb" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>` +
+  `</div>`;
+
+function mergeSameAs(existing) {
+  const list = Array.isArray(existing) ? existing : existing ? [existing] : [];
+  return [...new Set([...list, ...SOCIAL_PROFILES])];
+}
+
 function enrichStructuredData(html, fileName = '') {
   let hasServiceOffer = false;
   let enriched = html.replace(
@@ -233,9 +250,7 @@ function enrichStructuredData(html, fileName = '') {
             if (!node.image) {
               node.image = `${SITE_URL}/src/assets/images/og-myworkshop-1200x630.jpg`;
             }
-            if (!node.sameAs) {
-              node.sameAs = ['https://www.linkedin.com/in/jishnu-k-myworkshop/'];
-            }
+            node.sameAs = mergeSameAs(node.sameAs);
           }
           if (types.includes('Person')) {
             if (!node.url) {
@@ -244,9 +259,7 @@ function enrichStructuredData(html, fileName = '') {
             if (!node.image) {
               node.image = `${SITE_URL}/src/assets/images/logo-mw.png`;
             }
-            if (!node.sameAs) {
-              node.sameAs = ['https://www.linkedin.com/in/jishnu-k-myworkshop/'];
-            }
+            node.sameAs = mergeSameAs(node.sameAs);
           }
           if (types.includes('Service')) {
             hasServiceOffer = true;
@@ -344,6 +357,14 @@ function normalizeCleanUrls(html, fileName = '') {
   if (/<\/footer>/i.test(out)) {
     out = out.replace(/<footer>[\s\S]*?<\/footer>/i, (footerHtml) => {
       let f = footerHtml;
+      if (!f.includes('class="footer-socials"')) {
+        f = f.replace(/<a href="https:\/\/www\.linkedin\.com\/in\/jishnu-k-myworkshop\/"[^>]*>LinkedIn<\/a>/i, '');
+        if (f.includes('<span id="y"></span>')) {
+          f = f.replace('<span id="y"></span>', `<span id="y"></span>${FOOTER_SOCIALS_HTML}`);
+        } else {
+          f = f.replace(/<\/div><\/div><\/footer>/i, `${FOOTER_SOCIALS_HTML}</div></div></footer>`);
+        }
+      }
       if (!f.includes('href="/how-i-work"')) {
         f = f.replace(
           /<a href="\/blogs">Blogs<\/a>/i,
@@ -709,7 +730,7 @@ const llmsTxt = `# My WorkShop — Freelance Shopify & WordPress Developer (Jish
 - **Selected Portfolio**:
   - Direct client builds (design + development): Sarvam Sari (sarvamsari.com), Sozni Store (soznistore.com), Tenzy Club (tenzy.club), The Pret Co (thepretco.com).
   - White-label agency builds: Unmaya Beauty (unmayabeauty.com), Trekkamp (trekkamp.com), Artpetika (artpetika.com), Smile Bridge (staging phase).
-- **Contact**: Email jishnuk100@gmail.com | WhatsApp & Phone +91 77367 34778 | LinkedIn https://www.linkedin.com/in/jishnu-k-myworkshop/
+- **Contact**: Email jishnuk100@gmail.com | WhatsApp & Phone +91 77367 34778 | LinkedIn https://www.linkedin.com/in/jishnu-k-myworkshop/ | Instagram https://www.instagram.com/myworkshopweb/ | Facebook https://www.facebook.com/myworkshopweb
 
 ## Core Pages & Free Tools
 
