@@ -156,12 +156,21 @@ export function getBlogImage(post) {
 }
 
 export function renderBlogCardMedia(post) {
+  if (post?.thumbnail?.url) {
+    const alt = escapeHtml(post.thumbnail.alt || post.h1);
+    return `<div class="card-media"><img src="${escapeHtml(post.thumbnail.url)}" alt="${alt}" width="800" height="600" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`;
+  }
   const img = getBlogImage(post);
   const alt = escapeHtml(img.alt);
   return `<div class="card-media"><picture><source type="image/webp" srcset="src/assets/images/${img.base}_480.webp 480w, src/assets/images/${img.base}_840.webp 840w" sizes="(max-width:860px) 100vw, 360px"><img src="src/assets/images/${img.base}.jpg" alt="${alt}" width="${img.width}" height="${img.height}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></picture></div>`;
 }
 
 export function renderPostCover(post) {
+  if (post?.heroImage?.url) {
+    const alt = escapeHtml(post.heroImage.alt || post.h1);
+    const cap = escapeHtml(post.heroImage.caption || '');
+    return `<figure class="sec-media wide post-cover"><img src="${escapeHtml(post.heroImage.url)}" alt="${alt}" width="1200" height="630" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">${cap ? `<figcaption class="sec-cap">${cap}</figcaption>` : ''}</figure>`;
+  }
   const img = getBlogImage(post);
   const alt = escapeHtml(img.alt);
   const cap = escapeHtml(img.caption);
@@ -234,10 +243,10 @@ export function renderBlogPostHtml(post, relatedPosts = [], styleTag = '<link re
       ],
     },
     {
-      '@type': 'BlogPosting',
+      '@type': post.useArticleSchema ? 'Article' : 'BlogPosting',
       headline: post.h1,
       description: post.metaDescription,
-      image: OG_IMAGE_URL,
+      image: post?.heroImage?.url ? `${SITE_URL}${post.heroImage.url}` : OG_IMAGE_URL,
       keywords: (post.keywords || []).join(', '),
       inLanguage: 'en',
       author: { '@id': `${SITE_URL}/#me` },
@@ -284,13 +293,22 @@ export function renderBlogPostHtml(post, relatedPosts = [], styleTag = '<link re
 
   const sectionsHtml = sections
     .map((sec, idx) => {
+      const figureHtml = sec.image?.url
+        ? `<figure class="sec-media wide" style="margin:20px 0 24px"><img src="${escapeHtml(sec.image.url)}" alt="${escapeHtml(sec.image.alt || sec.heading)}" width="1200" height="675" loading="lazy" decoding="async" referrerpolicy="no-referrer">${sec.image.caption ? `<figcaption class="sec-cap">${escapeHtml(sec.image.caption)}</figcaption>` : ''}</figure>`
+        : '';
+      const orderedListHtml =
+        sec.orderedSteps && sec.orderedSteps.length > 0
+          ? `<ol class="ck" style="list-style:decimal;padding-left:22px">${sec.orderedSteps.map((step) => `<li style="padding:5px 0">${step}</li>`).join('')}</ol>`
+          : '';
       const chunk = [
         `<h2>${escapeHtml(sec.heading)}</h2>`,
         renderParagraphs(sec.paragraphs),
+        orderedListHtml,
         renderBullets(sec.bullets),
         renderTable(sec.table),
+        figureHtml,
       ].join('');
-      return idx === midIndex - 1 ? `${chunk}${renderMidCta(post.midCta, post)}` : chunk;
+      return !post.singleSoftCta && idx === midIndex - 1 ? `${chunk}${renderMidCta(post.midCta, post)}` : chunk;
     })
     .join('');
 
@@ -319,11 +337,22 @@ export function renderBlogPostHtml(post, relatedPosts = [], styleTag = '<link re
           .join('')}</div></div></section>`
       : '';
 
-  const authorBioHtml = `<aside class="author-box" aria-label="About the author"><div class="author-mark" aria-hidden="true">J</div><div><h3>Written by Jishnu — Founder, My WorkShop</h3><p>Solo full-time freelance Shopify and WordPress developer based in Kochi, Kerala, India, working remotely with founders and digital agencies worldwide. Ready-to-order stores cost ₹15,000 (about US$180) to ₹25,000 (about US$300) and typically launch in about 7 days. Completed projects include Unmaya Beauty, Sarvam Sari, Sozni Store, Tenzy Club, The Pret Co, Trekkamp, and Artpetika.</p><div class="author-links"><a href="/about">About Jishnu</a><a href="/projects">View projects</a><a href="/pricing">Pricing</a><a href="/agency-partner">Agency Partner</a><a href="https://www.linkedin.com/in/jishnu-k-myworkshop/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/myworkshopweb/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/myworkshopweb" target="_blank" rel="noopener">Facebook ↗</a></div></div></aside>`;
+  const authorBioHtml = post.customAuthorBox
+    ? `<aside class="author-box" aria-label="About the author"><div class="author-mark" aria-hidden="true">J</div><div><h3>${escapeHtml(post.customAuthorBox.heading)}</h3><p>${escapeHtml(post.customAuthorBox.bio)}</p><div class="author-links"><a href="/about">About Jishnu</a><a href="/projects">View projects</a><a href="/pricing">Pricing</a><a href="/agency-partner">Agency Partner</a><a href="https://www.linkedin.com/in/jishnu-k-myworkshop/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/myworkshopweb/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/myworkshopweb" target="_blank" rel="noopener">Facebook ↗</a></div></div></aside>`
+    : `<aside class="author-box" aria-label="About the author"><div class="author-mark" aria-hidden="true">J</div><div><h3>Written by Jishnu — Founder, My WorkShop</h3><p>Solo full-time freelance Shopify and WordPress developer based in Kochi, Kerala, India, working remotely with founders and digital agencies worldwide. Ready-to-order stores cost ₹15,000 (about US$180) to ₹25,000 (about US$300) and typically launch in about 7 days. Completed projects include Unmaya Beauty, Sarvam Sari, Sozni Store, Tenzy Club, The Pret Co, Trekkamp, and Artpetika.</p><div class="author-links"><a href="/about">About Jishnu</a><a href="/projects">View projects</a><a href="/pricing">Pricing</a><a href="/agency-partner">Agency Partner</a><a href="https://www.linkedin.com/in/jishnu-k-myworkshop/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/myworkshopweb/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/myworkshopweb" target="_blank" rel="noopener">Facebook ↗</a></div></div></aside>`;
+
+  const ogImageUrl = post?.heroImage?.url ? `${SITE_URL}${post.heroImage.url}` : OG_IMAGE_URL;
+  const introHtml = post.introParagraphs ? renderParagraphs(post.introParagraphs) : '';
+  const bodyOrderHtml = post.singleSoftCta
+    ? `${introHtml}${sectionsHtml}${takeawaysHtml}${faqsHtml}`
+    : `${takeawaysHtml}${sectionsHtml}${faqsHtml}`;
+  const bottomCtaHtml = post.softCtaParagraph
+    ? `<p class="qa" style="margin-top:26px"><b>Next step:</b> ${post.softCtaParagraph}</p>`
+    : `<aside class="cta-mid" aria-label="Work with Jishnu"><h3>${isAgency ? 'Ready to send a white-label project brief?' : 'Ready to launch your Shopify or WordPress site?'}</h3><p>Ready-to-order stores cost ₹15,000 (about US$180) to ₹25,000 (about US$300), never above ₹25,000, and typically launch in about 7 days. Speed optimization costs ₹3,000–₹5,000, bug fixes or landing pages cost ₹3,000–₹8,000, and monthly maintenance starts from ₹5,000/month. Replies typically arrive within 10 minutes to 5 hours.</p><div class="cta"><a class="btn" href="${isAgency ? '/agency-partner' : '/contact'}">${isAgency ? 'Send me your project brief' : 'Get a free quote'}</a><a class="btn ghost" href="mailto:jishnuk100@gmail.com?subject=${encodeURIComponent(post.h1)}">Email jishnuk100@gmail.com</a><a class="btn ghost" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waEndText}" target="_blank" rel="noopener">WhatsApp +91 77367 34778</a><a class="btn ghost" href="tel:+917736734778">Call for a 15-min chat</a></div></aside>`;
 
   return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(fullTitle)}</title><meta name="description" content="${escapeHtml(post.metaDescription)}"><meta name="author" content="Jishnu"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="My WorkShop Blog RSS" href="${SITE_URL}/rss.xml"><link rel="canonical" href="${escapeHtml(canonicalUrl)}">
-<meta name="geo.region" content="IN-KL"><meta name="geo.placename" content="Kochi, Kerala"><meta property="og:type" content="article"><meta property="og:site_name" content="My WorkShop"><meta property="og:locale" content="en_US"><meta property="og:title" content="${escapeHtml(fullTitle)}"><meta property="og:description" content="${escapeHtml(post.metaDescription)}"><meta property="og:url" content="${escapeHtml(canonicalUrl)}"><meta property="og:image" content="${escapeHtml(OG_IMAGE_URL)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="article:published_time" content="${escapeHtml(publishIso)}"><meta property="article:modified_time" content="${escapeHtml(modifiedIso)}"><meta property="article:author" content="Jishnu"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(fullTitle)}"><meta name="twitter:description" content="${escapeHtml(post.metaDescription)}"><meta name="twitter:image" content="${escapeHtml(OG_IMAGE_URL)}">
+<meta name="geo.region" content="IN-KL"><meta name="geo.placename" content="Kochi, Kerala"><meta property="og:type" content="article"><meta property="og:site_name" content="My WorkShop"><meta property="og:locale" content="en_US"><meta property="og:title" content="${escapeHtml(fullTitle)}"><meta property="og:description" content="${escapeHtml(post.metaDescription)}"><meta property="og:url" content="${escapeHtml(canonicalUrl)}"><meta property="og:image" content="${escapeHtml(ogImageUrl)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="article:published_time" content="${escapeHtml(publishIso)}"><meta property="article:modified_time" content="${escapeHtml(modifiedIso)}"><meta property="article:author" content="Jishnu"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(fullTitle)}"><meta name="twitter:description" content="${escapeHtml(post.metaDescription)}"><meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
 ${styleTag}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">${schemaJson}</script></head><body><div id="bar" aria-hidden="true"></div>
@@ -331,11 +360,9 @@ ${styleTag}
 <main id="main"><section class="ph"><div class="w"><p class="crumb"><a href="/">Home</a> / <a href="/blogs">Blogs</a> / ${escapeHtml(post.category || 'Guide')}</p><article class="post"><h1 style="font-size:clamp(30px,5vw,48px)">${escapeHtml(post.h1)}</h1><p class="post-meta"><span>By <strong>Jishnu</strong> · Kochi, Kerala</span><span aria-hidden="true">·</span><time datetime="${escapeHtml(publishIso)}">Published ${escapeHtml(post.displayDate)} · ${escapeHtml(timeLabel)}</time><span aria-hidden="true">·</span><span>Last updated ${escapeHtml(updatedDisplay)}</span><span aria-hidden="true">·</span><span>${escapeHtml(post.readTime || '8 min read')}</span></p>
 ${renderPostCover(post)}
 <p class="qa"><b>Quick answer:</b> ${escapeHtml(post.quickAnswer)}</p>
-${takeawaysHtml}
-${sectionsHtml}
-${faqsHtml}
-${authorBioHtml}
-<aside class="cta-mid" aria-label="Work with Jishnu"><h3>${isAgency ? 'Ready to send a white-label project brief?' : 'Ready to launch your Shopify or WordPress site?'}</h3><p>Ready-to-order stores cost ₹15,000 (about US$180) to ₹25,000 (about US$300), never above ₹25,000, and typically launch in about 7 days. Speed optimization costs ₹3,000–₹5,000, bug fixes or landing pages cost ₹3,000–₹8,000, and monthly maintenance starts from ₹5,000/month. Replies typically arrive within 10 minutes to 5 hours.</p><div class="cta"><a class="btn" href="${isAgency ? '/agency-partner' : '/contact'}">${isAgency ? 'Send me your project brief' : 'Get a free quote'}</a><a class="btn ghost" href="mailto:jishnuk100@gmail.com?subject=${encodeURIComponent(post.h1)}">Email jishnuk100@gmail.com</a><a class="btn ghost" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waEndText}" target="_blank" rel="noopener">WhatsApp +91 77367 34778</a><a class="btn ghost" href="tel:+917736734778">Call for a 15-min chat</a></div></aside></article></div></section>${relatedHtml}</main>
+${bodyOrderHtml}
+${bottomCtaHtml}
+${authorBioHtml}</article></div></section>${relatedHtml}</main>
 <footer><div class="w fg"><div><div class="logo">My WorkShop<i>.</i></div><p style="margin-top:8px">Solo freelance Shopify and WordPress developer based in Kochi, Kerala, India—working remotely with founders and agencies worldwide. Founded by Jishnu.</p><span id="y"></span></div><div><a href="/">Home</a><a href="/about">About Me</a><a href="/services">Services</a><a href="/pricing">Pricing</a><a href="/projects">Projects</a><a href="/contact">Contact</a><a href="/blogs">Blogs</a></div><div><a href="/agency-partner">Agency Partner</a><a href="/hire-shopify-developer-india">Hire from India</a><a href="/figma-to-shopify">Figma to Shopify</a><a href="/wordpress-developer-india">WordPress &amp; WooCommerce</a><a href="/shopify-speed-optimization">Speed Optimization</a><a href="/shopify-cost-calculator">Cost Calculator</a><a href="/cod-rto-profit-calculator">COD vs RTO Calculator</a></div><div><a href="/shopify-developer-kochi">Kochi</a><a href="/shopify-developer-bangalore">Bangalore</a><a href="/shopify-developer-mumbai">Mumbai</a><a href="/shopify-developer-delhi">Delhi NCR</a><a href="mailto:jishnuk100@gmail.com">jishnuk100@gmail.com</a><a href="https://wa.me/${WHATSAPP_NUMBER}">WhatsApp +91 77367 34778</a><a href="https://www.linkedin.com/in/jishnu-k-myworkshop/" target="_blank" rel="noopener">LinkedIn</a></div></div></footer>
 <a class="btn wa" href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">Chat on WhatsApp</a><script src="site.js?v=12" defer></script></body></html>`;
 }
