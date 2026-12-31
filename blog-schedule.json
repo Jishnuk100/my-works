@@ -2,7 +2,7 @@
   "siteUrl": "https://my-work-shop.vercel.app",
   "timezone": "Asia/Kolkata",
   "dailyPublishTimeIST": "10:00 AM IST",
-  "totalScheduledDays": 28,
+  "totalScheduledDays": 22,
   "posts": [
     {
       "day": 1,
@@ -385,154 +385,38 @@
     },
     {
       "day": 21,
-      "slug": "blog-white-label-wordpress-shopify-partner-agencies.html",
-      "title": "Why Agencies Benefit From One White-Label Developer for Both Shopify and WordPress",
-      "description": "Simplify agency operations with one NDA white-label developer for both Shopify stores and WordPress sites at ₹15,000–₹25,000 (US$180–$300).",
-      "category": "Agency Partnerships",
+      "slug": "blog-shopify-store-cost-india-breakdown.html",
+      "title": "How Much Does a Shopify Store Cost in India?",
+      "description": "Understand real shopify store cost india including plans, setup, domain, apps, and fees. Plan your launch budget with clear next steps.",
+      "category": "Shopify Pricing",
       "publishDate": "2026-12-30",
       "publishAt": "2026-12-30T10:00:00+05:30",
       "displayDate": "30 Dec 2026",
       "publishTimeIST": "10:00 AM IST",
       "author": "Jishnu",
       "keywords": [
-        "white label Shopify and WordPress developer",
-        "freelance WordPress developer for agencies",
-        "white label web development partner",
-        "Shopify development for agencies",
-        "WordPress WooCommerce white label"
+        "shopify store cost india",
+        "shopify website cost",
+        "shopify development cost india",
+        "shopify monthly plan india"
       ]
     },
     {
       "day": 22,
-      "slug": "blog-shopify-monthly-cost-hidden-fees-india.html",
-      "title": "Shopify Monthly Cost Explained: Plans, Transaction Fees, and Hidden App Bills",
-      "description": "Complete breakdown of Shopify ongoing costs: monthly plans, transaction fees, domain renewals, and optional app bills—plus how to keep monthly costs lean.",
-      "category": "Shopify Pricing",
+      "slug": "blog-shopify-vs-woocommerce-small-business-cost.html",
+      "title": "Shopify vs WooCommerce: Which Is Cheaper for Small Stores?",
+      "description": "Compare real shopify vs woocommerce costs for hosting, setup, plugins, and upkeep. See which platform fits your budget before you build.",
+      "category": "Platform Comparison",
       "publishDate": "2026-12-31",
       "publishAt": "2026-12-31T10:00:00+05:30",
       "displayDate": "31 Dec 2026",
       "publishTimeIST": "10:00 AM IST",
       "author": "Jishnu",
       "keywords": [
-        "how much does a Shopify store cost",
-        "Shopify monthly cost breakdown",
-        "Shopify hidden fees apps",
-        "affordable Shopify developer",
-        "Shopify recurring expenses"
-      ]
-    },
-    {
-      "day": 23,
-      "slug": "blog-best-free-shopify-apps-indian-stores.html",
-      "title": "Essential Free and Lightweight Shopify Apps—and Which Paid Apps to Skip",
-      "description": "Discover the best free and lightweight Shopify apps for search, email, shipping, and reviews—plus which paid apps you can replace with native Liquid code.",
-      "category": "Shopify Apps",
-      "publishDate": "2027-01-01",
-      "publishAt": "2027-01-01T10:00:00+05:30",
-      "displayDate": "01 Jan 2027",
-      "publishTimeIST": "10:00 AM IST",
-      "author": "Jishnu",
-      "keywords": [
-        "best free Shopify apps",
-        "essential Shopify apps for new store",
-        "lightweight Shopify app stack",
-        "replace Shopify apps with Liquid",
-        "Shopify Search and Discovery setup"
-      ]
-    },
-    {
-      "day": 24,
-      "slug": "blog-shopify-jewellery-cosmetics-ayurveda-india.html",
-      "title": "Building Shopify Stores for Beauty, Skincare, Jewellery, and Wellness Brands",
-      "description": "Design a trustworthy Shopify store for cosmetics, skincare, Ayurveda, or jewellery: shade selectors, ingredient transparency, bundles, and mobile UX.",
-      "category": "Niche E-Commerce",
-      "publishDate": "2027-01-02",
-      "publishAt": "2027-01-02T10:00:00+05:30",
-      "displayDate": "02 Jan 2027",
-      "publishTimeIST": "10:00 AM IST",
-      "author": "Jishnu",
-      "keywords": [
-        "Shopify store for skincare beauty brand",
-        "Shopify jewellery website design",
-        "Shopify Ayurveda wellness store",
-        "Shopify shade selector and bundles",
-        "beauty ecommerce Shopify developer"
-      ]
-    },
-    {
-      "day": 25,
-      "slug": "blog-prepare-before-hiring-shopify-developer.html",
-      "title": "What to Prepare Before Hiring a Shopify Developer (and Mistakes That Delay Launch)",
-      "description": "Use this pre-hiring checklist before hiring a Shopify developer: brand kit, product sheet, photos, policies, and common mistakes that delay launches.",
-      "category": "Founder Checklist",
-      "publishDate": "2027-01-03",
-      "publishAt": "2027-01-03T10:00:00+05:30",
-      "displayDate": "03 Jan 2027",
-      "publishTimeIST": "10:00 AM IST",
-      "author": "Jishnu",
-      "keywords": [
-        "prepare before hiring Shopify developer",
-        "Shopify store launch checklist",
-        "what a Shopify developer needs",
-        "avoid Shopify launch delays",
-        "hire freelance Shopify developer"
-      ]
-    },
-    {
-      "day": 26,
-      "slug": "blog-shopify-meta-ads-google-ads-tracking-india.html",
-      "title": "Setting Up Meta Pixel, Conversions API, and GA4 Cleanly on Shopify Before Running Ads",
-      "description": "Set up Meta Pixel, Conversions API (CAPI), and Google Analytics 4 cleanly on Shopify without duplicate events or slow scripts. Step-by-step guide.",
-      "category": "Analytics & Ads",
-      "publishDate": "2027-01-04",
-      "publishAt": "2027-01-04T10:00:00+05:30",
-      "displayDate": "04 Jan 2027",
-      "publishTimeIST": "10:00 AM IST",
-      "author": "Jishnu",
-      "keywords": [
-        "Shopify Meta Pixel Conversions API setup",
-        "Shopify GA4 setup guide",
-        "fix duplicate Meta Pixel Shopify",
-        "Shopify ad tracking checklist",
-        "Shopify Google Ads conversion tracking"
-      ]
-    },
-    {
-      "day": 27,
-      "slug": "blog-shopify-store-maintenance-support-india.html",
-      "title": "Shopify and WordPress Store Maintenance: What You Actually Need After Launch",
-      "description": "Learn what store maintenance you actually need after launch—what to DIY in Shopify vs when a ₹5,000 (US$60)/month maintenance plan saves time.",
-      "category": "Post-Launch Support",
-      "publishDate": "2027-01-05",
-      "publishAt": "2027-01-05T10:00:00+05:30",
-      "displayDate": "05 Jan 2027",
-      "publishTimeIST": "10:00 AM IST",
-      "author": "Jishnu",
-      "keywords": [
-        "Shopify store maintenance service",
-        "Shopify monthly support plan",
-        "WordPress maintenance India",
-        "post launch Shopify checklist",
-        "affordable Shopify maintenance developer"
-      ]
-    },
-    {
-      "day": 28,
-      "slug": "blog-hire-remote-shopify-developer-india-cities.html",
-      "title": "Hiring a Remote Shopify Developer in India: How Global and Indian Teams Collaborate Smoothly",
-      "description": "How founders and agencies in the US, UK, UAE, Australia, and across India work smoothly with a remote Shopify developer in Kochi for US$180–$300.",
-      "category": "Remote Hiring",
-      "publishDate": "2027-01-06",
-      "publishAt": "2027-01-06T10:00:00+05:30",
-      "displayDate": "06 Jan 2027",
-      "publishTimeIST": "10:00 AM IST",
-      "author": "Jishnu",
-      "keywords": [
-        "hire Shopify developer from India",
-        "remote freelance Shopify developer India",
-        "outsourcing Shopify to India",
-        "Shopify developer Kochi remote worldwide",
-        "affordable Shopify developer worldwide"
+        "shopify vs woocommerce",
+        "cheaper ecommerce platform",
+        "woocommerce vs shopify india",
+        "ecommerce cost comparison"
       ]
     }
   ]
